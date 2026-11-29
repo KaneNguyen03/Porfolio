@@ -6,6 +6,8 @@ import {
 	fptAcademyImage,
 	ipaCompaniesImage,
 	ipaLoginImage,
+	moonRabbitTeaGardenImage,
+	neonArcadeImage,
 	pokeLifeImage,
 	proofnImage,
 	tropicalPhimImage,
@@ -19,16 +21,16 @@ import { skills } from "./skills";
 export const portfolioDataEn: PortfolioData = {
 	personalInfo: {
 		name: "Kha (Kane) Nguyen",
-		title: "Fullstack Engineer",
+		title: "AI-native Fullstack Engineer",
 		phone: "+84 915 421 830",
 		email: "nguyenxuankha5371@gmail.com",
 		location: "Ho Chi Minh City, Vietnam",
 		github: "https://github.com/KaneNguyen03",
 		linkedin: "https://www.linkedin.com/in/kha-nguyen-29732a209",
 		tagline:
-			"Fullstack engineer building fintech automation at Bizzi — 4M+ e-invoices a month, GraphQL microservices on Node.js, and AWS Certified Solutions Architect.",
+			"AI-native fullstack engineer who ships by directing a team of coding agents: builder agents write the code, an independent Claude Opus agent reviews it, and CI gates the merge. Three years of production fintech and SaaS, and AWS Certified Solutions Architect.",
 		objective:
-			"Fullstack Engineer specializing in enterprise fintech automation. Currently at Bizzi, maintaining and scaling an IPA platform that processes 4M+ e-invoices/month for Vietnam's top FMCG enterprises — Masan Consumer, Wincommerce, GS25, and KingFoodMart. 3 years of production experience shipping microservices, GraphQL APIs, and data-intensive pipelines across teams in Vietnam, Singapore, and Korea. Honors graduate of FPT University.",
+			"AI-native Fullstack Engineer. I ship products by directing a team of coding agents on different models: I write the briefs and acceptance checks, builder agents write the code, an independent Claude Opus agent reviews and QAs each change before merge, and CI gates the merge. Moon Rabbit Tea Garden (Unity) and Neon Arcade (Rust + WebAssembly) are built this way. Behind it are 3 years of production experience shipping microservices, GraphQL APIs, and data-intensive pipelines with teams in Vietnam, Singapore, and Korea — most recently at Bizzi (Nov 2025 – Nov 2026), where I maintained and scaled an IPA platform that processes 4M+ e-invoices/month for Vietnam's top FMCG enterprises: Masan Consumer, Wincommerce, GS25, and KingFoodMart. Honors graduate of FPT University.",
 	},
 	education: [
 		{
@@ -48,7 +50,7 @@ export const portfolioDataEn: PortfolioData = {
 	workExperience: [
 		{
 			company: "Bizzi",
-			period: "Nov 2025 - Present",
+			period: "Nov 2025 - Nov 2026",
 			position: "Software Engineer (Fullstack)",
 			clients: ["Masan Consumer", "Wincommerce (WinMart)", "GS25 Vietnam", "KingFoodMart"],
 			highlights: ["45min → 5min exports", "9× throughput", "4M+ invoices/mo"],
@@ -94,8 +96,8 @@ export const portfolioDataEn: PortfolioData = {
 	projects: [
 		{
 			name: "B-eInvoice – AP Automation for Enterprises",
-			period: "Nov 2025 - Present",
-			role: "Full-stack Engineer — enterprise IPA platform processing 4M+ e-invoices/month for Masan Consumer, Wincommerce, GS25, and KingFoodMart.",
+			period: "Nov 2025 - Nov 2026",
+			role: "Full-stack Engineer at Bizzi — worked on an enterprise IPA platform that processes 4M+ e-invoices/month for Masan Consumer, Wincommerce, GS25, and KingFoodMart.",
 			technologies: [
 				"Angular",
 				"Fastify",
@@ -116,6 +118,52 @@ export const portfolioDataEn: PortfolioData = {
 			liveDemo: "",
 			github: "",
 			image: ipaCompaniesImage,
+		},
+		{
+			name: "Neon Arcade – Rust + WebAssembly Game Hub",
+			period: "Nov 2026",
+			role: "Product owner directing a team of coding agents — I write the briefs and acceptance checks; agents write the code.",
+			technologies: [
+				"Rust",
+				"WebAssembly",
+				"macroquad",
+				"Cloudflare Workers",
+				"TypeScript",
+				"Jenkins",
+			],
+			responsibilities: [
+				"Five original arcade mini-games (Hook Miner, Tank Siege, Link Tiles, Star Flock, Bomb Maze) plus Tiến lên and Poker card tables, behind one lobby written in Rust + macroquad and compiled to WebAssembly. Everything is drawn in code; sounds are synthesised at start-up.",
+				"Online Tiến lên and Poker rooms run on Cloudflare Durable Objects, sharing the same Rust card-rules engine compiled to wasm.",
+				"Built the agent harness: one check command every change must pass (lint, security scan, Rust and server tests, release build, headless-browser check at four screen sizes), plus a golden dataset of 15 bug-fix cases to measure whether the agent guidance actually helps.",
+				"Changes touching the server, accounts or coins get an independent security review on top of code review; Jenkins re-runs the checks on main, deploys to Cloudflare and verifies the live site.",
+				"Reported a font-atlas texture bug upstream to macroquad (issue #1088) with a proposed fix (PR #1089, open).",
+			],
+			liveDemo: "https://arcade.tropicalphim.com",
+			github: "",
+			image: neonArcadeImage,
+		},
+		{
+			name: "Moon Rabbit Tea Garden – Cozy Idle Game in Unity",
+			period: "Nov 2026",
+			role: "Product owner directing a team of coding agents — builder agents write the code, an independent Claude Opus agent QAs before merge.",
+			technologies: [
+				"Unity",
+				"C#",
+				"URP",
+				"NUnit",
+				"WebGL",
+				"GitHub Actions",
+			],
+			responsibilities: [
+				"A cozy idle game for phones in Vietnamese and English: moon rabbits run a tea and mochi garden, stations earn while the player is away, and the garden grows. It also plays in the browser (WebGPU with a WebGL 2 fallback).",
+				"Each issue goes to a builder agent with a written brief; a separate Claude Opus agent QAs the pull request on its own checkout and posts a pass or fail with evidence before merge.",
+				"GitHub Actions runs the project's rules checker (the known-violation baseline may not grow) and the pure C# core tests without Unity on every push and pull request; Unity EditMode tests run through a shared Unity queue.",
+				"Game rules (economy, saves, quests) are plain C# with no Unity dependency, so they build and test outside the engine.",
+				"Architecture decisions are recorded as ADRs written from the code.",
+			],
+			liveDemo: "https://kanenguyen03.github.io/moon-rabbit-tea-garden/",
+			github: "https://github.com/KaneNguyen03/moon-rabbit-tea-garden",
+			image: moonRabbitTeaGardenImage,
 		},
 		{
 			name: "TropicalPhim - Movie Streaming Application",
@@ -148,8 +196,8 @@ export const portfolioDataEn: PortfolioData = {
 		},
 		{
 			name: "IPA Expense Ops – Cost Control & Reconciliation",
-			period: "Nov 2025 - Present",
-			role: "Frontend Engineer",
+			period: "Nov 2025 - Nov 2026",
+			role: "Frontend Engineer at Bizzi",
 			technologies: [
 				"Next.js",
 				"TypeScript",
