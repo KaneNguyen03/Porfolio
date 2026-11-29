@@ -194,7 +194,7 @@ export const portfolioDataVi: PortfolioData = {
 				"Tối ưu hiệu năng với Next.js và tích hợp Ophim API để phân phối nội dung.",
 			],
 			liveDemo: "",
-			github: "https://github.com/KaneNguyen03/TropicalPhim",
+			github: "",
 			image: tropicalPhimImage,
 		},
 		{
@@ -215,7 +215,7 @@ export const portfolioDataVi: PortfolioData = {
 				"Kết nối vào các API tiếp nhận chi phí và hiển thị trạng thái thời gian thực với optimistic UI và background refetch.",
 				"Phối hợp cùng đội product/design để triển khai bố cục responsive và tương tác thân thiện với bàn phím cho người dùng vận hành.",
 			],
-			liveDemo: "https://ipa-uat.bizzi.vn/login",
+			liveDemo: "",
 			github: "",
 			image: ipaLoginImage,
 		},

@@ -11,7 +11,7 @@ import {
 import { ArrowRight, BadgeCheck, Download } from "lucide-react";
 import { memo, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import cvFile from "../assets/Nguyen_Xuan_Kha_Fullstack_CV.pdf";
+import cvFile from "../assets/Kane_Nguyen_CV.pdf";
 import avatarImage from "../assets/ava.jpg";
 import { usePortfolioData } from "../data/portfolio";
 import { useTranslation } from "../i18n/useTranslation";
@@ -219,7 +219,7 @@ const HeroSection = memo(() => {
                   size="lg"
                   className="rounded-full px-8 gap-2 group relative overflow-hidden"
                 >
-                  <a href={cvFile} download>
+                  <a href={cvFile} download="Kane_Nguyen_CV.pdf">
                     <span className="cta-ripple-glow" aria-hidden="true" />
                     <span className="relative z-10">{t.heroSection.downloadCv}</span>
                     <Download className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-y-0.5" />

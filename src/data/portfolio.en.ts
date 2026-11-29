@@ -192,7 +192,7 @@ export const portfolioDataEn: PortfolioData = {
 				"Optimized performance with Next.js and integrated Ophim API for content delivery.",
 			],
 			liveDemo: "",
-			github: "https://github.com/KaneNguyen03/TropicalPhim",
+			github: "",
 			image: tropicalPhimImage,
 		},
 		{
@@ -213,7 +213,7 @@ export const portfolioDataEn: PortfolioData = {
 				"Hooked into cost ingestion APIs and surfaced real-time status with optimistic UI and background refetch.",
 				"Partnered with product/design to ship responsive layouts and keyboard-friendly interactions for ops users.",
 			],
-			liveDemo: "https://ipa-uat.bizzi.vn/login",
+			liveDemo: "",
 			github: "",
 			image: ipaLoginImage,
 		},
