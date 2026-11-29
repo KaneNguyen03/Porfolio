@@ -11,12 +11,11 @@ import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import { Card, CardContent } from "./ui/card";
 
-// Hand-picked to cover all three role types (fullstack/frontend/backend)
-// across two different companies (Bizzi, Cigro) rather than the top-N by array order.
+// Hand-picked: the enterprise work first, then the two agent-built projects.
 const TEASER_NAMES = [
   "B-eInvoice – AP Automation for Enterprises",
-  "IPA Expense Ops – Cost Control & Reconciliation",
-  "EveryTalk - Real-time Communication Platform",
+  "Neon Arcade – Rust + WebAssembly Game Hub",
+  "Moon Rabbit Tea Garden – Cozy Idle Game in Unity",
 ];
 
 const HomeProjectTeaser = memo(() => {
