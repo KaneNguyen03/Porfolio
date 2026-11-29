@@ -192,7 +192,7 @@ export const portfolioDataVi: PortfolioData = {
 				"Triển khai chức năng chia sẻ mạng xã hội cho phim và series.",
 				"Tối ưu hiệu năng với Next.js và tích hợp Ophim API để phân phối nội dung.",
 			],
-			liveDemo: "https://www.tropicalphim.com/",
+			liveDemo: "",
 			github: "https://github.com/KaneNguyen03/TropicalPhim",
 			image: tropicalPhimImage,
 		},

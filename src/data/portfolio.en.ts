@@ -190,7 +190,7 @@ export const portfolioDataEn: PortfolioData = {
 				"Implemented social sharing functionality for movies and series.",
 				"Optimized performance with Next.js and integrated Ophim API for content delivery.",
 			],
-			liveDemo: "https://www.tropicalphim.com/",
+			liveDemo: "",
 			github: "https://github.com/KaneNguyen03/TropicalPhim",
 			image: tropicalPhimImage,
 		},
