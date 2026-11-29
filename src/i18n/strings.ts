@@ -158,7 +158,6 @@ export interface Strings {
 		sourceCode: string;
 	};
 	heroSection: {
-		openToWork: string;
 		awsBadge: string;
 		viewProjects: string;
 		downloadCv: string;
@@ -231,7 +230,7 @@ export const strings: Record<Language, Strings> = {
 			statStack: "Stack",
 			statBasedIn: "Based in",
 			statRole: "Role",
-			roleValue: "Fullstack @ Bizzi",
+			roleValue: "AI-native Fullstack",
 			skillCategories: {
 				languages: "Languages",
 				frontend: "Frontend",
@@ -320,12 +319,12 @@ export const strings: Record<Language, Strings> = {
 		},
 		seo: {
 			defaultDescription:
-				"Kha (Kane) Nguyen — Fullstack Software Engineer and AWS Certified Solutions Architect in Ho Chi Minh City. Fintech automation at Bizzi, Node.js, GraphQL, React.",
+				"Kha (Kane) Nguyen — AI-native Fullstack Engineer and AWS Certified Solutions Architect in Ho Chi Minh City. Ships with a team of coding agents; Node.js, GraphQL, React.",
 			pages: {
 				home: {
 					title: "Home",
 					description:
-						"Kha (Kane) Nguyen — Fullstack Software Engineer and AWS Certified Solutions Architect in Ho Chi Minh City. Projects, tech stack, certifications, blog and experience.",
+						"Kha (Kane) Nguyen — AI-native Fullstack Engineer and AWS Certified Solutions Architect in Ho Chi Minh City. Projects, tech stack, certifications, blog and experience.",
 				},
 				about: {
 					title: "About",
@@ -335,7 +334,7 @@ export const strings: Record<Language, Strings> = {
 				projects: {
 					title: "Projects",
 					description:
-						"Fullstack and backend projects by Kha (Kane) Nguyen — enterprise e-invoicing at scale, real-time messaging, IAP payments, AI crack detection and more.",
+						"Fullstack and backend projects by Kha (Kane) Nguyen — enterprise e-invoicing at scale, games built with a team of coding agents, real-time messaging, IAP payments, AI crack detection and more.",
 				},
 				experience: {
 					title: "Experience",
@@ -369,14 +368,13 @@ export const strings: Record<Language, Strings> = {
 			sourceCode: "Source Code",
 		},
 		heroSection: {
-			openToWork: "Open to Work",
 			awsBadge: "AWS Certified Solutions Architect",
 			viewProjects: "View Projects",
 			downloadCv: "Download CV",
 			roles: [
-				"Fullstack Engineer · 3 yrs",
+				"AI-native Fullstack Engineer",
 				"AWS Solutions Architect – Associate",
-				"4M+ e-invoices/month at Bizzi",
+				"Coding agents · Opus review · CI gate",
 				"NestJS · GraphQL · React",
 			],
 		},
@@ -445,7 +443,7 @@ export const strings: Record<Language, Strings> = {
 			statStack: "Công nghệ",
 			statBasedIn: "Nơi làm việc",
 			statRole: "Vai trò",
-			roleValue: "Fullstack @ Bizzi",
+			roleValue: "Fullstack AI-native",
 			skillCategories: {
 				languages: "Ngôn ngữ",
 				frontend: "Frontend",
@@ -534,12 +532,12 @@ export const strings: Record<Language, Strings> = {
 		},
 		seo: {
 			defaultDescription:
-				"Kha (Kane) Nguyen — Kỹ sư Phần mềm Fullstack, AWS Certified Solutions Architect tại TP. Hồ Chí Minh. Tự động hóa fintech tại Bizzi, Node.js, GraphQL, React.",
+				"Kha (Kane) Nguyen — Kỹ sư Fullstack AI-native, AWS Certified Solutions Architect tại TP. Hồ Chí Minh. Làm sản phẩm cùng một đội coding agent; Node.js, GraphQL, React.",
 			pages: {
 				home: {
 					title: "Trang chủ",
 					description:
-						"Kha (Kane) Nguyen — Kỹ sư Phần mềm Fullstack, AWS Certified Solutions Architect tại TP. Hồ Chí Minh. Dự án, công nghệ, chứng chỉ, blog và kinh nghiệm.",
+						"Kha (Kane) Nguyen — Kỹ sư Fullstack AI-native, AWS Certified Solutions Architect tại TP. Hồ Chí Minh. Dự án, công nghệ, chứng chỉ, blog và kinh nghiệm.",
 				},
 				about: {
 					title: "Giới thiệu",
@@ -549,7 +547,7 @@ export const strings: Record<Language, Strings> = {
 				projects: {
 					title: "Dự án",
 					description:
-						"Các dự án fullstack và backend của Kha (Kane) Nguyen — hóa đơn điện tử doanh nghiệp quy mô lớn, nhắn tin thời gian thực, thanh toán IAP, nhận diện vết nứt bằng AI.",
+						"Các dự án fullstack và backend của Kha (Kane) Nguyen — hóa đơn điện tử doanh nghiệp quy mô lớn, game làm cùng một đội coding agent, nhắn tin thời gian thực, thanh toán IAP, nhận diện vết nứt bằng AI.",
 				},
 				experience: {
 					title: "Kinh nghiệm",
@@ -583,14 +581,13 @@ export const strings: Record<Language, Strings> = {
 			sourceCode: "Mã nguồn",
 		},
 		heroSection: {
-			openToWork: "Sẵn Sàng Nhận Việc",
 			awsBadge: "AWS Certified Solutions Architect",
 			viewProjects: "Xem Dự Án",
 			downloadCv: "Tải CV",
 			roles: [
-				"Kỹ Sư Fullstack · 3 năm",
+				"Kỹ Sư Fullstack AI-native",
 				"AWS Solutions Architect – Associate",
-				"4M+ hóa đơn/tháng tại Bizzi",
+				"Coding agent · Opus review · CI gate",
 				"NestJS · GraphQL · React",
 			],
 		},

@@ -1,6 +1,6 @@
 # Kane Nguyen — Portfolio
 
-Modern React + TypeScript portfolio (Vite + Tailwind + Framer Motion + React Router) showcasing work for junior-to-middle Software Engineer roles.
+Modern React + TypeScript portfolio (Vite + Tailwind + Framer Motion + React Router) for Kha (Kane) Nguyen, AI-native Fullstack Engineer.
 
 ## Highlights
 - Responsive, animated multi-page site (Home, About, Projects, Experience, Education, Contact) with light/dark theme persistence via [src/contexts/ThemeContext.tsx](src/contexts/ThemeContext.tsx).
@@ -10,11 +10,11 @@ Modern React + TypeScript portfolio (Vite + Tailwind + Framer Motion + React Rou
 - Code-splitting via React lazy + Suspense; ready for Vercel deployment.
 
 ## UX/UI Improvement Plan
-- **Narrative:** Reframe hero copy and CTA to highlight “seeking junior/middle backend/full-stack roles,” add proof (metrics, shipped features) per project.
+- **Narrative:** Lead the hero with the AI-native workflow and back it with proof (metrics, shipped features) per project.
 - **Visual system:** Establish a token set for spacing, radii, and color accents; keep consistent gradients and shadows; use purposeful typography (e.g., strong display for hero, readable body for case studies).
 - **Case-study cards:** Add quick tags (team size, role, result), collapse long text by default, and surface primary metric per project; keep filter chips sticky on scroll.
 - **Interaction polish:** Micro-animations on hover/press, reduced motion respect, focus-visible outlines, and keyboard-friendly buttons/links.
-- **Credibility:** Surface current Bizzi role, include “available for junior/middle roles” badge, and add testimonials/reference highlights on Contact.
+- **Credibility:** Add testimonials/reference highlights on Contact.
 - **Performance:** Compress hero/project assets, prefer responsive `object-cover` images, and audit bundle via `npm run analyze`.
 
 ## Quick Start
@@ -51,4 +51,4 @@ If missing, the Contact form falls back to mailto using the email in [src/data/p
 - Default commands: `npm install`, `npm run build`, output `dist`.
 
 ## Hiring Focus
-Positioned for junior-to-middle Software Engineer roles with emphasis on Node.js/TypeScript, React, AWS, and event-driven backends. Ensure visible metrics and current Bizzi experience stay updated in [src/data/portfolio.ts](src/data/portfolio.ts).
+Positioned as an AI-native Fullstack Engineer with emphasis on Node.js/TypeScript, React, AWS, and event-driven backends. Profile copy lives in [src/data/portfolio.en.ts](src/data/portfolio.en.ts) and [src/data/portfolio.vi.ts](src/data/portfolio.vi.ts).

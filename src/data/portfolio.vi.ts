@@ -6,6 +6,8 @@ import {
 	fptAcademyImage,
 	ipaCompaniesImage,
 	ipaLoginImage,
+	moonRabbitTeaGardenImage,
+	neonArcadeImage,
 	pokeLifeImage,
 	proofnImage,
 	tropicalPhimImage,
@@ -21,16 +23,16 @@ import { skills } from "./skills";
 export const portfolioDataVi: PortfolioData = {
 	personalInfo: {
 		name: "Kha (Kane) Nguyen",
-		title: "Kỹ sư Fullstack",
+		title: "Kỹ sư Fullstack AI-native",
 		phone: "+84 915 421 830",
 		email: "nguyenxuankha5371@gmail.com",
 		location: "Thành phố Hồ Chí Minh, Việt Nam",
 		github: "https://github.com/KaneNguyen03",
 		linkedin: "https://www.linkedin.com/in/kha-nguyen-29732a209",
 		tagline:
-			"Kỹ sư fullstack xây dựng tự động hóa fintech tại Bizzi — 4M+ hóa đơn điện tử mỗi tháng, GraphQL microservices trên Node.js, và AWS Certified Solutions Architect.",
+			"Kỹ sư fullstack AI-native, làm ra sản phẩm bằng cách điều phối cả một đội coding agent: agent builder viết code, một agent Claude Opus độc lập review, và chỉ merge khi CI đã qua. Ba năm làm fintech và SaaS trên production, AWS Certified Solutions Architect.",
 		objective:
-			"Kỹ sư Fullstack chuyên về tự động hóa fintech doanh nghiệp. Hiện đang làm việc tại Bizzi, duy trì và mở rộng nền tảng IPA xử lý hơn 4 triệu hóa đơn điện tử/tháng cho các doanh nghiệp FMCG hàng đầu Việt Nam — Masan Consumer, Wincommerce, GS25 và KingFoodMart. 3 năm kinh nghiệm thực chiến xây dựng microservices, GraphQL API, và các pipeline xử lý dữ liệu lớn cùng các đội ngũ tại Việt Nam, Singapore và Hàn Quốc. Tốt nghiệp loại Giỏi tại Đại học FPT.",
+			"Kỹ sư Fullstack AI-native. Tôi làm sản phẩm bằng cách điều phối một đội coding agent chạy trên nhiều model khác nhau: tôi viết brief và tiêu chí nghiệm thu, các agent builder viết code, một agent Claude Opus độc lập review và QA từng thay đổi trước khi merge, và CI là chốt chặn cuối cùng. Moon Rabbit Tea Garden (Unity) và Neon Arcade (Rust + WebAssembly) đều được làm theo cách này. Phía sau là 3 năm kinh nghiệm thực chiến xây dựng microservices, GraphQL API và pipeline dữ liệu lớn cùng các đội ngũ ở Việt Nam, Singapore và Hàn Quốc — gần nhất là ở Bizzi (11/2025 – 11/2026), nơi tôi duy trì và mở rộng nền tảng IPA xử lý hơn 4 triệu hóa đơn điện tử mỗi tháng cho các doanh nghiệp FMCG hàng đầu Việt Nam: Masan Consumer, Wincommerce, GS25 và KingFoodMart. Tốt nghiệp loại Giỏi tại Đại học FPT.",
 	},
 	education: [
 		{
@@ -50,7 +52,7 @@ export const portfolioDataVi: PortfolioData = {
 	workExperience: [
 		{
 			company: "Bizzi",
-			period: "Nov 2025 - Present",
+			period: "Nov 2025 - Nov 2026",
 			position: "Kỹ sư Phần mềm (Fullstack)",
 			clients: ["Masan Consumer", "Wincommerce (WinMart)", "GS25 Vietnam", "KingFoodMart"],
 			highlights: ["45 phút → 5 phút xuất báo cáo", "Thông lượng gấp 9×", "4M+ hóa đơn/tháng"],
@@ -96,8 +98,8 @@ export const portfolioDataVi: PortfolioData = {
 	projects: [
 		{
 			name: "B-eInvoice – AP Automation for Enterprises",
-			period: "Nov 2025 - Present",
-			role: "Kỹ sư Full-stack — nền tảng IPA doanh nghiệp xử lý hơn 4 triệu hóa đơn điện tử/tháng cho Masan Consumer, Wincommerce, GS25 và KingFoodMart.",
+			period: "Nov 2025 - Nov 2026",
+			role: "Kỹ sư Full-stack tại Bizzi — đã tham gia phát triển nền tảng IPA doanh nghiệp xử lý hơn 4 triệu hóa đơn điện tử/tháng cho Masan Consumer, Wincommerce, GS25 và KingFoodMart.",
 			technologies: [
 				"Angular",
 				"Fastify",
@@ -118,6 +120,53 @@ export const portfolioDataVi: PortfolioData = {
 			liveDemo: "",
 			github: "",
 			image: ipaCompaniesImage,
+		},
+		{
+			name: "Neon Arcade – Rust + WebAssembly Game Hub",
+			period: "Nov 2026",
+			role: "Product owner điều phối một đội coding agent — tôi viết brief và tiêu chí nghiệm thu, agent viết code.",
+			technologies: [
+				"Rust",
+				"WebAssembly",
+				"macroquad",
+				"Cloudflare Workers",
+				"Cloudflare Pages",
+				"TypeScript",
+				"Jenkins",
+			],
+			responsibilities: [
+				"Năm mini-game arcade tự thiết kế (Hook Miner, Tank Siege, Link Tiles, Star Flock, Bomb Maze) cùng hai bàn bài Tiến lên và Poker, gom trong một sảnh viết bằng Rust + macroquad và biên dịch sang WebAssembly. Mọi hình ảnh đều vẽ bằng code, âm thanh được tổng hợp ngay khi khởi động.",
+				"Phòng chơi online Tiến lên và Poker chạy trên Cloudflare Durable Objects, dùng chung engine luật bài viết bằng Rust biên dịch sang wasm.",
+				"Dựng harness cho agent: một lệnh kiểm tra duy nhất mà mọi thay đổi phải qua (lint, quét bảo mật, test Rust và server, build release, kiểm tra bằng trình duyệt headless ở bốn kích thước màn hình), cùng bộ golden dataset 15 ca sửa lỗi để đo xem hướng dẫn cho agent có thật sự giúp ích không.",
+				"Thay đổi chạm đến server, tài khoản hay coin phải qua thêm một vòng security review độc lập ngoài code review; Jenkins chạy lại lint, test và quét bảo mật trên main, deploy game lên Cloudflare Pages và xác minh bản live.",
+				"Báo lỗi texture của font atlas lên upstream macroquad (issue #1088) kèm bản sửa đề xuất (PR #1089, đang mở).",
+			],
+			liveDemo: "https://arcade.tropicalphim.com",
+			github: "",
+			image: neonArcadeImage,
+		},
+		{
+			name: "Moon Rabbit Tea Garden – Cozy Idle Game in Unity",
+			period: "Nov 2026",
+			role: "Product owner điều phối một đội coding agent — agent builder viết code, một agent Claude Opus độc lập QA trước khi merge.",
+			technologies: [
+				"Unity",
+				"C#",
+				"URP",
+				"NUnit",
+				"WebGL",
+				"GitHub Actions",
+			],
+			responsibilities: [
+				"Game idle nhẹ nhàng cho điện thoại, có tiếng Việt và tiếng Anh: những chú thỏ trăng trông coi vườn trà và mochi, các trạm vẫn sinh lợi khi người chơi vắng mặt, và khu vườn lớn dần. Chơi được ngay trên trình duyệt (WebGPU, dự phòng WebGL 2).",
+				"Mỗi issue được giao cho một agent builder kèm brief viết sẵn; một agent Claude Opus khác QA pull request trên checkout riêng và ghi kết quả đạt hay không đạt kèm bằng chứng trước khi merge.",
+				"GitHub Actions chạy bộ kiểm tra quy tắc của dự án (số vi phạm tồn đọng không được tăng) và test core bằng C# thuần không cần Unity ở mỗi lần push và pull request; test EditMode của Unity chạy qua một hàng đợi Unity dùng chung.",
+				"Luật chơi (kinh tế, lưu game, nhiệm vụ) viết bằng C# thuần, không phụ thuộc Unity, nên build và test được ngoài engine.",
+				"Các quyết định kiến trúc được ghi lại thành ADR, viết ngược từ code.",
+			],
+			liveDemo: "https://kanenguyen03.github.io/moon-rabbit-tea-garden/",
+			github: "https://github.com/KaneNguyen03/moon-rabbit-tea-garden",
+			image: moonRabbitTeaGardenImage,
 		},
 		{
 			name: "TropicalPhim - Movie Streaming Application",
@@ -144,14 +193,14 @@ export const portfolioDataVi: PortfolioData = {
 				"Triển khai chức năng chia sẻ mạng xã hội cho phim và series.",
 				"Tối ưu hiệu năng với Next.js và tích hợp Ophim API để phân phối nội dung.",
 			],
-			liveDemo: "https://www.tropicalphim.com/",
-			github: "https://github.com/KaneNguyen03/TropicalPhim",
+			liveDemo: "",
+			github: "",
 			image: tropicalPhimImage,
 		},
 		{
 			name: "IPA Expense Ops – Cost Control & Reconciliation",
-			period: "Nov 2025 - Present",
-			role: "Kỹ sư Frontend",
+			period: "Nov 2025 - Nov 2026",
+			role: "Kỹ sư Frontend tại Bizzi",
 			technologies: [
 				"Next.js",
 				"TypeScript",
@@ -166,7 +215,7 @@ export const portfolioDataVi: PortfolioData = {
 				"Kết nối vào các API tiếp nhận chi phí và hiển thị trạng thái thời gian thực với optimistic UI và background refetch.",
 				"Phối hợp cùng đội product/design để triển khai bố cục responsive và tương tác thân thiện với bàn phím cho người dùng vận hành.",
 			],
-			liveDemo: "https://ipa-uat.bizzi.vn/login",
+			liveDemo: "",
 			github: "",
 			image: ipaLoginImage,
 		},

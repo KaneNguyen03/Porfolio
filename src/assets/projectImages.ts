@@ -7,6 +7,8 @@ import claritasImg from "./Claritas.webp";
 import everytalkImg from "./everytalk.png";
 import fptAcademyImg from "./fams.jpg";
 import beinoivceImg from "./ipa.webp";
+import moonRabbitTeaGardenImg from "./moon-rabbit-tea-garden.webp";
+import neonArcadeImg from "./neon-arcade.webp";
 import pokeImg from "./poke.webp";
 import proofnImg from "./proofn.webp";
 import tropicalPhimImg from "./tropical-phim.webp";
@@ -23,6 +25,8 @@ export const everytalkImage = everytalkImg; // Using fallback until everytalk.pn
 export const buildingMaintenanceImage = bmcmsImg;
 export const pokeLifeImage = pokeImg;
 export const fptAcademyImage = fptAcademyImg;
+export const neonArcadeImage = neonArcadeImg;
+export const moonRabbitTeaGardenImage = moonRabbitTeaGardenImg;
 
 // IPA/Bizzi screenshots served from public/projects
 // Place files under: public/projects/ipa-login.png and public/projects/ipa-companies.png
