@@ -68,7 +68,7 @@ const CertificationCard = memo(({ cert, compact = false }: CertificationCardProp
         />
 
         {featured && (
-          <span className="absolute right-5 top-5 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-md shadow-amber-500/30">
+          <span className="relative mb-3 self-end inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white shadow-md shadow-amber-500/30">
             <Sparkles size={11} className="animate-pulse" />
             {t.education.featured}
           </span>
@@ -98,7 +98,7 @@ const CertificationCard = memo(({ cert, compact = false }: CertificationCardProp
           )}
         </div>
 
-        <h3 className={`relative mt-4 font-bold leading-snug text-slate-900 dark:text-white ${compact ? "text-sm line-clamp-2" : "text-base"}`}>
+        <h3 className={`relative mt-4 font-bold leading-snug text-slate-900 dark:text-white ${compact ? "text-sm text-balance line-clamp-3" : "text-base"}`}>
           {cert.name}
         </h3>
 
