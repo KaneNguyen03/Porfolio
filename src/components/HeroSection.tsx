@@ -1,253 +1,175 @@
-"use client";
-
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { ArrowRight, BadgeCheck, Download } from "lucide-react";
-import { memo, useEffect, useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { memo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import cvFile from "../assets/Kane_Nguyen_CV.pdf";
-import avatarImage from "../assets/ava.jpg";
 import { usePortfolioData } from "../data/portfolio";
 import { useTranslation } from "../i18n/useTranslation";
-import { EASING, TRANSITION } from "../lib/motion";
-import HeroBackground from "./HeroBackground";
-import HeroHeadline from "./HeroHeadline";
+import { EASING } from "../lib/motion";
+import { cn } from "../lib/utils";
 import MagneticButton from "./MagneticButton";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
+import Orrery from "./orrery/Orrery";
+import OrreryGlyph from "./orrery/OrreryGlyph";
+import type { OrreryKind } from "./orrery/types";
 
-interface HeroAvatarProps {
-  src: string;
-  alt: string;
-}
+const KINDS: OrreryKind[] = ["brief", "builders", "reviewer", "gate"];
 
-function HeroAvatar({ src, alt }: HeroAvatarProps) {
-  const reduceMotion = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const springRx = useSpring(rx, { stiffness: 140, damping: 16, mass: 0.5 });
-  const springRy = useSpring(ry, { stiffness: 140, damping: 16, mass: 0.5 });
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const el = ref.current;
-    if (!el) return;
-
-    let raf = 0;
-    let pendingRx = 0;
-    let pendingRy = 0;
-
-    function flush() {
-      rx.set(pendingRx);
-      ry.set(pendingRy);
-      raf = 0;
-    }
-
-    function onMove(e: PointerEvent) {
-      if (e.pointerType === "touch") return;
-      const node = ref.current;
-      if (!node) return;
-      const rect = node.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) / (rect.width / 2);
-      const dy = (e.clientY - cy) / (rect.height / 2);
-      pendingRy = Math.max(-5, Math.min(5, dx * 5));
-      pendingRx = Math.max(-5, Math.min(5, -dy * 5));
-      if (!raf) raf = requestAnimationFrame(flush);
-    }
-
-    function onLeave() {
-      pendingRx = 0;
-      pendingRy = 0;
-      if (!raf) raf = requestAnimationFrame(flush);
-    }
-
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    return () => {
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [reduceMotion, rx, ry]);
-
-  return (
-    <motion.div
-      ref={ref}
-      className="relative"
-      style={{ perspective: 700 }}
-      initial={{ opacity: 0, scale: 0.85 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ ...TRANSITION.spring, delay: 0.1 }}
-    >
-      {reduceMotion ? (
-        <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-full blur-xl opacity-40" />
-      ) : (
-        <div className="hero-avatar-shimmer" aria-hidden="true" />
-      )}
-      <motion.img
-        src={src}
-        alt={alt}
-        style={
-          reduceMotion
-            ? undefined
-            : {
-                rotateX: springRx,
-                rotateY: springRy,
-                transformStyle: "preserve-3d",
-                willChange: "transform",
-              }
-        }
-        className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full object-cover border-4 border-white/80 dark:border-slate-800/80 shadow-2xl"
-      />
-    </motion.div>
-  );
-}
+const rise = (delay: number) => ({
+	initial: { opacity: 0, y: 18 },
+	animate: { opacity: 1, y: 0 },
+	transition: { duration: 0.9, ease: EASING, delay },
+});
 
 const HeroSection = memo(() => {
-  const { personalInfo, certifications } = usePortfolioData();
-  const featuredCert = certifications.find((c) => c.featured);
-  const { t } = useTranslation();
-  const sectionRef = useRef<HTMLElement>(null);
+	const { personalInfo, certifications } = usePortfolioData();
+	const featuredCert = certifications.find((c) => c.featured);
+	const { t } = useTranslation();
+	const reduceMotion = useReducedMotion();
+	const sectionRef = useRef<HTMLElement>(null);
+	const [highlight, setHighlight] = useState<OrreryKind | null>(null);
+	const [pinned, setPinned] = useState<OrreryKind | null>(null);
+	const [briefSignal, setBriefSignal] = useState(0);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
+	const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+	const textY = useTransform(scrollYProgress, [0, 1], [0, -80]);
+	const textOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+	const orreryOpacity = useTransform(scrollYProgress, [0.2, 1], [1, 0.15]);
 
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.95]);
+	const active = highlight ?? pinned;
+	const nameParts = personalInfo.name.match(/^(\S+)\s+(\(\S+\))\s+(.+)$/);
 
-  const { scrollY } = useScroll();
-  const indicatorOpacity = useTransform(scrollY, (y) => {
-    if (typeof window === "undefined") return 1;
-    const vh = window.innerHeight;
-    if (y < vh * 0.25) return 1;
-    if (y > vh * 0.5) return 0;
-    return 1 - (y - vh * 0.25) / (vh * 0.25);
-  });
+	return (
+		<section ref={sectionRef} className="relative isolate overflow-hidden" aria-labelledby="hero-title">
+			<div className="container-width relative flex min-h-[calc(100svh-4rem)] flex-col pb-14 lg:justify-center lg:pt-6">
+				<div className="grid items-center lg:grid-cols-12">
+				<motion.div
+					style={reduceMotion ? undefined : { opacity: orreryOpacity }}
+					className="-mx-4 h-[clamp(250px,70vw,420px)] sm:-mx-6 lg:order-last lg:col-span-6 lg:-mr-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:ml-0 lg:h-[min(72svh,640px)]"
+				>
+					<Orrery
+						labels={t.home.orreryLabels}
+						highlight={active}
+						progress={scrollYProgress}
+						briefSignal={briefSignal}
+						className="h-full w-full cursor-crosshair"
+					/>
+				</motion.div>
+				<motion.div style={reduceMotion ? undefined : { y: textY, opacity: textOpacity }} className="relative z-10 max-w-2xl lg:col-span-6 lg:max-w-none lg:pr-4">
+					<motion.p {...rise(0)} className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
+						<span className="status-dot" aria-hidden="true" />
+						<span>{personalInfo.title}</span>
+						<span aria-hidden="true" className="text-faint">/</span>
+						<span>{personalInfo.location}</span>
+					</motion.p>
 
-  return (
-    <motion.section
-      ref={sectionRef}
-      style={{ opacity: heroOpacity, scale: heroScale }}
-      className="relative min-h-[90vh] flex items-center justify-center overflow-hidden"
-    >
-      <HeroBackground />
+					<h1 id="hero-title" className="display mt-6 text-[clamp(3rem,10.5vw,6.75rem)] leading-[0.9]">
+						{nameParts ? (
+							<>
+								<span className="block overflow-hidden pb-[0.06em]">
+									<motion.span className="block" {...rise(0.05)}>
+										{nameParts[1]} <em className="text-accent">{nameParts[2]}</em>
+									</motion.span>
+								</span>
+								<span className="block overflow-hidden pb-[0.08em]">
+									<motion.span className="block" {...rise(0.12)}>
+										{nameParts[3]}
+									</motion.span>
+								</span>
+							</>
+						) : (
+							personalInfo.name
+						)}
+					</h1>
 
-      <div className="relative z-10 container-width max-w-6xl mx-auto px-4 py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-4 flex justify-center lg:justify-end">
-            <HeroAvatar src={avatarImage} alt={personalInfo.name} />
-          </div>
+					<motion.p {...rise(0.25)} className="mt-7 max-w-xl text-lg leading-relaxed text-ink sm:text-xl">
+						{t.home.heroLead}
+					</motion.p>
+					<motion.p {...rise(0.32)} className="mt-3 max-w-xl text-base text-muted">
+						{t.home.heroSub}
+					</motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...TRANSITION.base, delay: 0.2 }}
-            className="lg:col-span-8 text-center lg:text-left"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...TRANSITION.base, delay: 0.3 }}
-              className="flex flex-wrap justify-center lg:justify-start gap-2 mb-6"
-            >
-              <Badge className="rounded-full px-4 py-1.5 bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 normal-case tracking-normal">
-                <span className="relative mr-2 flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                {personalInfo.title}
-              </Badge>
-              {featuredCert && (
-                <a
-                  href={featuredCert.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${t.heroSection.awsBadge} (${t.common.opensInNewTab})`}
-                  className="group inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-4 py-1.5 text-xs font-semibold text-amber-800 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md hover:shadow-amber-500/20 dark:border-amber-800 dark:bg-amber-900/30 dark:text-amber-200"
-                >
-                  <BadgeCheck size={14} className="text-amber-600 dark:text-amber-300" />
-                  {t.heroSection.awsBadge}
-                </a>
-              )}
-            </motion.div>
+					<motion.div {...rise(0.4)} className="mt-9 flex flex-wrap items-center gap-3">
+						<MagneticButton>
+							<Link
+								to="/projects"
+								className="group inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper hover:bg-accent-fill hover:text-[#121417]"
+							>
+								{t.heroSection.viewProjects}
+								<ArrowRight size={16} className="transition-transform duration-300 ease-orbit group-hover:translate-x-1" />
+							</Link>
+						</MagneticButton>
+						<MagneticButton>
+							<a
+								href={cvFile}
+								download="Kane_Nguyen_CV.pdf"
+								className="group inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 text-sm font-medium text-ink hover:border-ink"
+							>
+								{t.heroSection.downloadCv}
+								<Download size={16} className="transition-transform duration-300 ease-orbit group-hover:translate-y-0.5" />
+							</a>
+						</MagneticButton>
+						{featuredCert && (
+							<a
+								href={featuredCert.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								className="group inline-flex min-h-12 items-center gap-2 px-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-ink"
+							>
+								<span className="h-2 w-2 rounded-full bg-accent-fill" aria-hidden="true" />
+								<span className="link-underline">{t.heroSection.awsBadge}</span>
+								<ArrowUpRight size={13} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+								<span className="sr-only">({t.common.opensInNewTab})</span>
+							</a>
+						)}
+					</motion.div>
+				</motion.div>
+				</div>
 
-            <HeroHeadline name={personalInfo.name} roles={t.heroSection.roles} />
-
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ ...TRANSITION.base, delay: 0.8 }}
-              className="text-base md:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0"
-            >
-              {personalInfo.tagline}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...TRANSITION.base, delay: 1.0 }}
-              className="flex flex-wrap justify-center lg:justify-start gap-4"
-            >
-              <MagneticButton>
-                <Button
-                  asChild
-                  size="lg"
-                  className="rounded-full px-8 gap-2 group relative overflow-hidden"
-                >
-                  <Link to="/projects">
-                    <span className="cta-ripple-glow" aria-hidden="true" />
-                    <span className="relative z-10">{t.heroSection.viewProjects}</span>
-                    <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-rotate-12" />
-                  </Link>
-                </Button>
-              </MagneticButton>
-              <MagneticButton>
-                <Button
-                  variant="outline"
-                  asChild
-                  size="lg"
-                  className="rounded-full px-8 gap-2 group relative overflow-hidden"
-                >
-                  <a href={cvFile} download="Kane_Nguyen_CV.pdf">
-                    <span className="cta-ripple-glow" aria-hidden="true" />
-                    <span className="relative z-10">{t.heroSection.downloadCv}</span>
-                    <Download className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-y-0.5" />
-                  </a>
-                </Button>
-              </MagneticButton>
-            </motion.div>
-          </motion.div>
-        </div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        style={{ opacity: indicatorOpacity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 pointer-events-none"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, ease: EASING }}
-          className="w-6 h-10 rounded-full border-2 border-slate-400 dark:border-slate-600 flex justify-center pt-2"
-        >
-          <div className="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-600" />
-        </motion.div>
-      </motion.div>
-    </motion.section>
-  );
+				<motion.div {...rise(0.55)} className="relative z-10 mt-14 lg:mt-10">
+					<div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+						<h2 className="eyebrow">{t.home.legendTitle}</h2>
+						<button
+							type="button"
+							onClick={() => setBriefSignal((n) => n + 1)}
+							className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-accent"
+						>
+							<span className="inline-block h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-current transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+							{t.home.sendBrief}
+						</button>
+					</div>
+					<ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
+						{KINDS.map((kind) => {
+							const item = t.home.legend[kind];
+							const isActive = active === kind;
+							return (
+								<li key={kind} className="border-b border-line lg:border-b-0">
+									<button
+										type="button"
+										aria-pressed={pinned === kind}
+										onPointerEnter={(e) => e.pointerType === "mouse" && setHighlight(kind)}
+										onPointerLeave={() => setHighlight(null)}
+										onFocus={() => setHighlight(kind)}
+										onBlur={() => setHighlight(null)}
+										onClick={() => setPinned((p) => (p === kind ? null : kind))}
+										className={cn(
+											"group flex w-full items-start gap-3 py-4 text-left transition-opacity duration-300",
+											active && !isActive ? "opacity-45" : "opacity-100",
+										)}
+									>
+										<OrreryGlyph kind={kind} className="mt-0.5 h-5 w-5 shrink-0" />
+										<span className="min-w-0">
+											<span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ink">{item.label}</span>
+											<span className="mt-1 block text-sm leading-snug text-muted">{item.body}</span>
+										</span>
+									</button>
+								</li>
+							);
+						})}
+					</ul>
+				</motion.div>
+			</div>
+		</section>
+	);
 });
 
 HeroSection.displayName = "HeroSection";

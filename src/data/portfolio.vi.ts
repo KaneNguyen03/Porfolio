@@ -169,6 +169,21 @@ export const portfolioDataVi: PortfolioData = {
 			image: moonRabbitTeaGardenImage,
 		},
 		{
+			name: "Poke Life v2 – Agent-built Rebuild",
+			period: "2026 (đang làm)",
+			role: "Product owner điều phối một đội coding agent — tôi viết kế hoạch và ra quyết định; agent builder đưa vào từng pull request một và một agent review QA từng PR.",
+			technologies: ["NestJS", "Prisma", "PostgreSQL", "React 19", "Vite", "Tailwind CSS 4", "Zod", "GitHub Actions"],
+			responsibilities: [
+				"Làm lại ứng dụng poke bowl năm 2024: khách tự chọn nguyên liệu cho bát trong khi tổng calo và giá cập nhật theo từng lựa chọn, đặt hàng với thanh toán giả lập và theo dõi đơn theo thời gian thực; admin quản lý thực đơn, bảng đơn hàng và chat hỗ trợ. Giao diện tiếng Anh và tiếng Việt.",
+				"Lên kế hoạch thành 25 pull request được đưa vào lần lượt, mỗi PR ghi sẵn đường dẫn, thay đổi và cách kiểm chứng trước khi bắt đầu.",
+				"Agent builder và agent review làm theo các skill nằm ngay trong repo: build một PR theo kế hoạch, review PR (chạy lại, cố tình phá, xếp hạng lỗi, giữ bằng chứng) và sửa theo review theo kiểu red-then-green. Một QA log ghi mỗi PR một dòng với kết luận và commit đã review.",
+				"NestJS + Prisma trên Postgres và React 19 + Vite + Tailwind 4, dùng chung schema Zod để API và web kiểm tra cùng một hợp đồng dữ liệu.",
+				"CI chạy lint, typecheck, test, build và npm audit.",
+			],
+			liveDemo: "",
+			github: "https://github.com/KaneNguyen03/poke-life",
+		},
+		{
 			name: "TropicalPhim - Movie Streaming Application",
 			period: "2025",
 			role: "Lập trình viên Full-stack",

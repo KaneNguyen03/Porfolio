@@ -1,68 +1,72 @@
-"use client";
-
 import { motion } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
 import { memo } from "react";
 import { Link } from "react-router-dom";
 import { usePortfolioData } from "../data/portfolio";
 import { useTranslation } from "../i18n/useTranslation";
-import { TRANSITION } from "../lib/motion";
+import { EASING } from "../lib/motion";
 import MagneticButton from "./MagneticButton";
-import { Button } from "./ui/button";
 
-// Closing conversion band: the home page previously ended straight into the
-// footer with no "hire me" moment after five content sections.
 const HomeCtaBand = memo(() => {
-  const { personalInfo } = usePortfolioData();
-  const { t } = useTranslation();
+	const { personalInfo } = usePortfolioData();
+	const { t } = useTranslation();
 
-  return (
-    <section className="py-20">
-      <div className="container-width max-w-5xl mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-10%" }}
-          transition={TRANSITION.slow}
-          className="relative overflow-hidden rounded-3xl border border-indigo-200/60 dark:border-indigo-900/50 bg-white/80 dark:bg-slate-900/70 backdrop-blur-xl px-6 py-12 sm:px-12 sm:py-16 text-center shadow-xl shadow-indigo-500/10"
-        >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-sky-500/5 to-purple-500/10" />
-          <div aria-hidden="true" className="pointer-events-none absolute -top-24 left-1/2 h-48 w-96 -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500 to-sky-500 opacity-20 blur-3xl" />
-
-          <div className="relative">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-300 mb-3">
-              {t.home.ctaEyebrow}
-            </p>
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">
-              <span className="gradient-text-animated">{t.home.ctaTitle}</span>
-            </h2>
-            <p className="text-slate-600 dark:text-slate-400 max-w-xl mx-auto mb-8">
-              {t.home.ctaBody}
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
-              <MagneticButton>
-                <Button asChild size="lg" className="rounded-full px-8 gap-2 group relative overflow-hidden">
-                  <Link to="/contact">
-                    <span className="cta-ripple-glow" aria-hidden="true" />
-                    <span className="relative z-10">{t.home.ctaPrimary}</span>
-                    <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </Link>
-                </Button>
-              </MagneticButton>
-              <MagneticButton>
-                <Button asChild variant="outline" size="lg" className="rounded-full px-8 gap-2">
-                  <a href={`mailto:${personalInfo.email}`}>
-                    <Mail className="h-4 w-4" />
-                    {t.home.ctaSecondary}
-                  </a>
-                </Button>
-              </MagneticButton>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
+	return (
+		<section className="pb-24 md:pb-32" aria-labelledby="cta-title">
+			<div className="container-width">
+				<motion.div
+					initial={{ opacity: 0, y: 28 }}
+					whileInView={{ opacity: 1, y: 0 }}
+					viewport={{ once: true, margin: "-10% 0px" }}
+					transition={{ duration: 1, ease: EASING }}
+					className="relative overflow-hidden rounded-[28px] bg-ink px-6 py-16 text-paper sm:px-12 md:py-24"
+				>
+					<svg viewBox="0 0 600 600" className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] opacity-30 md:-right-24" aria-hidden="true">
+						<g fill="none" stroke="currentColor" strokeOpacity="0.5">
+							<circle cx="300" cy="300" r="120" />
+							<circle cx="300" cy="300" r="190" />
+							<circle cx="300" cy="300" r="260" strokeDasharray="5 6" />
+						</g>
+						<g className="orbit-spin">
+							<circle cx="420" cy="300" r="7" fill="currentColor" />
+							<circle cx="300" cy="110" r="5" fill="currentColor" />
+						</g>
+						<circle cx="300" cy="300" r="20" fill="var(--accent-fill)" />
+					</svg>
+					<div className="relative max-w-2xl">
+						<p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70">
+							<span className="status-dot mr-3 align-middle" aria-hidden="true" />
+							{t.home.ctaEyebrow}
+						</p>
+						<h2 id="cta-title" className="display mt-6 text-[clamp(2.5rem,6vw,4.75rem)] leading-[1]">
+							{t.home.ctaTitle}
+						</h2>
+						<p className="mt-6 max-w-xl text-base leading-relaxed text-paper/75">{t.home.ctaBody}</p>
+						<div className="mt-10 flex flex-wrap gap-3">
+							<MagneticButton>
+								<Link
+									to="/contact"
+									className="group inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 text-sm font-medium text-ink hover:bg-accent-fill hover:text-[#121417]"
+								>
+									{t.home.ctaPrimary}
+									<ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+								</Link>
+							</MagneticButton>
+							<MagneticButton>
+								<a
+									href={`mailto:${personalInfo.email}`}
+									className="inline-flex h-12 items-center gap-2 rounded-full border border-paper/30 px-6 text-sm font-medium text-paper hover:border-paper"
+								>
+									<Mail size={16} />
+									{t.home.ctaSecondary}
+								</a>
+							</MagneticButton>
+						</div>
+					</div>
+				</motion.div>
+			</div>
+		</section>
+	);
 });
 
 HomeCtaBand.displayName = "HomeCtaBand";
