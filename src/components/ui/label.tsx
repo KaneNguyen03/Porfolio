@@ -1,21 +1,17 @@
-import * as React from "react";
+import type * as React from "react";
 
 import { cn } from "../../lib/utils";
 
-const Label = React.forwardRef<
-  HTMLLabelElement,
-  React.LabelHTMLAttributes<HTMLLabelElement>
->(({ className, ...props }, ref) => (
-  // biome-ignore lint/a11y/noLabelWithoutControl: This is a reusable UI component that can be used with or without controls
-  <label
-    ref={ref}
-    className={cn(
-      "font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-muted",
-      className,
-    )}
-    {...props}
-  />
-));
-Label.displayName = "Label";
+interface LabelProps {
+	htmlFor: string;
+	children: React.ReactNode;
+	className?: string;
+}
+
+const Label = ({ htmlFor, children, className }: LabelProps) => (
+	<label htmlFor={htmlFor} className={cn("font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-muted", className)}>
+		{children}
+	</label>
+);
 
 export { Label };

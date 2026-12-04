@@ -104,7 +104,6 @@ export const SheetContent = ({
     <AnimatePresence>
       {open && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -115,7 +114,6 @@ export const SheetContent = ({
             style={{ willChange: "opacity" }}
           />
 
-          {/* Content */}
           <motion.div
             initial={{ x: side === "right" ? "100%" : "-100%" }}
             animate={{ x: 0 }}
@@ -137,10 +135,7 @@ export const SheetContent = ({
               side === "left" && "inset-y-0 left-0 border-r border-line",
               className,
             )}
-            style={{ 
-              willChange: "transform",
-              transform: "translateZ(0)" // Force GPU layer
-            }}
+            style={{ willChange: "transform" }}
           >
             <button
               ref={closeRef}
