@@ -1,4 +1,4 @@
-import { type MotionValue, useMotionValueEvent, useReducedMotion } from "framer-motion";
+import { type MotionValue, useMotionValueEvent } from "framer-motion";
 import { memo, useEffect, useRef, useState } from "react";
 import { useTheme } from "../../contexts/ThemeContext";
 import { cn } from "../../lib/utils";
@@ -21,6 +21,19 @@ function canRunScene(): boolean {
 	} catch {
 		return false;
 	}
+}
+
+const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
+
+function usePrefersReducedMotion(): boolean {
+	const [reduce, setReduce] = useState(() => window.matchMedia(REDUCE_QUERY).matches);
+	useEffect(() => {
+		const mq = window.matchMedia(REDUCE_QUERY);
+		const onChange = () => setReduce(mq.matches);
+		mq.addEventListener("change", onChange);
+		return () => mq.removeEventListener("change", onChange);
+	}, []);
+	return reduce;
 }
 
 function whenIdleAfterLoad(cb: () => void): () => void {
@@ -49,7 +62,7 @@ interface OrreryProps {
 
 const Orrery = memo(({ labels, highlight, progress, briefSignal, className }: OrreryProps) => {
 	const { theme } = useTheme();
-	const reduceMotion = useReducedMotion();
+	const reduceMotion = usePrefersReducedMotion();
 	const containerRef = useRef<HTMLDivElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const labelRefs = useRef<Partial<Record<OrreryKind, HTMLSpanElement | null>>>({});
