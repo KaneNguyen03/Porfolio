@@ -69,7 +69,7 @@ const HeroSection = memo(() => {
 									<motion.span className="block" {...rise(0.05)}>
 										{nameParts[1]} <em className="text-accent">{nameParts[2]}</em>
 									</motion.span>
-								</span>
+								</span>{" "}
 								<span className="block overflow-hidden pb-[0.08em]">
 									<motion.span className="block" {...rise(0.12)}>
 										{nameParts[3]}

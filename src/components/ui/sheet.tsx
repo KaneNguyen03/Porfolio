@@ -70,11 +70,13 @@ export const SheetContent = ({
   className,
   side = "right",
   closeLabel = "Close",
+  label,
 }: {
   children: React.ReactNode;
   className?: string;
   side?: "top" | "bottom" | "left" | "right";
   closeLabel?: string;
+  label?: string;
 }) => {
   const context = React.useContext(SheetContext);
   if (!context) throw new Error("SheetContent must be used within Sheet");
@@ -118,6 +120,7 @@ export const SheetContent = ({
             }}
             role="dialog"
             aria-modal="true"
+            aria-label={label}
             className={cn(
               "fixed z-[100] bg-paper text-ink shadow-2xl outline-none",
               "h-[100dvh] w-[300px] sm:w-[360px]",
@@ -132,6 +135,7 @@ export const SheetContent = ({
           >
             <button
               type="button"
+              autoFocus
               className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/[0.06]"
               onClick={() => setOpen(false)}
             >

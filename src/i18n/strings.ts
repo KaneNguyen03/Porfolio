@@ -26,6 +26,7 @@ export interface Strings {
 		switchToLight: string;
 		playVideo: (title: string) => string;
 		close: string;
+		menu: string;
 		subject: string;
 	};
 	home: {
@@ -209,6 +210,7 @@ export const strings: Record<Language, Strings> = {
 			switchToLight: "Switch to light theme",
 			playVideo: (title) => `Play video: ${title}`,
 			close: "Close",
+			menu: "Menu",
 			subject: "Subject",
 		},
 		home: {
@@ -444,6 +446,7 @@ export const strings: Record<Language, Strings> = {
 			switchToLight: "Chuyển sang giao diện sáng",
 			playVideo: (title) => `Phát video: ${title}`,
 			close: "Đóng",
+			menu: "Menu",
 			subject: "Tiêu đề",
 		},
 		home: {

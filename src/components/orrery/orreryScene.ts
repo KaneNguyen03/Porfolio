@@ -689,6 +689,7 @@ export function createOrrery(options: OrreryOptions): OrreryHandle | null {
 	const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
 	let width = 1;
 	let height = 1;
+	const timers = new Set<number>();
 
 	const sendBrief = () => {
 		const wave = waves.find((w) => !w.active);
@@ -699,7 +700,11 @@ export function createOrrery(options: OrreryOptions): OrreryHandle | null {
 		}
 		emitPulse(tmpB.set(0, 0, 0), tmpColor.set(palette.brief), 0.3, 1.1, 0.9, 0.9);
 		BUILDER_RADII.forEach((r, i) => {
-			window.setTimeout(() => spawnCommit(i), 260 + r * 220);
+			const id = window.setTimeout(() => {
+				timers.delete(id);
+				spawnCommit(i);
+			}, 260 + r * 220);
+			timers.add(id);
 		});
 	};
 
@@ -959,6 +964,7 @@ export function createOrrery(options: OrreryOptions): OrreryHandle | null {
 		sendBrief,
 		dispose() {
 			stop();
+			for (const id of timers) window.clearTimeout(id);
 			io.disconnect();
 			ro.disconnect();
 			window.removeEventListener("pointermove", onPointerMove);

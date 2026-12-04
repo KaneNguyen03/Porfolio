@@ -80,9 +80,11 @@ const Footer = () => {
 					</div>
 				</div>
 
-				<p aria-hidden="true" className="display mt-20 select-none overflow-hidden whitespace-nowrap text-[clamp(3.5rem,15vw,12rem)] leading-[0.85] tracking-[-0.04em] text-ink/[0.07]">
-					Kane Nguyen
-				</p>
+				<svg viewBox="0 0 1000 150" className="mt-20 w-full select-none text-ink/[0.07]" aria-hidden="true" focusable="false">
+					<text x="0" y="128" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="currentColor" fontFamily="var(--font-display)" fontSize="168" letterSpacing="-6">
+						Kane Nguyen
+					</text>
+				</svg>
 
 				<div className="mt-8 flex flex-col gap-2 border-t border-line pt-6 font-mono text-[11px] tracking-wide text-faint sm:flex-row sm:items-center sm:justify-between">
 					<p>

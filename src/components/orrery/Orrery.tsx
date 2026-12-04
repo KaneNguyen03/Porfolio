@@ -140,7 +140,7 @@ const Orrery = memo(({ labels, highlight, progress, briefSignal, className }: Or
 						"pointer-events-none absolute left-0 top-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.18em] text-muted will-change-transform",
 						kind === "brief" ? "pl-10 data-[flip=true]:pr-10" : "pl-5 data-[flip=true]:pr-5",
 						"data-[flip=true]:pl-0",
-						live ? "block" : "hidden",
+						live ? "hidden md:block" : "hidden",
 					)}
 				>
 					<span className="-translate-y-1/2 inline-block">{labels[kind]}</span>

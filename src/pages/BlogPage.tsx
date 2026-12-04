@@ -1,134 +1,91 @@
-"use client";
-
 import { AnimatePresence, motion } from "framer-motion";
-import { Calendar } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { memo, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import SEO from "../components/SEO";
-import { Badge } from "../components/ui/badge";
-import { Card, CardContent } from "../components/ui/card";
 import { useBlogPosts } from "../data/blog";
 import { useTranslation } from "../i18n/useTranslation";
-import { fadeUpItem, staggerContainer } from "../lib/motion";
+import { EASING } from "../lib/motion";
+import { cn } from "../lib/utils";
 
 const BlogPage = () => {
-  const blogPosts = useBlogPosts();
-  const { t } = useTranslation();
-  const allTags = useMemo(
-    () => [...new Set(blogPosts.flatMap((p) => p.tags))].sort(),
-    [blogPosts],
-  );
-  const [activeTag, setActiveTag] = useState<string | null>(null);
+	const blogPosts = useBlogPosts();
+	const { t } = useTranslation();
+	const allTags = useMemo(() => [...new Set(blogPosts.flatMap((p) => p.tags))].sort(), [blogPosts]);
+	const [activeTag, setActiveTag] = useState<string | null>(null);
+	const filtered = activeTag ? blogPosts.filter((p) => p.tags.includes(activeTag)) : blogPosts;
 
-  const filtered = activeTag
-    ? blogPosts.filter((p) => p.tags.includes(activeTag))
-    : blogPosts;
+	const tagButton = (active: boolean) =>
+		cn(
+			"min-h-9 rounded-full border px-3.5 font-mono text-[11px] tracking-wide",
+			active ? "border-ink bg-ink text-paper" : "border-line text-muted hover:border-line-strong hover:text-ink",
+		);
 
-  const container = staggerContainer(0.06, 0.04);
-  const item = fadeUpItem(12);
+	return (
+		<div className="pb-24 pt-14 sm:pt-20">
+			<SEO title={t.seo.pages.blog.title} description={t.seo.pages.blog.description} />
 
-  return (
-    <div className="py-16 sm:py-24 min-h-screen">
-      <SEO title={t.seo.pages.blog.title} description={t.seo.pages.blog.description} />
+			<div className="container-width">
+				<PageHeader eyebrow={t.nav.blog} title={t.home.technicalLabTitle} subtitle={t.home.technicalLabSubtitle} className="mb-10 md:mb-12" />
 
-      <div className="container-width max-w-6xl mx-auto px-4">
-        <PageHeader eyebrow={t.nav.blog} title={t.home.technicalLabTitle} subtitle={t.home.technicalLabSubtitle} className="mb-12" />
+				<div className="mb-8 flex flex-wrap gap-2">
+					<button type="button" onClick={() => setActiveTag(null)} aria-pressed={activeTag === null} className={tagButton(activeTag === null)}>
+						{t.common.all}
+					</button>
+					{allTags.map((tag) => (
+						<button
+							key={tag}
+							type="button"
+							onClick={() => setActiveTag(tag === activeTag ? null : tag)}
+							aria-pressed={activeTag === tag}
+							className={tagButton(activeTag === tag)}
+						>
+							#{tag}
+						</button>
+					))}
+				</div>
 
-        {/* Tag filters */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          <button
-            onClick={() => setActiveTag(null)}
-            className={`px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-              activeTag === null
-                ? "bg-indigo-600 text-white shadow-md"
-                : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
-            }`}
-          >
-            {t.common.all}
-          </button>
-          {allTags.map((tag) => (
-            <button
-              key={tag}
-              onClick={() => setActiveTag(tag === activeTag ? null : tag)}
-              className={`px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all ${
-                activeTag === tag
-                  ? "bg-indigo-600 text-white shadow-md"
-                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
-              }`}
-            >
-              #{tag}
-            </button>
-          ))}
-        </div>
+				<ul className="border-t border-line">
+					<AnimatePresence mode="popLayout" initial={false}>
+						{filtered.map((post, i) => (
+							<motion.li
+								key={post.slug}
+								layout
+								initial={{ opacity: 0, y: 16 }}
+								animate={{ opacity: 1, y: 0 }}
+								exit={{ opacity: 0, transition: { duration: 0.15 } }}
+								transition={{ duration: 0.6, ease: EASING, delay: i * 0.04 }}
+								className="border-b border-line"
+							>
+								<Link to={`/blog/${post.slug}`} className="group grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-6">
+									<span className="font-mono text-[11px] tracking-wide text-muted md:col-span-2">{post.date}</span>
+									<span className="md:col-span-7">
+										<span className="display block text-2xl leading-snug text-ink transition-colors duration-300 group-hover:text-accent md:text-3xl">
+											{post.title}
+										</span>
+										<span className="mt-2 block text-[15px] leading-relaxed text-muted">{post.excerpt}</span>
+									</span>
+									<span className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
+										<span className="flex flex-wrap gap-1.5">
+											{post.tags.map((tag) => (
+												<span key={tag} className="chip">
+													#{tag}
+												</span>
+											))}
+										</span>
+										<ArrowRight size={18} className="shrink-0 text-faint transition-all duration-300 group-hover:translate-x-1 group-hover:text-ink" />
+									</span>
+								</Link>
+							</motion.li>
+						))}
+					</AnimatePresence>
+				</ul>
 
-        {/* Blog posts grid */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          <AnimatePresence mode="popLayout">
-            {filtered.map((post) => (
-              <motion.div
-                key={post.slug}
-                layout
-                variants={item}
-                initial="hidden"
-                animate="visible"
-                exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.15 } }}
-              >
-                <Link to={`/blog/${post.slug}`} className="block h-full">
-                  <Card className="h-full bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300 group cursor-pointer">
-                    <CardContent className="p-6 flex flex-col h-full">
-                      <div className="flex flex-wrap gap-1.5 mb-3">
-                        {post.tags.map((tag) => (
-                          <Badge
-                            key={tag}
-                            variant="sky"
-                            className="text-[11px] font-bold px-1.5 py-0.5"
-                          >
-                            #{tag}
-                          </Badge>
-                        ))}
-                      </div>
-
-                      <h3 className="text-base font-bold dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors line-clamp-2">
-                        {post.title}
-                      </h3>
-
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
-                        <Calendar size={11} />
-                        <span>{post.date}</span>
-                      </div>
-
-                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed flex-1 line-clamp-3">
-                        {post.excerpt}
-                      </p>
-
-                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800">
-                        <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 group-hover:gap-2 transition-all inline-flex items-center gap-1">
-                          {t.common.readMore}
-                          <span className="group-hover:translate-x-0.5 transition-transform">→</span>
-                        </span>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {filtered.length === 0 && activeTag && (
-          <p className="text-center text-slate-500 py-12">
-            {t.home.noPostsWithTag(activeTag)}
-          </p>
-        )}
-      </div>
-    </div>
-  );
+				{filtered.length === 0 && activeTag && <p className="py-12 text-center text-muted">{t.home.noPostsWithTag(activeTag)}</p>}
+			</div>
+		</div>
+	);
 };
 
 export default memo(BlogPage);

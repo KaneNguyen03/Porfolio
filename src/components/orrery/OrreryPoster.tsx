@@ -84,8 +84,8 @@ const OrreryPoster = memo(({ labels, className }: OrreryPosterProps) => (
 		<g fontFamily="var(--font-mono)" fontSize="13" letterSpacing="1.5" fill="var(--muted)">
 			<text x={CX + 32} y={CY - 18}>{labels.brief.toUpperCase()}</text>
 			<text x={builderC.x + 14} y={builderC.y - 10}>{labels.builders.toUpperCase()}</text>
-			<text x={reviewer.x + 30} y={reviewer.y + 5}>{labels.reviewer.toUpperCase()}</text>
-			<text x={gateHit.x + 18} y={gateHit.y + 28}>{labels.gate.toUpperCase()}</text>
+			<text x={reviewer.x - 32} y={reviewer.y - 14} textAnchor="end">{labels.reviewer.toUpperCase()}</text>
+			<text x={gateHit.x - 14} y={gateHit.y + 34} textAnchor="end">{labels.gate.toUpperCase()}</text>
 		</g>
 	</svg>
 ));

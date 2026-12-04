@@ -65,7 +65,7 @@ const MobileNav = memo(() => {
 						<Menu size={20} />
 					</button>
 				</SheetTrigger>
-				<SheetContent side="right" className="p-6" closeLabel={t.common.close}>
+				<SheetContent side="right" className="p-6" closeLabel={t.common.close} label={t.common.menu}>
 					<nav className="mt-14 flex flex-col">
 						{NAV_ITEMS.map((item, i) => (
 							<NavLink

@@ -1,171 +1,129 @@
-"use client";
-
 import { motion } from "framer-motion";
-import {
-  Briefcase,
-  Cloud,
-  Code,
-  Database,
-  GitBranch,
-  Layers,
-  MapPin,
-  Server,
-  Trophy,
-  TrendingUp,
-} from "lucide-react";
 import { memo } from "react";
 import avatarImage from "../assets/ava.jpg";
 import PageHeader from "../components/PageHeader";
 import SEO from "../components/SEO";
-import { Badge } from "../components/ui/badge";
-import { Card, CardContent } from "../components/ui/card";
 import { usePortfolioData } from "../data/portfolio";
 import { useTranslation } from "../i18n/useTranslation";
 import { calculateExperienceYears } from "../lib/experience";
-import { TRANSITION, cardHover, fadeUpItem, staggerContainer } from "../lib/motion";
+import { EASING } from "../lib/motion";
 
 const AboutPage = () => {
-  const { personalInfo, skills, awards, workExperience } = usePortfolioData();
-  const { t } = useTranslation();
+	const { personalInfo, skills, awards, workExperience } = usePortfolioData();
+	const { t } = useTranslation();
 
-  const experienceYears = calculateExperienceYears(workExperience);
-  const technologiesCount = new Set(
-    [
-      ...skills.programmingLanguages,
-      ...skills.frontend,
-      ...skills.backend,
-      ...skills.databases,
-      ...skills.devops,
-      ...skills.vcs,
-      ...skills.architecture,
-    ]
-      .map((item) => item.trim())
-      .filter(Boolean),
-  ).size;
+	const experienceYears = calculateExperienceYears(workExperience);
+	const technologiesCount = new Set(
+		[...skills.programmingLanguages, ...skills.frontend, ...skills.backend, ...skills.databases, ...skills.devops, ...skills.vcs, ...skills.architecture]
+			.map((item) => item.trim())
+			.filter(Boolean),
+	).size;
 
+	const skillCategories = [
+		{ title: t.about.skillCategories.languages, skills: skills.programmingLanguages },
+		{ title: t.about.skillCategories.frontend, skills: skills.frontend },
+		{ title: t.about.skillCategories.backend, skills: skills.backend },
+		{ title: t.about.skillCategories.databases, skills: skills.databases },
+		{ title: t.about.skillCategories.environment, skills: skills.devops },
+		{ title: t.about.skillCategories.tools, skills: skills.vcs },
+		{ title: t.about.skillCategories.architecture, skills: skills.architecture },
+	];
 
+	const stats = [
+		{ label: t.about.statExperience, value: `${experienceYears}+ Yrs` },
+		{ label: t.about.statStack, value: `${technologiesCount}+ Techs` },
+		{ label: t.about.statBasedIn, value: personalInfo.location },
+		{ label: t.about.statRole, value: t.about.roleValue },
+	];
 
-  const skillCategories = [
-    { icon: Code, title: t.about.skillCategories.languages, skills: skills.programmingLanguages, color: "from-indigo-500 to-sky-400" },
-    { icon: Code, title: t.about.skillCategories.frontend, skills: skills.frontend, color: "from-sky-500 to-cyan-400" },
-    { icon: Server, title: t.about.skillCategories.backend, skills: skills.backend, color: "from-emerald-500 to-teal-400" },
-    { icon: Database, title: t.about.skillCategories.databases, skills: skills.databases, color: "from-purple-500 to-pink-400" },
-    { icon: Cloud, title: t.about.skillCategories.environment, skills: skills.devops, color: "from-orange-500 to-yellow-400" },
-    { icon: GitBranch, title: t.about.skillCategories.tools, skills: skills.vcs, color: "from-indigo-500 to-purple-400" },
-    { icon: Layers, title: t.about.skillCategories.architecture, skills: skills.architecture, color: "from-sky-500 to-indigo-400" },
-  ];
+	return (
+		<div className="pb-24 pt-14 sm:pt-20">
+			<SEO title={t.seo.pages.about.title} description={t.seo.pages.about.description} />
 
-  const statCards = [
-    { icon: TrendingUp, label: t.about.statExperience, value: `${experienceYears}+ Yrs` },
-    { icon: Code, label: t.about.statStack, value: `${technologiesCount}+ Techs` },
-    { icon: MapPin, label: t.about.statBasedIn, value: personalInfo.location },
-    { icon: Briefcase, label: t.about.statRole, value: t.about.roleValue },
-  ];
+			<div className="container-width">
+				<div className="grid gap-12 lg:grid-cols-12">
+					<div className="lg:col-span-8">
+						<PageHeader eyebrow={t.about.eyebrow} title={t.about.title} subtitle={personalInfo.objective} className="mb-0 md:mb-0" />
+					</div>
+					<motion.figure
+						initial={{ opacity: 0, clipPath: "inset(12% 12% 12% 12% round 24px)" }}
+						animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 24px)" }}
+						transition={{ duration: 1.1, ease: EASING, delay: 0.1 }}
+						className="relative self-start overflow-hidden rounded-3xl border border-line lg:col-span-4 lg:mt-14"
+					>
+						<img src={avatarImage} alt={personalInfo.name} className="aspect-[4/5] w-full object-cover" />
+						<figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0d10]/80 to-transparent p-5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#ede9e0]">
+							{personalInfo.name}
+						</figcaption>
+					</motion.figure>
+				</div>
 
-  return (
-    <div className="py-16 sm:py-24 min-h-screen">
-      <SEO title={t.seo.pages.about.title} description={t.seo.pages.about.description} />
-      
-      <div className="container-width max-w-5xl mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={TRANSITION.base}
-          className="flex justify-center"
-        >
-          <div className="relative mb-6">
-            <div aria-hidden="true" className="absolute -inset-1 rounded-full bg-gradient-to-r from-indigo-500 via-sky-500 to-purple-500 blur-lg opacity-40" />
-            <img
-              src={avatarImage}
-              alt={personalInfo.name}
-              className="relative w-32 h-32 md:w-40 md:h-40 rounded-full object-cover shadow-xl border-4 border-white dark:border-slate-800"
-            />
-          </div>
-        </motion.div>
-        <PageHeader eyebrow={t.about.eyebrow} title={t.about.title} subtitle={personalInfo.objective} />
+				<dl className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
+					{stats.map((stat, i) => (
+						<motion.div
+							key={stat.label}
+							initial={{ opacity: 0, y: 16 }}
+							animate={{ opacity: 1, y: 0 }}
+							transition={{ duration: 0.7, ease: EASING, delay: 0.2 + i * 0.06 }}
+							className="bg-paper p-5 sm:p-6"
+						>
+							<dt className="eyebrow">{stat.label}</dt>
+							<dd className="display mt-3 text-xl leading-tight sm:text-2xl">{stat.value}</dd>
+						</motion.div>
+					))}
+				</dl>
 
-        <motion.div
-          variants={staggerContainer(0.06, 0.1)}
-          initial="hidden"
-          animate="visible"
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20 text-slate-900 dark:text-white"
-        >
-          {statCards.map((stat, i) => (
-            <motion.div key={i} variants={fadeUpItem(12)}>
-              <motion.div variants={cardHover} initial="rest" whileHover="hover">
-                <Card className="text-center p-6 bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-                  <div className="w-9 h-9 mx-auto mb-3 rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 flex items-center justify-center">
-                    <stat.icon className="w-4.5 h-4.5 text-white" size={18} />
-                  </div>
-                  <span className="block text-xs font-bold text-slate-500 uppercase mb-1">{stat.label}</span>
-                  <span className="block text-lg font-bold">{stat.value}</span>
-                </Card>
-              </motion.div>
-            </motion.div>
-          ))}
-        </motion.div>
+				<section className="mt-24" aria-labelledby="skills-title">
+					<h2 id="skills-title" className="eyebrow border-t border-line pt-4">
+						{t.about.sectionSkills}
+					</h2>
+					<div className="mt-8 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+						{skillCategories.map((cat, i) => (
+							<motion.div
+								key={cat.title}
+								initial={{ opacity: 0, y: 20 }}
+								whileInView={{ opacity: 1, y: 0 }}
+								viewport={{ once: true, margin: "-8% 0px" }}
+								transition={{ duration: 0.7, ease: EASING, delay: (i % 3) * 0.06 }}
+							>
+								<h3 className="display text-2xl">{cat.title}</h3>
+								<ul className="mt-4 flex flex-wrap gap-1.5">
+									{cat.skills.map((s) => (
+										<li key={s} className="chip">
+											{s}
+										</li>
+									))}
+								</ul>
+							</motion.div>
+						))}
+					</div>
+				</section>
 
-        <div className="mb-20">
-          <h2 className="text-2xl font-bold mb-8 dark:text-white">{t.about.sectionSkills}</h2>
-          <motion.div
-            variants={staggerContainer(0.06, 0)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-5%" }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {skillCategories.map((cat, i) => (
-              <motion.div key={i} variants={fadeUpItem(15)}>
-                <Card className="relative overflow-hidden bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-                  <div className={`absolute inset-0 bg-gradient-to-br ${cat.color} opacity-[0.03] dark:opacity-[0.06]`} />
-                  <CardContent className="relative p-6">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${cat.color} flex items-center justify-center`}>
-                        <cat.icon className="w-4.5 h-4.5 text-white" size={18} />
-                      </div>
-                      <h3 className="font-bold dark:text-white">{cat.title}</h3>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {cat.skills.map(s => <Badge key={s} variant="secondary" className="font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">{s}</Badge>)}
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-
-        {awards.length > 0 && (
-          <div>
-            <h2 className="text-2xl font-bold mb-8 dark:text-white">{t.about.sectionAwards}</h2>
-            <motion.div
-              variants={staggerContainer(0.06, 0)}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-5%" }}
-              className="grid gap-4"
-            >
-              {awards.map((a, i) => (
-                <motion.div key={i} variants={fadeUpItem(10)}>
-                  <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
-                    <CardContent className="p-5 flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center shrink-0">
-                        <Trophy className="w-5 h-5 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="font-bold dark:text-white">{a.name}</h3>
-                        <p className="text-xs text-slate-500 font-bold uppercase tracking-wider">{a.period}</p>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        )}
-      </div>
-    </div>
-  );
+				{awards.length > 0 && (
+					<section className="mt-24" aria-labelledby="awards-title">
+						<h2 id="awards-title" className="eyebrow border-t border-line pt-4">
+							{t.about.sectionAwards}
+						</h2>
+						<ul className="mt-4">
+							{awards.map((a, i) => (
+								<motion.li
+									key={`${a.name}-${a.period}`}
+									initial={{ opacity: 0, y: 12 }}
+									whileInView={{ opacity: 1, y: 0 }}
+									viewport={{ once: true }}
+									transition={{ duration: 0.6, ease: EASING, delay: i * 0.05 }}
+									className="grid grid-cols-[7rem_1fr] items-baseline gap-4 border-b border-line py-5 sm:grid-cols-[10rem_1fr]"
+								>
+									<span className="font-mono text-[11px] tracking-wide text-muted">{a.period}</span>
+									<span className="display text-xl">{a.name}</span>
+								</motion.li>
+							))}
+						</ul>
+					</section>
+				)}
+			</div>
+		</div>
+	);
 };
 
 export default memo(AboutPage);
