@@ -41,10 +41,10 @@ const BlogSection = memo(() => {
 						>
 							<Link to={`/blog/${post.slug}`} className="group grid gap-3 py-7 md:grid-cols-12 md:items-baseline md:gap-6">
 								<span className="font-mono text-[11px] tracking-wide text-muted md:col-span-2">{post.date}</span>
-								<span className="md:col-span-7">
-									<span className="display block text-2xl leading-snug text-ink transition-colors duration-300 group-hover:text-accent">{post.title}</span>
-									<span className="mt-2 block text-sm leading-relaxed text-muted">{post.excerpt}</span>
-								</span>
+								<div className="md:col-span-7">
+									<h3 className="display text-2xl leading-snug text-ink transition-colors duration-300 group-hover:text-accent">{post.title}</h3>
+									<p className="mt-2 text-sm leading-relaxed text-muted">{post.excerpt}</p>
+								</div>
 								<span className="flex items-center justify-between gap-3 md:col-span-3 md:justify-end">
 									<span className="flex flex-wrap gap-1.5">
 										{post.tags.slice(0, 2).map((tag) => (

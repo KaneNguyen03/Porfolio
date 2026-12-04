@@ -38,6 +38,22 @@ const builders = [
 const reviewer = project(2.8, 5.55);
 const builderC = project(2.05, 4.3);
 const gateHit = project(3.55, 5.75);
+const RING_TOP = CY - 3.81 * SCALE * SQUASH;
+const RING_BOTTOM = CY + 3.81 * SCALE * SQUASH;
+const SPAN = 2 * 3.81 * SCALE;
+
+const toward = (x1: number, y1: number, x2: number, y2: number, inset: number) => {
+	const len = Math.hypot(x2 - x1, y2 - y1) || 1;
+	const k = Math.max(0, len - inset) / len;
+	return { x: x1 + (x2 - x1) * k, y: y1 + (y2 - y1) * k };
+};
+
+const CALLOUTS: Array<{ kind: OrreryKind; x: number; above: boolean; target: { x: number; y: number }; inset: number }> = [
+	{ kind: "brief", x: CX - 0.2 * SPAN, above: true, target: { x: CX, y: CY }, inset: 28 },
+	{ kind: "reviewer", x: CX + 0.24 * SPAN, above: true, target: reviewer, inset: 30 },
+	{ kind: "builders", x: CX - 0.26 * SPAN, above: false, target: project(2.05, 2.45), inset: 4 },
+	{ kind: "gate", x: CX + 0.28 * SPAN, above: false, target: project(3.55, 0.75), inset: 4 },
+];
 
 interface OrreryPosterProps {
 	labels: Record<OrreryKind, string>;
@@ -81,11 +97,19 @@ const OrreryPoster = memo(({ labels, className }: OrreryPosterProps) => (
 		<circle cx={reviewer.x} cy={reviewer.y} r="14" fill="var(--accent-fill)" />
 		<ellipse cx={reviewer.x} cy={reviewer.y} rx="25" ry="9" fill="none" stroke="var(--accent-fill)" strokeWidth="1.5" transform={`rotate(-14 ${reviewer.x} ${reviewer.y})`} />
 		<circle cx={gateHit.x} cy={gateHit.y} r="5" fill="var(--pass-fill)" />
-		<g fontFamily="var(--font-mono)" fontSize="13" letterSpacing="1.5" fill="var(--muted)">
-			<text x={CX + 32} y={CY - 18}>{labels.brief.toUpperCase()}</text>
-			<text x={builderC.x + 14} y={builderC.y - 10}>{labels.builders.toUpperCase()}</text>
-			<text x={reviewer.x - 32} y={reviewer.y - 14} textAnchor="end">{labels.reviewer.toUpperCase()}</text>
-			<text x={gateHit.x - 14} y={gateHit.y + 34} textAnchor="end">{labels.gate.toUpperCase()}</text>
+		<g className="max-md:hidden" fontFamily="var(--font-mono)" fontSize="13" letterSpacing="1.5" fill="var(--muted)">
+			{CALLOUTS.map((c) => {
+				const startY = c.above ? RING_TOP - 18 : RING_BOTTOM + 18;
+				const end = toward(c.x, startY, c.target.x, c.target.y, c.inset);
+				return (
+					<g key={c.kind}>
+						<line x1={c.x} y1={startY} x2={end.x} y2={end.y} stroke="var(--muted)" strokeOpacity="0.45" strokeDasharray="2 3" />
+						<text x={c.x} y={c.above ? RING_TOP - 26 : RING_BOTTOM + 38} textAnchor="middle">
+							{labels[c.kind].toUpperCase()}
+						</text>
+					</g>
+				);
+			})}
 		</g>
 	</svg>
 ));

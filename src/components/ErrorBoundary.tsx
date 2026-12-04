@@ -75,10 +75,10 @@ class ErrorBoundary extends Component<Props, State> {
 
             {process.env.NODE_ENV === "development" && this.state.error && (
               <details className="mt-6 text-left">
-                <summary className="cursor-pointer text-sm text-gray-500 dark:text-gray-400 mb-2">
+                <summary className="cursor-pointer text-sm text-muted mb-2">
                   Error Details (Development)
                 </summary>
-                <pre className="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 p-3 rounded overflow-auto">
+                <pre className="text-xs text-fail bg-fail/10 p-3 rounded overflow-auto">
                   {this.state.error.toString()}
                 </pre>
               </details>

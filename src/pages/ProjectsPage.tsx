@@ -40,7 +40,7 @@ const YouTubeEmbed = ({ url, title, poster, playLabel }: { url: string; title: s
 	}
 
 	return (
-		<button type="button" onClick={() => setIsPlaying(true)} aria-label={playLabel} className="group/play relative block aspect-[16/10] w-full overflow-hidden bg-ink">
+		<button type="button" onClick={() => setIsPlaying(true)} aria-label={playLabel} className="group/play relative block aspect-[16/10] w-full overflow-hidden bg-ink focus-visible:outline-offset-[-4px]">
 			<img
 				src={poster || `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
 				alt=""
@@ -118,7 +118,7 @@ const ProjectsPage = () => {
 											alt={project.name}
 											loading="lazy"
 											decoding="async"
-											className="aspect-[16/10] w-full object-cover transition-transform duration-[1.2s] ease-orbit group-hover:scale-[1.04]"
+											className={cn("aspect-[16/10] w-full object-cover transition-transform duration-[1.2s] ease-orbit group-hover:scale-[1.04]", wide && "lg:aspect-auto lg:h-full")}
 										/>
 									) : (
 										<ProjectPlaceholder title={title} period={project.period} className="aspect-[16/10] w-full" />

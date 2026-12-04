@@ -34,6 +34,7 @@ export interface OrreryHandle {
 	setTheme(theme: OrreryTheme): void;
 	setScroll(progress: number): void;
 	setHighlight(kind: OrreryKind | null): void;
+	setPaused(paused: boolean): void;
 	sendBrief(): void;
 	dispose(): void;
 }
@@ -42,6 +43,7 @@ export interface OrreryOptions {
 	canvas: HTMLCanvasElement;
 	container: HTMLElement;
 	labels: Partial<Record<OrreryKind, HTMLElement | null>>;
+	leaders: Partial<Record<OrreryKind, SVGLineElement | null>>;
 	theme: OrreryTheme;
 	compact: boolean;
 	onContextLost: () => void;
@@ -206,7 +208,7 @@ function circlePoints(radius: number, segments: number, matrix?: Matrix4): Float
 }
 
 export function createOrrery(options: OrreryOptions): OrreryHandle | null {
-	const { canvas, container, labels, compact } = options;
+	const { canvas, container, labels, leaders, compact } = options;
 
 	let renderer: WebGLRenderer;
 	try {
@@ -214,7 +216,6 @@ export function createOrrery(options: OrreryOptions): OrreryHandle | null {
 			canvas,
 			antialias: true,
 			alpha: true,
-			powerPreference: "high-performance",
 			failIfMajorPerformanceCaveat: true,
 		});
 	} catch {
@@ -804,29 +805,66 @@ export function createOrrery(options: OrreryOptions): OrreryHandle | null {
 		camera.updateProjectionMatrix();
 	};
 
-	const labelAnchor = new Vector3();
-	const labelGate = new Vector3();
+	const LABEL_SLOTS: Record<OrreryKind, { x: number; above: boolean }> = {
+		brief: { x: -0.2, above: true },
+		reviewer: { x: 0.24, above: true },
+		builders: { x: -0.26, above: false },
+		gate: { x: 0.28, above: false },
+	};
+	const LABEL_GAP = 22;
+	const probe = new Vector3();
+	const target = new Vector3();
+	const toScreen = (v: Vector3) => {
+		v.project(camera);
+		v.set(((v.x + 1) / 2) * width, ((1 - v.y) / 2) * height, 0);
+		return v;
+	};
+	const pixelRadius = (world: Vector3, radius: number) =>
+		(radius * height) / (2 * Math.tan((camera.fov * Math.PI) / 360) * camera.position.distanceTo(world));
 	const updateLabels = () => {
-		const place = (key: OrreryKind, world: Vector3) => {
+		let minX = Infinity;
+		let maxX = -Infinity;
+		let minY = Infinity;
+		let maxY = -Infinity;
+		for (let i = 0; i < 32; i++) {
+			const a = (i / 32) * TAU;
+			toScreen(rig.localToWorld(probe.set(Math.cos(a) * (GATE_RADIUS + 0.3), 0, Math.sin(a) * (GATE_RADIUS + 0.3))));
+			minX = Math.min(minX, probe.x);
+			maxX = Math.max(maxX, probe.x);
+			minY = Math.min(minY, probe.y);
+			maxY = Math.max(maxY, probe.y);
+		}
+		const cx = (minX + maxX) / 2;
+		const span = maxX - minX;
+		for (const key of Object.keys(LABEL_SLOTS) as OrreryKind[]) {
 			const el = labels[key];
-			if (!el) return;
-			world.project(camera);
-			const x = ((world.x + 1) / 2) * width;
-			const y = ((1 - world.y) / 2) * height;
-			const flip = x > width - 150;
-			el.dataset.flip = String(flip);
-			el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)${flip ? " translateX(-100%)" : ""}`;
-			el.style.opacity = String((0.85 + 0.15 * highlight[key]) * (1 - 0.7 * dim * (1 - highlight[key])));
-		};
-		core.getWorldPosition(labelAnchor);
-		place("brief", labelAnchor);
-		builders[2].getWorldPosition(labelAnchor);
-		place("builders", labelAnchor);
-		reviewer.getWorldPosition(labelAnchor);
-		place("reviewer", labelAnchor);
-		labelGate.set(Math.cos(0.55) * (GATE_RADIUS + 0.3), 0, Math.sin(0.55) * (GATE_RADIUS + 0.3));
-		rig.localToWorld(labelGate);
-		place("gate", labelGate);
+			const line = leaders[key];
+			if (!el) continue;
+			const slot = LABEL_SLOTS[key];
+			const half = el.offsetWidth / 2;
+			const x = Math.max(half + 4, Math.min(width - half - 4, cx + slot.x * span));
+			const y = slot.above ? minY - LABEL_GAP : maxY + LABEL_GAP;
+			el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, ${slot.above ? "-100%" : "0"})`;
+			const opacity = String((0.85 + 0.15 * highlight[key]) * (1 - 0.7 * dim * (1 - highlight[key])));
+			el.style.opacity = opacity;
+			if (!line) continue;
+			let inset = 3;
+			if (key === "brief") inset += pixelRadius(core.getWorldPosition(target), core.scale.x);
+			else if (key === "reviewer") inset += pixelRadius(reviewer.getWorldPosition(target), 0.25 * reviewerGroup.scale.x);
+			else if (key === "builders") rig.localToWorld(target.set(Math.cos(2.45) * BUILDER_RADII[2], 0, Math.sin(2.45) * BUILDER_RADII[2]));
+			else rig.localToWorld(target.set(Math.cos(0.75) * GATE_RADIUS, 0, Math.sin(0.75) * GATE_RADIUS));
+			toScreen(target);
+			const ly = slot.above ? y + 4 : y - 4;
+			const dx = target.x - x;
+			const dy = target.y - ly;
+			const len = Math.hypot(dx, dy) || 1;
+			const k = Math.max(0, len - inset) / len;
+			line.setAttribute("x1", x.toFixed(1));
+			line.setAttribute("y1", ly.toFixed(1));
+			line.setAttribute("x2", (x + dx * k).toFixed(1));
+			line.setAttribute("y2", (ly + dy * k).toFixed(1));
+			line.style.opacity = opacity;
+		}
 	};
 
 	const render = () => {
@@ -882,8 +920,9 @@ export function createOrrery(options: OrreryOptions): OrreryHandle | null {
 		}
 	};
 
+	let paused = false;
 	const start = () => {
-		if (running || !visible || document.hidden) return;
+		if (running || paused || !visible || document.hidden) return;
 		running = true;
 		last = performance.now();
 		raf = requestAnimationFrame(tick);
@@ -961,6 +1000,11 @@ export function createOrrery(options: OrreryOptions): OrreryHandle | null {
 				render();
 			}
 		},
+		setPaused(next) {
+			paused = next;
+			if (paused) stop();
+			else start();
+		},
 		sendBrief,
 		dispose() {
 			stop();
@@ -973,6 +1017,7 @@ export function createOrrery(options: OrreryOptions): OrreryHandle | null {
 			canvas.removeEventListener("webglcontextlost", onContextLost);
 			for (const d of disposables) d.dispose();
 			renderer.dispose();
+			renderer.forceContextLoss();
 		},
 	};
 }

@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { memo } from "react";
 import avatarImage from "../assets/ava.jpg";
 import PageHeader from "../components/PageHeader";
@@ -11,6 +11,7 @@ import { EASING } from "../lib/motion";
 const AboutPage = () => {
 	const { personalInfo, skills, awards, workExperience } = usePortfolioData();
 	const { t } = useTranslation();
+	const reduceMotion = useReducedMotion();
 
 	const experienceYears = calculateExperienceYears(workExperience);
 	const technologiesCount = new Set(
@@ -46,15 +47,12 @@ const AboutPage = () => {
 						<PageHeader eyebrow={t.about.eyebrow} title={t.about.title} subtitle={personalInfo.objective} className="mb-0 md:mb-0" />
 					</div>
 					<motion.figure
-						initial={{ opacity: 0, clipPath: "inset(12% 12% 12% 12% round 24px)" }}
+						initial={reduceMotion ? false : { opacity: 0, clipPath: "inset(12% 12% 12% 12% round 24px)" }}
 						animate={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 24px)" }}
 						transition={{ duration: 1.1, ease: EASING, delay: 0.1 }}
 						className="relative self-start overflow-hidden rounded-3xl border border-line lg:col-span-4 lg:mt-14"
 					>
 						<img src={avatarImage} alt={personalInfo.name} className="aspect-[4/5] w-full object-cover" />
-						<figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0d10]/80 to-transparent p-5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#ede9e0]">
-							{personalInfo.name}
-						</figcaption>
 					</motion.figure>
 				</div>
 
@@ -115,7 +113,7 @@ const AboutPage = () => {
 									className="grid grid-cols-[7rem_1fr] items-baseline gap-4 border-b border-line py-5 sm:grid-cols-[10rem_1fr]"
 								>
 									<span className="font-mono text-[11px] tracking-wide text-muted">{a.period}</span>
-									<span className="display text-xl">{a.name}</span>
+									<h3 className="display text-xl">{a.name}</h3>
 								</motion.li>
 							))}
 						</ul>

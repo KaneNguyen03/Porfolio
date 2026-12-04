@@ -81,14 +81,23 @@ export const SheetContent = ({
   const context = React.useContext(SheetContext);
   if (!context) throw new Error("SheetContent must be used within Sheet");
   const { open, setOpen } = context;
+  const closeRef = React.useRef<HTMLButtonElement>(null);
 
   React.useEffect(() => {
     if (!open) return;
+    const root = document.getElementById("root");
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
+    root?.setAttribute("inert", "");
+    closeRef.current?.focus();
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      root?.removeAttribute("inert");
+      trigger?.focus();
+    };
   }, [open, setOpen]);
 
   const content = (
@@ -134,8 +143,8 @@ export const SheetContent = ({
             }}
           >
             <button
+              ref={closeRef}
               type="button"
-              autoFocus
               className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/[0.06]"
               onClick={() => setOpen(false)}
             >

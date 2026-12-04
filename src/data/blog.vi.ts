@@ -193,7 +193,7 @@ export const blogPostsVi: BlogPost[] = [
 		excerpt:
 			"Các kỹ thuật tôi dùng để giữ ứng dụng React ở 60-120fps: memo, virtualization, will-change, GPU compositing, và chiến lược lazy loading.",
 		overview:
-			"Một ghi chú về kỹ năng frontend chung hơn là bài viết về một dự án đơn lẻ. Đây là các kỹ thuật tôi áp dụng bất cứ khi nào một UI React cần giữ mượt mà dưới điều kiện animation nặng hoặc cập nhật tần suất cao — bao gồm vài kỹ thuật được dùng trực tiếp trong hero background của chính trang portfolio này (đồ thị node canvas/SVG với chuyển động theo con trỏ) và các chuyển trang dựa trên framer-motion.",
+			"Một ghi chú về kỹ năng frontend chung hơn là bài viết về một dự án đơn lẻ. Đây là các kỹ thuật tôi áp dụng bất cứ khi nào một UI React cần giữ mượt mà dưới điều kiện animation nặng hoặc cập nhật tần suất cao — bao gồm vài kỹ thuật được dùng trực tiếp trên chính trang portfolio này, chẳng hạn các chuyển trang dựa trên framer-motion.",
 		architecture: {
 			summary:
 				"Thay vì hạ tầng, \"kiến trúc\" liên quan ở đây chính là pipeline render — từ cây component của React đến những gì GPU thực sự tổng hợp mỗi khung hình.",
@@ -207,7 +207,7 @@ export const blogPostsVi: BlogPost[] = [
 		implementation: [
 			"`React.memo` cho các component trình bày cùng `useMemo`/`useCallback` cho giá trị dẫn xuất tốn kém và tham chiếu callback ổn định — các component `TimelineItem` và `ProjectCard` ở trang Kinh nghiệm/Dự án của trang này được memo hóa theo cách này để tránh render lại toàn bộ danh sách mỗi khi state cha thay đổi.",
 			"Virtualization (kiểu windowing react-window) cho bất kỳ danh sách nào đủ dài khiến render mọi hàng cùng lúc gây giật — hiện chưa cần thiết với khối lượng nội dung của portfolio này, nhưng là công cụ đầu tiên nghĩ đến khi danh sách vượt quá vài chục mục.",
-			"`will-change: transform` và chỉ animate `transform`/`opacity` (không bao giờ `top`/`left`/`width`) để trình duyệt có thể giao animation cho compositor thread thay vì chạy lại layout mỗi khung hình — dùng xuyên suốt animation orb và đồ thị node của `HeroBackground` trên trang này.",
+			"`will-change: transform` và chỉ animate `transform`/`opacity` (không bao giờ `top`/`left`/`width`) để trình duyệt có thể giao animation cho compositor thread thay vì chạy lại layout mỗi khung hình — dùng xuyên suốt các animation trên trang này.",
 			"Code splitting qua `React.lazy` + `Suspense` cho các route dưới màn hình đầu, để bundle ban đầu chỉ chứa những gì cần cho lần vẽ đầu tiên.",
 		],
 		results: [

@@ -6,7 +6,6 @@ import { memo, useActionState, useCallback } from "react";
 import { useFormStatus } from "react-dom";
 import PageHeader from "../components/PageHeader";
 import SEO from "../components/SEO";
-import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { Textarea } from "../components/ui/textarea";
@@ -48,10 +47,14 @@ const submitContactFormImpl = async (
 const SubmitButton = ({ t }: { t: Strings["contact"] }) => {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" size="lg" disabled={pending} className="group w-full">
+    <button
+      type="submit"
+      disabled={pending}
+      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper hover:bg-accent-fill hover:text-[#121417] disabled:pointer-events-none disabled:opacity-50"
+    >
       {pending ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-paper/40 border-t-paper" aria-hidden="true" /> : <Send size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
       <span>{pending ? t.sending : t.sendMessage}</span>
-    </Button>
+    </button>
   );
 };
 
@@ -79,7 +82,7 @@ const ContactPage = () => {
         <PageHeader eyebrow={t.contact.eyebrow} title={t.contact.title} subtitle={t.contact.subtitle} />
 
         <div className="grid gap-14 lg:grid-cols-12">
-          <form action={formAction} className="space-y-6 rounded-2xl border border-line bg-paper-2 p-6 sm:p-8 lg:col-span-7">
+          <form action={formAction} className="space-y-6 self-start rounded-2xl border border-line bg-paper-2 p-6 sm:p-8 lg:col-span-7">
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="space-y-2.5">
                 <Label htmlFor="name">{t.contact.formName}</Label>

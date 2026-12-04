@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import { memo } from "react";
+import { ArrowRight, Pause, Play } from "lucide-react";
+import { memo, useState } from "react";
 import { Link } from "react-router-dom";
 import { usePortfolioData } from "../data/portfolio";
 import { useTranslation } from "../i18n/useTranslation";
@@ -12,6 +12,7 @@ const HomeImpactStats = memo(() => {
 	const { t } = useTranslation();
 	const latest = workExperience[0];
 	const highlights = latest?.highlights ?? [];
+	const [paused, setPaused] = useState(false);
 
 	if (!latest || highlights.length === 0) return null;
 
@@ -62,8 +63,8 @@ const HomeImpactStats = memo(() => {
 				</div>
 			</div>
 
-			<div className="marquee-mask mt-16 overflow-hidden border-y border-line py-6" aria-hidden="true">
-				<div className="marquee">
+			<div className="marquee-mask group/marquee mt-16 overflow-hidden border-y border-line py-6" aria-hidden="true">
+				<div className="marquee group-hover/marquee:[animation-play-state:paused]" style={paused ? { animationPlayState: "paused" } : undefined}>
 					{[0, 1].map((copy) => (
 						<div key={copy} className="flex shrink-0 items-center">
 							{roles.map((role) => (
@@ -75,6 +76,18 @@ const HomeImpactStats = memo(() => {
 						</div>
 					))}
 				</div>
+			</div>
+			<div className="container-width mt-3 flex justify-end">
+				<button
+					type="button"
+					aria-pressed={paused}
+					onClick={() => setPaused((p) => !p)}
+					className="inline-flex min-h-9 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-ink motion-reduce:hidden"
+				>
+					{paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
+					{paused ? t.home.playMotion : t.home.pauseMotion}
+					<span className="sr-only"> {t.home.motionTargetRoles}</span>
+				</button>
 			</div>
 		</section>
 	);

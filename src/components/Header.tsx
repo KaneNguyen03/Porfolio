@@ -11,7 +11,7 @@ import { cn } from "../lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 
 const iconButton =
-	"inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-fill";
+	"inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 const ThemeToggle = memo(() => {
 	const { theme, toggleTheme } = useTheme();
@@ -79,7 +79,7 @@ const MobileNav = memo(() => {
 									)
 								}
 							>
-								<span className="font-mono text-[11px] text-faint">0{i}</span>
+								<span aria-hidden="true" className="font-mono text-[11px] text-faint">0{i}</span>
 								<span className="display text-3xl">{t.nav[item.key]}</span>
 							</NavLink>
 						))}
@@ -133,8 +133,8 @@ const Header = () => {
 			)}
 		>
 			<div className="container-width flex h-16 items-center justify-between gap-3">
-				<Link to="/" className="flex items-center" aria-label="Kane Nguyen — Home">
-					<img src={logoImage} alt="" className="h-7 w-auto dark:invert" width={590} height={181} />
+				<Link to="/" className="flex shrink-0 items-center" aria-label="Kane Nguyen — Home">
+					<img src={logoImage} alt="" className="h-7 w-auto max-w-none dark:invert" width={590} height={181} />
 				</Link>
 				<DesktopNav />
 				<div className="flex items-center gap-1.5">

@@ -13,7 +13,7 @@ interface CountUpProps {
 /** Counts from 0 to `value` once the element scrolls into view. */
 export default function CountUp({ value, duration = 1.1, suffix = "", className }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10%" });
+  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const reduceMotion = useReducedMotion();
   const [display, setDisplay] = useState(reduceMotion ? value : 0);
 

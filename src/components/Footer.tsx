@@ -29,9 +29,9 @@ const Footer = () => {
 						<h2 className="eyebrow">{t.footer.getInTouch}</h2>
 						<dl className="mt-6 space-y-4">
 							{contactRows.map((row) => (
-								<div key={row.label} className="grid grid-cols-[5.5rem_1fr] items-baseline gap-3">
+								<div key={row.label}>
 									<dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">{row.label}</dt>
-									<dd className="min-w-0 break-words">
+									<dd className="mt-1">
 										{row.href ? (
 											<a href={row.href} className="link-underline text-ink">
 												{row.value}
@@ -80,7 +80,7 @@ const Footer = () => {
 					</div>
 				</div>
 
-				<svg viewBox="0 0 1000 150" className="mt-20 w-full select-none text-ink/[0.07]" aria-hidden="true" focusable="false">
+				<svg viewBox="0 0 1000 175" className="mt-20 w-full select-none text-ink/[0.07]" aria-hidden="true" focusable="false">
 					<text x="0" y="128" textLength="1000" lengthAdjust="spacingAndGlyphs" fill="currentColor" fontFamily="var(--font-display)" fontSize="168" letterSpacing="-6">
 						Kane Nguyen
 					</text>

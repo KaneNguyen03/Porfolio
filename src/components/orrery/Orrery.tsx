@@ -55,23 +55,29 @@ function whenIdleAfterLoad(cb: () => void): () => void {
 interface OrreryProps {
 	labels: Record<OrreryKind, string>;
 	highlight: OrreryKind | null;
+	paused: boolean;
 	progress: MotionValue<number>;
 	briefSignal: number;
+	onLiveChange: (live: boolean) => void;
 	className?: string;
 }
 
-const Orrery = memo(({ labels, highlight, progress, briefSignal, className }: OrreryProps) => {
+const Orrery = memo(({ labels, highlight, paused, progress, briefSignal, onLiveChange, className }: OrreryProps) => {
 	const { theme } = useTheme();
 	const reduceMotion = usePrefersReducedMotion();
 	const containerRef = useRef<HTMLDivElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
 	const labelRefs = useRef<Partial<Record<OrreryKind, HTMLSpanElement | null>>>({});
+	const leaderRefs = useRef<Partial<Record<OrreryKind, SVGLineElement | null>>>({});
 	const handleRef = useRef<OrreryHandle | null>(null);
-	const themeRef = useRef(theme);
+	const latest = useRef({ theme, highlight, paused, onLiveChange });
+	useEffect(() => {
+		latest.current = { theme, highlight, paused, onLiveChange };
+	});
 	const [live, setLive] = useState(false);
+	const [canvasKey, setCanvasKey] = useState(0);
 
 	useEffect(() => {
-		themeRef.current = theme;
 		handleRef.current?.setTheme(theme);
 	}, [theme]);
 
@@ -80,14 +86,28 @@ const Orrery = memo(({ labels, highlight, progress, briefSignal, className }: Or
 	}, [highlight]);
 
 	useEffect(() => {
+		handleRef.current?.setPaused(paused);
+	}, [paused]);
+
+	useEffect(() => {
 		if (briefSignal > 0) handleRef.current?.sendBrief();
 	}, [briefSignal]);
+
+	useEffect(() => {
+		latest.current.onLiveChange(live);
+	}, [live]);
 
 	useMotionValueEvent(progress, "change", (v) => handleRef.current?.setScroll(v));
 
 	useEffect(() => {
 		if (reduceMotion || !canRunScene()) return;
 		let cancelled = false;
+		const teardown = () => {
+			handleRef.current?.dispose();
+			handleRef.current = null;
+			setLive(false);
+			setCanvasKey((k) => k + 1);
+		};
 		const cancelSchedule = whenIdleAfterLoad(() => {
 			import("./orreryScene")
 				.then(({ createOrrery }) => {
@@ -98,16 +118,15 @@ const Orrery = memo(({ labels, highlight, progress, briefSignal, className }: Or
 						canvas,
 						container,
 						labels: labelRefs.current,
-						theme: themeRef.current,
+						leaders: leaderRefs.current,
+						theme: latest.current.theme,
 						compact: window.matchMedia("(max-width: 767px), (pointer: coarse)").matches,
-						onContextLost: () => {
-							handleRef.current?.dispose();
-							handleRef.current = null;
-							setLive(false);
-						},
+						onContextLost: teardown,
 					});
 					if (!handle) return;
 					handle.setScroll(progress.get());
+					handle.setHighlight(latest.current.highlight);
+					handle.setPaused(latest.current.paused);
 					handleRef.current = handle;
 					setLive(true);
 				})
@@ -116,9 +135,7 @@ const Orrery = memo(({ labels, highlight, progress, briefSignal, className }: Or
 		return () => {
 			cancelled = true;
 			cancelSchedule();
-			handleRef.current?.dispose();
-			handleRef.current = null;
-			setLive(false);
+			if (handleRef.current) teardown();
 		};
 	}, [reduceMotion, progress]);
 
@@ -126,8 +143,8 @@ const Orrery = memo(({ labels, highlight, progress, briefSignal, className }: Or
 		<div
 			ref={containerRef}
 			aria-hidden="true"
-			className={cn("relative overflow-hidden", className)}
-			onPointerDown={() => handleRef.current?.sendBrief()}
+			className={cn("relative overflow-hidden", live && "cursor-crosshair", className)}
+			onClick={live ? () => handleRef.current?.sendBrief() : undefined}
 		>
 			<OrreryPoster
 				labels={labels}
@@ -137,26 +154,39 @@ const Orrery = memo(({ labels, highlight, progress, briefSignal, className }: Or
 				)}
 			/>
 			<canvas
+				key={canvasKey}
 				ref={canvasRef}
 				className={cn(
 					"absolute inset-0 h-full w-full transition-opacity duration-1000 ease-orbit",
 					live ? "opacity-100" : "opacity-0",
 				)}
 			/>
+			<svg className={cn("pointer-events-none absolute inset-0 h-full w-full", live ? "max-md:hidden" : "hidden")}>
+				{KINDS.map((kind) => (
+					<line
+						key={kind}
+						ref={(el) => {
+							leaderRefs.current[kind] = el;
+						}}
+						stroke="var(--muted)"
+						strokeOpacity="0.45"
+						strokeDasharray="2 3"
+					/>
+				))}
+			</svg>
 			{KINDS.map((kind) => (
 				<span
 					key={kind}
+					data-orrery-label={kind}
 					ref={(el) => {
 						labelRefs.current[kind] = el;
 					}}
 					className={cn(
-						"pointer-events-none absolute left-0 top-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.18em] text-muted will-change-transform",
-						kind === "brief" ? "pl-10 data-[flip=true]:pr-10" : "pl-5 data-[flip=true]:pr-5",
-						"data-[flip=true]:pl-0",
+						"pointer-events-none absolute left-0 top-0 whitespace-nowrap font-mono text-[10px] uppercase leading-4 tracking-[0.18em] text-muted will-change-transform",
 						live ? "hidden md:block" : "hidden",
 					)}
 				>
-					<span className="-translate-y-1/2 inline-block">{labels[kind]}</span>
+					{labels[kind]}
 				</span>
 			))}
 		</div>

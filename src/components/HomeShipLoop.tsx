@@ -25,7 +25,7 @@ const HomeShipLoop = memo(() => {
 	});
 
 	return (
-		<section className="section-padding" aria-labelledby="ship-title">
+		<section className="pt-8 pb-20 md:pt-12 md:pb-28" aria-labelledby="ship-title">
 			<div className="container-width">
 				<SectionHeading
 					id="ship-title"

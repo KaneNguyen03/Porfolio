@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Download, Pause, Play } from "lucide-react";
 import { memo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import cvFile from "../assets/Kane_Nguyen_CV.pdf";
@@ -29,6 +29,8 @@ const HeroSection = memo(() => {
 	const [highlight, setHighlight] = useState<OrreryKind | null>(null);
 	const [pinned, setPinned] = useState<OrreryKind | null>(null);
 	const [briefSignal, setBriefSignal] = useState(0);
+	const [live, setLive] = useState(false);
+	const [paused, setPaused] = useState(false);
 
 	const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
 	const textY = useTransform(scrollYProgress, [0, 1], [0, -80]);
@@ -49,17 +51,21 @@ const HeroSection = memo(() => {
 					<Orrery
 						labels={t.home.orreryLabels}
 						highlight={active}
+						paused={paused}
 						progress={scrollYProgress}
 						briefSignal={briefSignal}
-						className="h-full w-full cursor-crosshair"
+						onLiveChange={setLive}
+						className="h-full w-full"
 					/>
 				</motion.div>
 				<motion.div style={reduceMotion ? undefined : { y: textY, opacity: textOpacity }} className="relative z-10 max-w-2xl lg:col-span-6 lg:max-w-none lg:pr-4">
 					<motion.p {...rise(0)} className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
 						<span className="status-dot" aria-hidden="true" />
 						<span>{personalInfo.title}</span>
-						<span aria-hidden="true" className="text-faint">/</span>
-						<span>{personalInfo.location}</span>
+						<span className="whitespace-nowrap">
+							<span aria-hidden="true" className="mr-3 text-faint">/</span>
+							{personalInfo.location}
+						</span>
 					</motion.p>
 
 					<h1 id="hero-title" className="display mt-6 text-[clamp(3rem,10.5vw,6.75rem)] leading-[0.9]">
@@ -126,16 +132,32 @@ const HeroSection = memo(() => {
 				</div>
 
 				<motion.div {...rise(0.55)} className="relative z-10 mt-14 lg:mt-10">
-					<div className="flex items-center justify-between gap-4 border-b border-line pb-3">
+					<div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line pb-2">
 						<h2 className="eyebrow">{t.home.legendTitle}</h2>
-						<button
-							type="button"
-							onClick={() => setBriefSignal((n) => n + 1)}
-							className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-accent"
-						>
-							<span className="inline-block h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-current transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
-							{t.home.sendBrief}
-						</button>
+						{live && (
+							<div className="flex items-center gap-5">
+								{!paused && (
+									<button
+										type="button"
+										onClick={() => setBriefSignal((n) => n + 1)}
+										className="group inline-flex min-h-9 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-accent"
+									>
+										<span className="inline-block h-0 w-0 border-y-[5px] border-l-[8px] border-y-transparent border-l-current transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
+										{t.home.sendBrief}
+									</button>
+								)}
+								<button
+									type="button"
+									aria-pressed={paused}
+									onClick={() => setPaused((p) => !p)}
+									className="inline-flex min-h-9 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-accent"
+								>
+									{paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
+									{paused ? t.home.playMotion : t.home.pauseMotion}
+									<span className="sr-only"> {t.home.motionTargetOrrery}</span>
+								</button>
+							</div>
+						)}
 					</div>
 					<ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
 						{KINDS.map((kind) => {
@@ -151,12 +173,12 @@ const HeroSection = memo(() => {
 										onFocus={() => setHighlight(kind)}
 										onBlur={() => setHighlight(null)}
 										onClick={() => setPinned((p) => (p === kind ? null : kind))}
-										className={cn(
-											"group flex w-full items-start gap-3 py-4 text-left transition-opacity duration-300",
-											active && !isActive ? "opacity-45" : "opacity-100",
-										)}
+										className="group flex w-full items-start gap-3 py-4 text-left"
 									>
-										<OrreryGlyph kind={kind} className="mt-0.5 h-5 w-5 shrink-0" />
+										<OrreryGlyph
+											kind={kind}
+											className={cn("mt-0.5 h-5 w-5 shrink-0 transition-opacity duration-300", active && !isActive ? "opacity-30" : "opacity-100")}
+										/>
 										<span className="min-w-0">
 											<span className="block font-mono text-[11px] uppercase tracking-[0.16em] text-ink">{item.label}</span>
 											<span className="mt-1 block text-sm leading-snug text-muted">{item.body}</span>

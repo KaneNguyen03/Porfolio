@@ -19,7 +19,6 @@ export interface Strings {
 		keyContributions: string;
 		noDemo: string;
 		all: string;
-		featured: string;
 		opensInNewTab: string;
 		openMenu: string;
 		switchToDark: string;
@@ -55,7 +54,10 @@ export interface Strings {
 		legend: Record<"brief" | "builders" | "reviewer" | "gate", { label: string; body: string }>;
 		orreryLabels: Record<"brief" | "builders" | "reviewer" | "gate", string>;
 		sendBrief: string;
-		scrollCue: string;
+		pauseMotion: string;
+		playMotion: string;
+		motionTargetOrrery: string;
+		motionTargetRoles: string;
 		shipEyebrow: string;
 		shipTitle: string;
 		shipSubtitle: string;
@@ -203,7 +205,6 @@ export const strings: Record<Language, Strings> = {
 			keyContributions: "Key Contributions",
 			noDemo: "No Demo",
 			all: "All",
-			featured: "Featured",
 			opensInNewTab: "opens in a new tab",
 			openMenu: "Open navigation menu",
 			switchToDark: "Switch to dark theme",
@@ -215,7 +216,7 @@ export const strings: Record<Language, Strings> = {
 		},
 		home: {
 			selectedWork: "Selected Work",
-			selectedWorkSubtitle: "Two games built with a team of coding agents, and production systems from three years of work.",
+			selectedWorkSubtitle: "Three projects built with a team of coding agents, and the enterprise platform I worked on at Bizzi.",
 			viewAllProjects: "View All Projects",
 			fullExperienceTimeline: "Full Experience Timeline",
 			techStackTitle: "Tech Stack",
@@ -245,11 +246,14 @@ export const strings: Record<Language, Strings> = {
 				brief: { label: "Brief", body: "The task and its acceptance checks. I write these." },
 				builders: { label: "Builder agents", body: "Agents on different models write the code." },
 				reviewer: { label: "Reviewer", body: "An independent Claude Opus agent passes or fails each change." },
-				gate: { label: "CI gate", body: "Nothing reaches main until CI passes." },
+				gate: { label: "CI gate", body: "Nothing reaches main until the checks pass." },
 			},
 			orreryLabels: { brief: "brief", builders: "builders", reviewer: "reviewer · opus", gate: "ci gate → main" },
 			sendBrief: "Send a brief",
-			scrollCue: "Scroll",
+			pauseMotion: "Pause",
+			playMotion: "Play",
+			motionTargetOrrery: "the orrery animation",
+			motionTargetRoles: "the scrolling list of roles",
 			shipEyebrow: "Method",
 			shipTitle: "How I ship",
 			shipSubtitle: "Every change goes around the same loop. Moon Rabbit Tea Garden and Neon Arcade were both built this way.",
@@ -257,7 +261,7 @@ export const strings: Record<Language, Strings> = {
 				{ title: "Brief", body: "I write the brief and its acceptance checks, one issue at a time." },
 				{ title: "Build", body: "Each issue goes to a builder agent with the written brief. The builders run on different models." },
 				{ title: "Review", body: "A separate Claude Opus agent reviews the pull request on its own checkout and posts a pass or fail with evidence." },
-				{ title: "Gate", body: "CI gates the merge. On Neon Arcade that is lint, a security scan, tests, a release build and a headless-browser check at four screen sizes." },
+				{ title: "Gate", body: "Checks gate the merge. On Neon Arcade that is one check command: lint, a security scan, tests, a release build and a headless-browser check at four screen sizes." },
 			],
 			workEyebrow: "Selected work",
 			builtWithAgents: "Built with coding agents",
@@ -439,7 +443,6 @@ export const strings: Record<Language, Strings> = {
 			keyContributions: "Đóng góp chính",
 			noDemo: "Không có demo",
 			all: "Tất cả",
-			featured: "Nổi bật",
 			opensInNewTab: "mở trong tab mới",
 			openMenu: "Mở menu điều hướng",
 			switchToDark: "Chuyển sang giao diện tối",
@@ -451,7 +454,7 @@ export const strings: Record<Language, Strings> = {
 		},
 		home: {
 			selectedWork: "Công Việc Tiêu Biểu",
-			selectedWorkSubtitle: "Hai game làm cùng một đội coding agent, và những hệ thống production từ ba năm đi làm.",
+			selectedWorkSubtitle: "Ba dự án làm cùng một đội coding agent, và nền tảng doanh nghiệp tôi từng làm ở Bizzi.",
 			viewAllProjects: "Xem Tất Cả Dự Án",
 			fullExperienceTimeline: "Xem Toàn Bộ Kinh Nghiệm",
 			techStackTitle: "Công Nghệ Sử Dụng",
@@ -474,31 +477,34 @@ export const strings: Record<Language, Strings> = {
 			ctaBody: "Tôi đang mở cho các vị trí fullstack và backend, remote hoặc tại TP. Hồ Chí Minh. Nếu bạn đang tuyển dụng hoặc muốn trao đổi về kiến trúc, hãy liên hệ.",
 			ctaPrimary: "Liên hệ ngay",
 			ctaSecondary: "Gửi email",
-			heroLead: "Tôi viết brief. Các agent builder viết code. Một agent review độc lập kiểm tra từng thay đổi, và chỉ merge khi CI đã qua.",
+			heroLead: "Tôi viết brief. Các agent builder viết code. Một agent review độc lập kiểm tra từng thay đổi, và code chỉ được merge khi CI đã qua.",
 			heroSub: "Phía sau là ba năm làm fintech và SaaS trên production.",
 			legendTitle: "Cách đọc sơ đồ",
 			legend: {
 				brief: { label: "Brief", body: "Đầu việc và tiêu chí nghiệm thu, do tôi viết." },
-				builders: { label: "Agent builder", body: "Các agent chạy trên nhiều model khác nhau viết code." },
-				reviewer: { label: "Reviewer", body: "Một agent Claude Opus độc lập chấm đạt hoặc không đạt cho từng thay đổi." },
-				gate: { label: "Cổng CI", body: "Không gì vào được main khi CI chưa qua." },
+				builders: { label: "Agent builder", body: "Các agent viết code, mỗi agent chạy trên một model khác nhau." },
+				reviewer: { label: "Agent review", body: "Một agent Claude Opus độc lập chấm đạt hoặc không đạt cho từng thay đổi." },
+				gate: { label: "Cổng CI", body: "Chưa qua bước kiểm tra thì chưa vào được main." },
 			},
-			orreryLabels: { brief: "brief", builders: "agent builder", reviewer: "reviewer · opus", gate: "cổng ci → main" },
-			sendBrief: "Gửi một brief",
-			scrollCue: "Cuộn xuống",
+			orreryLabels: { brief: "brief", builders: "agent builder", reviewer: "agent review · opus", gate: "cổng ci → main" },
+			sendBrief: "Giao brief mới",
+			pauseMotion: "Tạm dừng",
+			playMotion: "Chạy tiếp",
+			motionTargetOrrery: "chuyển động của sơ đồ",
+			motionTargetRoles: "dải vai trò đang chạy",
 			shipEyebrow: "Phương pháp",
 			shipTitle: "Cách tôi làm ra sản phẩm",
 			shipSubtitle: "Mọi thay đổi đều đi qua cùng một vòng lặp. Moon Rabbit Tea Garden và Neon Arcade đều được làm theo cách này.",
 			shipSteps: [
 				{ title: "Brief", body: "Tôi viết brief và tiêu chí nghiệm thu cho từng issue." },
 				{ title: "Build", body: "Mỗi issue được giao cho một agent builder kèm brief viết sẵn. Các agent builder chạy trên nhiều model khác nhau." },
-				{ title: "Review", body: "Một agent Claude Opus riêng review pull request trên checkout của nó và ghi kết quả đạt hay không đạt kèm bằng chứng." },
-				{ title: "Gate", body: "CI là chốt chặn trước khi merge. Với Neon Arcade, đó là lint, quét bảo mật, test, build release và kiểm tra bằng trình duyệt headless ở bốn kích thước màn hình." },
+				{ title: "Review", body: "Một agent Claude Opus khác review pull request trên một bản checkout riêng, rồi ghi kết quả đạt hay không đạt kèm bằng chứng." },
+				{ title: "Cổng CI", body: "Cổng CI chặn merge cho đến khi mọi bước kiểm tra đều qua. Với Neon Arcade, đó là một lệnh kiểm tra duy nhất gồm lint, quét bảo mật, test, build release và kiểm tra bằng trình duyệt headless ở bốn kích thước màn hình." },
 			],
 			workEyebrow: "Dự án tiêu biểu",
 			builtWithAgents: "Làm cùng đội coding agent",
 			playInBrowser: "Chơi trên trình duyệt",
-			recordEyebrow: "Thành tích production",
+			recordEyebrow: "Kết quả trên production",
 			recordTitle: "Ba năm làm hệ thống production",
 			stackEyebrow: "Công nghệ",
 			writingEyebrow: "Bài viết",

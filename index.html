@@ -57,7 +57,7 @@
     <!-- Fonts: preconnect + link instead of a render-blocking CSS @import chain -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Be+Vietnam+Pro:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,144,400;1,144,400&family=Be+Vietnam+Pro:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
     <style>
       html { background: #F3F0E8; }
       html.dark { background: #0B0D10; }
@@ -71,7 +71,7 @@
   </head>
   <body>
     <div id="root">
-      <div class="boot" aria-hidden="true"><span class="boot-orbit"></span></div>
+      <div class="boot" role="status" aria-label="Loading"><span class="boot-orbit"></span></div>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -169,12 +169,13 @@ export const portfolioDataEn: PortfolioData = {
 		{
 			name: "Poke Life v2 – Agent-built Rebuild",
 			period: "2026 (in progress)",
-			role: "Product owner directing a team of coding agents — I write the plan and the decisions; builder agents land one pull request at a time and a review agent QAs each one.",
+			role: "Product owner directing a team of coding agents — I set the scope, approve the plan and make the decisions; builder agents build one plan PR at a time and an independent review agent QAs each before it is merged.",
 			technologies: ["NestJS", "Prisma", "PostgreSQL", "React 19", "Vite", "Tailwind CSS 4", "Zod", "GitHub Actions"],
 			responsibilities: [
-				"A rebuild of the 2024 poke bowl app: customers build a bowl while the calorie total and price update as they pick, order with a simulated payment and follow the order live; admins run the menu, the orders board and a support chat. English and Vietnamese UI.",
-				"Planned as 25 pull requests that land one at a time, each with its paths, change and verification written down before work starts.",
-				"Builder and reviewer agents follow skills checked into the repo: build a plan PR, review a PR (repeat it, break it on purpose, rank findings, keep evidence) and answer review findings red-then-green. A QA log keeps one row per PR with the verdict and the reviewed commit.",
+				"A rebuild of the 2024 poke bowl ordering app, landing one pull request at a time. Merged so far: a bowl builder with live calorie and price totals, a cart, sign-in, demo sandboxes and an English/Vietnamese UI on the web, with catalog, orders, simulated-payment and auth APIs behind it.",
+				"Still planned: checkout and the payment page (open as a pull request), live order tracking, an admin orders board and a support chat.",
+				"Planned as 25 pull requests, each with its files, change and verification written down before work starts.",
+				"Builder and review agents follow skills checked into the repo: build a plan PR, review a PR (repeat it, break it on purpose, rank findings, keep evidence) and fix review findings red-then-green. A QA log keeps one row per PR with the verdict and the reviewed commit.",
 				"NestJS + Prisma on Postgres and React 19 + Vite + Tailwind 4, with shared Zod schemas so the API and the web validate the same contracts.",
 				"CI runs lint, typecheck, tests, a build and npm audit.",
 			],

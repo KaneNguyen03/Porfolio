@@ -94,7 +94,7 @@
 	}
 
 	:focus-visible {
-		outline: 2px solid var(--accent-fill);
+		outline: 2px solid var(--accent);
 		outline-offset: 3px;
 		border-radius: 4px;
 	}
@@ -129,12 +129,8 @@
 
 	.display {
 		@apply font-display font-normal tracking-[-0.02em];
-		font-optical-sizing: auto;
 	}
 
-	.hairline {
-		@apply border-line;
-	}
 
 	.link-underline {
 		background-image: linear-gradient(currentColor, currentColor);
@@ -153,9 +149,6 @@
 		@apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] leading-5 text-muted;
 	}
 
-	.panel {
-		@apply rounded-2xl border border-line bg-paper-2;
-	}
 }
 
 .grain {

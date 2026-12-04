@@ -19,9 +19,9 @@ const HomeCtaBand = memo(() => {
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true, margin: "-10% 0px" }}
 					transition={{ duration: 1, ease: EASING }}
-					className="relative overflow-hidden rounded-[28px] bg-ink px-6 py-16 text-paper sm:px-12 md:py-24"
+					className="relative overflow-hidden rounded-[28px] bg-ink px-6 py-16 text-paper sm:px-12 md:py-24 [&_:focus-visible]:outline-paper"
 				>
-					<svg viewBox="0 0 600 600" className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] opacity-30 md:-right-24" aria-hidden="true">
+					<svg viewBox="0 0 600 600" className="pointer-events-none absolute -right-40 -top-40 hidden h-[560px] w-[560px] opacity-30 md:block md:-right-24" aria-hidden="true">
 						<g fill="none" stroke="currentColor" strokeOpacity="0.5">
 							<circle cx="300" cy="300" r="120" />
 							<circle cx="300" cy="300" r="190" />
