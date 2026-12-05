@@ -48,7 +48,7 @@ const YouTubeEmbed = ({ url, title, poster, playLabel }: { url: string; title: s
 				decoding="async"
 				className="h-full w-full object-cover"
 			/>
-			<span className="absolute inset-0 flex items-center justify-center group-focus-visible/play:outline-2 group-focus-visible/play:outline-offset-[-4px] group-focus-visible/play:outline-accent group-focus-visible/play:outline-solid">
+			<span className="absolute inset-0 flex items-center justify-center group-focus-visible/play:outline-2 group-focus-visible/play:outline-offset-[-4px] group-focus-visible/play:outline-accent group-focus-visible/play:outline-solid group-focus-visible/play:inset-ring-6 group-focus-visible/play:inset-ring-paper">
 				<span className="flex h-14 w-14 items-center justify-center rounded-full bg-paper text-ink shadow-lg transition-transform duration-300 group-hover/play:scale-110">
 					<Play size={20} className="ml-0.5 fill-current" />
 				</span>
