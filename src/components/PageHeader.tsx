@@ -1,36 +1,50 @@
-"use client";
-
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
+import { EASING } from "../lib/motion";
+import { cn } from "../lib/utils";
 
 interface PageHeaderProps {
-  eyebrow?: string;
-  title: string;
-  subtitle?: ReactNode;
-  /** Extra content rendered under the subtitle (stats line, filters, ...). */
-  children?: ReactNode;
-  className?: string;
+	eyebrow?: string;
+	title: string;
+	subtitle?: ReactNode;
+	children?: ReactNode;
+	className?: string;
 }
 
-/**
- * Shared page intro: gradient eyebrow label, large title and muted subtitle.
- * Keeps every route's header rhythm identical so the site reads as one system.
- */
-export default function PageHeader({ eyebrow, title, subtitle, children, className = "" }: PageHeaderProps) {
-  return (
-    <header className={`mb-16 text-center ${className}`}>
-      {eyebrow && (
-        <span className="inline-flex items-center gap-2 rounded-full border border-indigo-200/70 bg-white/70 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-indigo-600 shadow-sm backdrop-blur dark:border-indigo-800/60 dark:bg-slate-900/60 dark:text-indigo-300 mb-5">
-          <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-sky-500" />
-          {eyebrow}
-        </span>
-      )}
-      <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">
-        <span className="gradient-text-animated">{title}</span>
-      </h1>
-      {subtitle && (
-        <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">{subtitle}</p>
-      )}
-      {children}
-    </header>
-  );
+export default function PageHeader({ eyebrow, title, subtitle, children, className }: PageHeaderProps) {
+	return (
+		<header className={cn("mb-16 md:mb-20", className)}>
+			{eyebrow && (
+				<motion.p
+					initial={{ opacity: 0 }}
+					animate={{ opacity: 1 }}
+					transition={{ duration: 0.6, ease: EASING }}
+					className="eyebrow border-t border-line pt-4"
+				>
+					{eyebrow}
+				</motion.p>
+			)}
+			<h1 className="display mt-6 overflow-hidden pb-[0.08em] text-[clamp(2.75rem,8vw,5.75rem)] leading-[0.95]">
+				<motion.span
+					className="block"
+					initial={{ opacity: 0, y: "40%" }}
+					animate={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.9, ease: EASING, delay: 0.05 }}
+				>
+					{title}
+				</motion.span>
+			</h1>
+			{subtitle && (
+				<motion.p
+					initial={{ opacity: 0, y: 12 }}
+					animate={{ opacity: 1, y: 0 }}
+					transition={{ duration: 0.8, ease: EASING, delay: 0.15 }}
+					className="mt-6 max-w-2xl text-lg leading-relaxed text-muted"
+				>
+					{subtitle}
+				</motion.p>
+			)}
+			{children}
+		</header>
+	);
 }

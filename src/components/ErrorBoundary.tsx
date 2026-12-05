@@ -38,17 +38,17 @@ class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-white dark:bg-gray-900 flex items-center justify-center p-4">
+        <div className="min-h-screen bg-paper text-ink flex items-center justify-center p-4">
           <div className="max-w-md w-full text-center">
             <div className="mb-6">
               <AlertCircle
                 size={64}
-                className="mx-auto text-red-500 dark:text-red-400 mb-4"
+                className="mx-auto text-fail mb-4"
               />
-              <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+              <h1 className="display text-3xl mb-2">
                 Oops! Something went wrong
               </h1>
-              <p className="text-gray-600 dark:text-gray-400 mb-6">
+              <p className="text-muted mb-6">
                 We're sorry, but something unexpected happened. Please try
                 refreshing the page.
               </p>
@@ -58,7 +58,7 @@ class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors duration-200"
+                className="inline-flex items-center rounded-full bg-ink px-5 py-2.5 font-medium text-paper hover:bg-accent-fill hover:text-[#121417]"
               >
                 <RotateCcw size={16} className="mr-2" />
                 Try Again
@@ -67,7 +67,7 @@ class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="block w-full px-4 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-900 dark:text-white font-medium rounded-lg transition-colors duration-200"
+                className="block w-full rounded-full border border-line-strong px-5 py-2.5 font-medium text-ink hover:border-ink"
               >
                 Refresh Page
               </button>
@@ -75,10 +75,10 @@ class ErrorBoundary extends Component<Props, State> {
 
             {process.env.NODE_ENV === "development" && this.state.error && (
               <details className="mt-6 text-left">
-                <summary className="cursor-pointer text-sm text-gray-500 dark:text-gray-400 mb-2">
+                <summary className="cursor-pointer text-sm text-muted mb-2">
                   Error Details (Development)
                 </summary>
-                <pre className="text-xs text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/20 p-3 rounded overflow-auto">
+                <pre className="text-xs text-fail bg-fail/10 p-3 rounded overflow-auto">
                   {this.state.error.toString()}
                 </pre>
               </details>
