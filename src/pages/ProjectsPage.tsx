@@ -40,15 +40,15 @@ const YouTubeEmbed = ({ url, title, poster, playLabel }: { url: string; title: s
 	}
 
 	return (
-		<button type="button" onClick={() => setIsPlaying(true)} aria-label={playLabel} className="group/play relative block aspect-[16/10] w-full overflow-hidden bg-ink focus-visible:outline-offset-[-4px]">
+		<button type="button" onClick={() => setIsPlaying(true)} aria-label={playLabel} className="group/play relative block aspect-[16/10] w-full overflow-hidden bg-ink focus-visible:outline-none">
 			<img
 				src={poster || `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`}
 				alt=""
 				loading="lazy"
 				decoding="async"
-				className="h-full w-full object-cover opacity-85 transition-opacity group-hover/play:opacity-100"
+				className="h-full w-full object-cover"
 			/>
-			<span className="absolute inset-0 flex items-center justify-center">
+			<span className="absolute inset-0 flex items-center justify-center group-focus-visible/play:outline-2 group-focus-visible/play:outline-offset-[-4px] group-focus-visible/play:outline-accent group-focus-visible/play:outline-solid">
 				<span className="flex h-14 w-14 items-center justify-center rounded-full bg-paper text-ink shadow-lg transition-transform duration-300 group-hover/play:scale-110">
 					<Play size={20} className="ml-0.5 fill-current" />
 				</span>

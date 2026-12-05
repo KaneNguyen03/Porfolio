@@ -58,7 +58,7 @@ const MobileNav = memo(() => {
 	const { t } = useTranslation();
 
 	return (
-		<div className="md:hidden">
+		<div className="lg:hidden">
 			<Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
 				<SheetTrigger asChild>
 					<button type="button" className={iconButton} aria-label={t.common.openMenu}>
@@ -93,13 +93,13 @@ const MobileNav = memo(() => {
 const DesktopNav = memo(() => {
 	const { t } = useTranslation();
 	return (
-		<nav className="hidden items-center md:flex">
+		<nav className="hidden items-center lg:flex">
 			{NAV_ITEMS.map((item) => (
 				<NavLink
 					key={item.path}
 					to={item.path}
 					className={({ isActive }) =>
-						cn("relative px-3 py-2 text-sm lg:px-3.5", isActive ? "text-ink" : "text-muted hover:text-ink")
+						cn("relative whitespace-nowrap px-3 py-2 text-sm xl:px-3.5", isActive ? "text-ink" : "text-muted hover:text-ink")
 					}
 				>
 					{({ isActive }) => (
