@@ -45,6 +45,7 @@ If missing, the Contact form falls back to mailto using the email in [src/data/p
 - Map project images in [src/assets/projectImages.ts](src/assets/projectImages.ts) and store files under src/assets/projects/.
 - Swap avatar/CV in src/assets/ava.jpg and src/assets/Nguyen_Xuan_Kha_Fullstack_CV.pdf.
 - Tweak page layouts under src/pages/ and shared UI in src/components/.
+- Three.js agent skills for the redesign live in [.claude/skills/](.claude/skills/) (17 `threejs-*` skills, project scope only, MIT; each folder has a `SOURCE.md` with its pinned upstream commit and a `LICENSE`).
 
 ## Deployment
 - Vercel ready: see [vercel.json](vercel.json); set Node 22.x (per [VERCEL_BUILD_FIX.md](VERCEL_BUILD_FIX.md)).
