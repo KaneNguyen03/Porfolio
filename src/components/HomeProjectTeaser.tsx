@@ -11,10 +11,10 @@ import ProjectPlaceholder from "./ProjectPlaceholder";
 import SectionHeading from "./SectionHeading";
 
 const FEATURED = [
-	{ name: "Moon Rabbit Tea Garden – Cozy Idle Game in Unity", agents: true, playable: true },
-	{ name: "Neon Arcade – Rust + WebAssembly Game Hub", agents: true, playable: true },
-	{ name: "Poke Life v2 – Agent-built Rebuild", agents: true, playable: false },
 	{ name: "B-eInvoice – AP Automation for Enterprises", agents: false, playable: false },
+	{ name: "Neon Arcade – Rust + WebAssembly Game Hub", agents: true, playable: true },
+	{ name: "Moon Rabbit Tea Garden – Cozy Idle Game in Unity", agents: true, playable: true },
+	{ name: "Poke Life v2 – Agent-built Rebuild", agents: true, playable: false },
 ];
 
 interface WorkRowProps {
@@ -89,7 +89,7 @@ const WorkRow = ({ project, index, total, agents, playable }: WorkRowProps) => {
 							rel="noopener noreferrer"
 							className={cn(
 								"group/link inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-medium",
-								playable ? "bg-ink text-paper hover:bg-accent-fill hover:text-[#121417]" : "border border-line-strong text-ink hover:border-ink",
+								playable ? "bg-accent-fill text-on-accent hover:bg-accent-hover" : "border border-line-strong text-ink hover:border-ink",
 							)}
 						>
 							{playable ? t.home.playInBrowser : t.common.liveDemo}
@@ -149,7 +149,7 @@ const HomeProjectTeaser = memo(() => {
 					<WorkRow key={row.name} project={row.project} index={i} total={rows.length} agents={row.agents} playable={row.playable} />
 				))}
 				<div className="flex flex-wrap gap-3 border-t border-line pt-8">
-					<Link to="/projects" className="group inline-flex h-12 items-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper hover:bg-accent-fill hover:text-[#121417]">
+					<Link to="/projects" className="group inline-flex h-12 items-center gap-2 rounded-full bg-accent-fill px-6 text-sm font-medium text-on-accent hover:bg-accent-hover">
 						{t.home.viewAllProjects}
 						<ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
 					</Link>

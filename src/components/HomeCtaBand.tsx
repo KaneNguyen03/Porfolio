@@ -19,34 +19,28 @@ const HomeCtaBand = memo(() => {
 					whileInView={{ opacity: 1, y: 0 }}
 					viewport={{ once: true, margin: "-10% 0px" }}
 					transition={{ duration: 1, ease: EASING }}
-					className="relative overflow-hidden rounded-[28px] bg-ink px-6 py-16 text-paper sm:px-12 md:py-24 [&_:focus-visible]:outline-paper"
+					className="surface relative overflow-hidden px-6 py-16 sm:px-12 md:py-24"
 				>
-					<svg viewBox="0 0 600 600" className="pointer-events-none absolute -right-40 -top-40 hidden h-[560px] w-[560px] opacity-30 md:block md:-right-24" aria-hidden="true">
-						<g fill="none" stroke="currentColor" strokeOpacity="0.5">
-							<circle cx="300" cy="300" r="120" />
-							<circle cx="300" cy="300" r="190" />
-							<circle cx="300" cy="300" r="260" strokeDasharray="5 6" />
-						</g>
-						<g className="orbit-spin">
-							<circle cx="420" cy="300" r="7" fill="currentColor" />
-							<circle cx="300" cy="110" r="5" fill="currentColor" />
-						</g>
-						<circle cx="300" cy="300" r="20" fill="var(--accent-fill)" />
-					</svg>
+					<div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0" />
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute -right-32 -top-40 h-[480px] w-[480px] rounded-full opacity-25 blur-3xl"
+						style={{ background: "radial-gradient(circle, var(--accent-fill), transparent 65%)" }}
+					/>
 					<div className="relative max-w-2xl">
-						<p className="font-mono text-[11px] uppercase tracking-[0.18em] text-paper/70">
+						<p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
 							<span className="status-dot mr-3 align-middle" aria-hidden="true" />
 							{t.home.ctaEyebrow}
 						</p>
 						<h2 id="cta-title" className="display mt-6 text-[clamp(2.5rem,6vw,4.75rem)] leading-[1]">
 							{t.home.ctaTitle}
 						</h2>
-						<p className="mt-6 max-w-xl text-base leading-relaxed text-paper/75">{t.home.ctaBody}</p>
+						<p className="mt-6 max-w-xl text-base leading-relaxed text-muted">{t.home.ctaBody}</p>
 						<div className="mt-10 flex flex-wrap gap-3">
 							<MagneticButton>
 								<Link
 									to="/contact"
-									className="group inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 text-sm font-medium text-ink hover:bg-accent-fill hover:text-[#121417]"
+									className="group inline-flex h-12 items-center gap-2 rounded-full bg-accent-fill px-6 text-sm font-semibold text-on-accent hover:bg-accent-hover"
 								>
 									{t.home.ctaPrimary}
 									<ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -55,7 +49,7 @@ const HomeCtaBand = memo(() => {
 							<MagneticButton>
 								<a
 									href={`mailto:${personalInfo.email}`}
-									className="inline-flex h-12 items-center gap-2 rounded-full border border-paper/30 px-6 text-sm font-medium text-paper hover:border-paper"
+									className="inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 text-sm font-medium text-ink hover:border-ink"
 								>
 									<Mail size={16} />
 									{t.home.ctaSecondary}

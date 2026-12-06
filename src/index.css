@@ -3,40 +3,54 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-	--paper: #f3f0e8;
-	--paper-2: #fbfaf6;
-	--ink: #121417;
-	--muted: #545a63;
-	--faint: #656b74;
-	--line: rgb(18 20 23 / 0.12);
-	--line-strong: rgb(18 20 23 / 0.24);
-	--accent: #a35407;
-	--accent-fill: #e8932a;
-	--pass: #23704a;
-	--pass-fill: #3fa86b;
-	--fail: #b23a24;
-	--grain-opacity: 0.05;
+	--paper: #f8fafc;
+	--paper-2: #ffffff;
+	--ink: #0f172a;
+	--muted: #475569;
+	--faint: #5b6b80;
+	--line: rgb(15 23 42 / 0.1);
+	--line-strong: rgb(15 23 42 / 0.22);
+	--accent: #15803d;
+	--accent-fill: #22c55e;
+	--accent-hover: #16a34a;
+	--on-accent: #03120a;
+	--pass: #15803d;
+	--pass-fill: #16a34a;
+	--fail: #b91c1c;
+	--layer-interface: #0369a1;
+	--layer-api: #6d28d9;
+	--layer-data: #15803d;
+	--layer-cloud: #b45309;
+	--grid-dot: rgb(15 23 42 / 0.09);
+	--grain-opacity: 0.03;
 }
 
 .dark {
-	--paper: #0b0d10;
-	--paper-2: #12151a;
-	--ink: #ede9e0;
-	--muted: #a4a8af;
-	--faint: #868b93;
-	--line: rgb(237 233 224 / 0.1);
-	--line-strong: rgb(237 233 224 / 0.22);
-	--accent: #f2b14c;
-	--accent-fill: #f2b14c;
-	--pass: #7fd69b;
-	--pass-fill: #7fd69b;
-	--fail: #f08a72;
-	--grain-opacity: 0.07;
+	--paper: #020617;
+	--paper-2: #0b1222;
+	--ink: #f8fafc;
+	--muted: #94a3b8;
+	--faint: #8090a6;
+	--line: rgb(148 163 184 / 0.14);
+	--line-strong: rgb(148 163 184 / 0.32);
+	--accent: #4ade80;
+	--accent-fill: #22c55e;
+	--accent-hover: #4ade80;
+	--on-accent: #03120a;
+	--pass: #4ade80;
+	--pass-fill: #22c55e;
+	--fail: #f87171;
+	--layer-interface: #38bdf8;
+	--layer-api: #a78bfa;
+	--layer-data: #4ade80;
+	--layer-cloud: #fbbf24;
+	--grid-dot: rgb(148 163 184 / 0.13);
+	--grain-opacity: 0.05;
 }
 
 @theme inline {
-	--font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
-	--font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 	--color-paper: var(--paper);
@@ -48,6 +62,8 @@
 	--color-line-strong: var(--line-strong);
 	--color-accent: var(--accent);
 	--color-accent-fill: var(--accent-fill);
+	--color-accent-hover: var(--accent-hover);
+	--color-on-accent: var(--on-accent);
 	--color-pass: var(--pass);
 	--color-pass-fill: var(--pass-fill);
 	--color-fail: var(--fail);
@@ -74,7 +90,6 @@
 	body {
 		@apply bg-paper text-ink font-sans antialiased;
 		transition: background-color 0.4s ease, color 0.4s ease;
-		font-feature-settings: "ss01", "cv11";
 		overflow-x: clip;
 	}
 
@@ -90,7 +105,7 @@
 
 	::selection {
 		background: var(--accent-fill);
-		color: #121417;
+		color: var(--on-accent);
 	}
 
 	:focus-visible {
@@ -128,7 +143,17 @@
 	}
 
 	.display {
-		@apply font-display font-normal tracking-[-0.02em];
+		@apply font-display font-semibold tracking-[-0.035em];
+	}
+
+	.surface {
+		@apply rounded-2xl border border-line bg-paper-2;
+	}
+
+	.dot-grid {
+		background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+		background-size: 22px 22px;
+		mask-image: radial-gradient(ellipse 80% 70% at 70% 40%, #000 30%, transparent 75%);
 	}
 
 
@@ -163,17 +188,6 @@
 
 .dark .grain {
 	mix-blend-mode: screen;
-}
-
-.orbit-spin {
-	animation: orbit-spin 24s linear infinite;
-	transform-origin: center;
-}
-
-@keyframes orbit-spin {
-	to {
-		transform: rotate(360deg);
-	}
 }
 
 .marquee {
@@ -241,7 +255,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.orbit-spin,
 	.marquee,
 	.status-dot::after {
 		animation: none;

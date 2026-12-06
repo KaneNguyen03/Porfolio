@@ -1,14 +1,12 @@
 import { motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Bot, FileText, GitMerge, ShieldCheck } from "lucide-react";
 import { memo, useRef } from "react";
 import { usePortfolioData } from "../data/portfolio";
 import { useTranslation } from "../i18n/useTranslation";
 import { EASING } from "../lib/motion";
-import OrreryGlyph from "./orrery/OrreryGlyph";
-import type { OrreryKind } from "./orrery/types";
 import SectionHeading from "./SectionHeading";
 
-const STEP_KINDS: OrreryKind[] = ["brief", "builders", "reviewer", "gate"];
+const STEP_ICONS = [FileText, Bot, ShieldCheck, GitMerge];
 const BUILT_THIS_WAY = ["Moon Rabbit Tea Garden", "Neon Arcade", "Poke Life v2"];
 
 const HomeShipLoop = memo(() => {
@@ -29,7 +27,7 @@ const HomeShipLoop = memo(() => {
 			<div className="container-width">
 				<SectionHeading
 					id="ship-title"
-					index="01"
+					index="03"
 					eyebrow={t.home.shipEyebrow}
 					title={t.home.shipTitle}
 					subtitle={t.home.shipSubtitle}
@@ -49,9 +47,11 @@ const HomeShipLoop = memo(() => {
 						className="absolute left-4 right-4 top-[15px] hidden h-px origin-left bg-pass-fill lg:block"
 					/>
 					<ol ref={listRef} className="relative grid gap-10 pl-12 lg:grid-cols-4 lg:gap-8 lg:pl-0 lg:pt-16">
-						{t.home.shipSteps.map((step, i) => (
+						{t.home.shipSteps.map((step, i) => {
+							const Icon = STEP_ICONS[i];
+							return (
 							<motion.li
-								key={STEP_KINDS[i]}
+								key={step.title}
 								initial={{ opacity: 0, y: 28 }}
 								whileInView={{ opacity: 1, y: 0 }}
 								viewport={{ once: true, margin: "-10% 0px" }}
@@ -59,13 +59,14 @@ const HomeShipLoop = memo(() => {
 								className="relative"
 							>
 								<span className="absolute -left-12 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-line bg-paper lg:-top-16 lg:left-0">
-									<OrreryGlyph kind={STEP_KINDS[i]} className="h-5 w-5" />
+									<Icon size={15} className="text-accent" aria-hidden="true" />
 								</span>
 								<p className="font-mono text-[11px] tracking-[0.18em] text-faint">0{i + 1}</p>
 								<h3 className="display mt-2 text-3xl">{step.title}</h3>
 								<p className="mt-3 text-[15px] leading-relaxed text-muted">{step.body}</p>
 							</motion.li>
-						))}
+							);
+						})}
 					</ol>
 				</div>
 

@@ -21,16 +21,16 @@ import { skills } from "./skills";
 export const portfolioDataEn: PortfolioData = {
 	personalInfo: {
 		name: "Kha (Kane) Nguyen",
-		title: "AI-native Fullstack Engineer",
+		title: "Senior Fullstack Engineer, AI-driven",
 		phone: "+84 915 421 830",
 		email: "nguyenxuankha5371@gmail.com",
 		location: "Ho Chi Minh City, Vietnam",
 		github: "https://github.com/KaneNguyen03",
 		linkedin: "https://www.linkedin.com/in/kha-nguyen-29732a209",
 		tagline:
-			"AI-native fullstack engineer who ships by directing a team of coding agents: builder agents write the code, an independent Claude Opus agent reviews it, and CI gates the merge. Three years of production fintech and SaaS, and AWS Certified Solutions Architect.",
+			"Senior fullstack engineer, AI-driven: I own features end to end and ship by directing a team of coding agents: builder agents write the code, an independent Claude Opus agent reviews it, and CI gates the merge. Three years of production fintech and SaaS, and AWS Certified Solutions Architect.",
 		objective:
-			"AI-native Fullstack Engineer. I ship products by directing a team of coding agents on different models: I write the briefs and acceptance checks, builder agents write the code, an independent Claude Opus agent reviews and QAs each change before merge, and CI gates the merge. Moon Rabbit Tea Garden (Unity) and Neon Arcade (Rust + WebAssembly) are built this way. Behind it are 3 years of production experience shipping microservices, GraphQL APIs, and data-intensive pipelines with teams in Vietnam, Singapore, and Korea — most recently at Bizzi (Nov 2025 – Nov 2026), where I maintained and scaled an IPA platform that processes 4M+ e-invoices/month for Vietnam's top FMCG enterprises: Masan Consumer, Wincommerce, GS25, and KingFoodMart. Honors graduate of FPT University.",
+			"Senior Fullstack Engineer, AI-driven. I own features end to end and ship products by directing a team of coding agents on different models: I write the briefs and acceptance checks, builder agents write the code, an independent Claude Opus agent reviews and QAs each change before merge, and CI gates the merge. Moon Rabbit Tea Garden (Unity) and Neon Arcade (Rust + WebAssembly) are built this way. Behind it are 3 years of production experience shipping microservices, GraphQL APIs, and data-intensive pipelines with teams in Vietnam, Singapore, and Korea — most recently at Bizzi (Nov 2025 – Nov 2026), where I maintained and scaled an IPA platform that processes 4M+ e-invoices/month for Vietnam's top FMCG enterprises: Masan Consumer, Wincommerce, GS25, and KingFoodMart. Honors graduate of FPT University.",
 	},
 	education: [
 		{

@@ -50,7 +50,7 @@ const SubmitButton = ({ t }: { t: Strings["contact"] }) => {
     <button
       type="submit"
       disabled={pending}
-      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper hover:bg-accent-fill hover:text-[#121417] disabled:pointer-events-none disabled:opacity-50"
+      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-accent-fill px-6 text-sm font-medium text-on-accent hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-50"
     >
       {pending ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-paper/40 border-t-paper" aria-hidden="true" /> : <Send size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
       <span>{pending ? t.sending : t.sendMessage}</span>

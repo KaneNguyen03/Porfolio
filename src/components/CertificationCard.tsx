@@ -34,7 +34,7 @@ const CertificationCard = memo(({ cert, className }: CertificationCardProps) => 
 				<span
 					className={cn(
 						"flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-medium",
-						featured ? "bg-accent-fill text-[#121417]" : "border border-line-strong text-ink",
+						featured ? "bg-accent-fill text-on-accent" : "border border-line-strong text-ink",
 					)}
 					aria-hidden="true"
 				>

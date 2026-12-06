@@ -23,7 +23,7 @@ const HomeImpactStats = memo(() => {
 			<div className="container-width">
 				<SectionHeading
 					id="record-title"
-					index="03"
+					index="01"
 					eyebrow={t.home.recordEyebrow}
 					title={t.home.recordTitle}
 					action={
@@ -68,7 +68,7 @@ const HomeImpactStats = memo(() => {
 					{[0, 1].map((copy) => (
 						<div key={copy} className="flex shrink-0 items-center">
 							{roles.map((role) => (
-								<span key={role} className="display flex items-center whitespace-nowrap px-8 text-2xl italic text-muted md:text-3xl">
+								<span key={role} className="display flex items-center whitespace-nowrap px-8 text-2xl text-muted md:text-3xl">
 									{role}
 									<span className="ml-16 inline-block h-2 w-2 rounded-full border border-line-strong" />
 								</span>

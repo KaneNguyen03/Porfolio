@@ -1,3 +1,4 @@
+import type { StackLayer } from "../components/stack/types";
 import type { Language } from "../contexts/LanguageContext";
 
 export interface Strings {
@@ -48,15 +49,18 @@ export interface Strings {
 		ctaBody: string;
 		ctaPrimary: string;
 		ctaSecondary: string;
+		heroStatus: string;
+		heroWhere: string;
 		heroLead: string;
 		heroSub: string;
-		legendTitle: string;
-		legend: Record<"brief" | "builders" | "reviewer" | "gate", { label: string; body: string }>;
-		orreryLabels: Record<"brief" | "builders" | "reviewer" | "gate", string>;
-		sendBrief: string;
+		heroProof: Array<{ value: string; label: string }>;
+		stackTitle: string;
+		stackHint: string;
+		stackLayers: Record<StackLayer, { label: string; tech: string; proof: string }>;
+		sendRequest: string;
 		pauseMotion: string;
 		playMotion: string;
-		motionTargetOrrery: string;
+		motionTargetStack: string;
 		motionTargetRoles: string;
 		shipEyebrow: string;
 		shipTitle: string;
@@ -216,7 +220,7 @@ export const strings: Record<Language, Strings> = {
 		},
 		home: {
 			selectedWork: "Selected Work",
-			selectedWorkSubtitle: "Three projects built with a team of coding agents, and the enterprise platform I worked on at Bizzi.",
+			selectedWorkSubtitle: "The enterprise e-invoice platform I worked on at Bizzi, then three products I built with a team of coding agents.",
 			viewAllProjects: "View All Projects",
 			fullExperienceTimeline: "Full Experience Timeline",
 			techStackTitle: "Tech Stack",
@@ -239,23 +243,47 @@ export const strings: Record<Language, Strings> = {
 			ctaBody: "I'm available for fullstack and backend roles, remote or in Ho Chi Minh City. If you're hiring or want to talk architecture, my inbox is open.",
 			ctaPrimary: "Get in touch",
 			ctaSecondary: "Email me",
-			heroLead: "I write the brief. Builder agents write the code. An independent reviewer checks every change, and CI gates the merge.",
-			heroSub: "Three years of production fintech and SaaS behind it.",
-			legendTitle: "How to read the orrery",
-			legend: {
-				brief: { label: "Brief", body: "The task and its acceptance checks. I write these." },
-				builders: { label: "Builder agents", body: "Agents on different models write the code." },
-				reviewer: { label: "Reviewer", body: "An independent Claude Opus agent passes or fails each change." },
-				gate: { label: "CI gate", body: "Nothing reaches main until the checks pass." },
+			heroStatus: "Open to senior fullstack roles",
+			heroWhere: "Ho Chi Minh City · Remote, GMT+7",
+			heroLead:
+				"I own product features end to end: React front ends, Node.js and GraphQL services, PostgreSQL pipelines on AWS. Three years of production fintech and SaaS, most recently on Bizzi's e-invoice platform.",
+			heroSub: "AI-driven delivery: I brief coding agents, an independent reviewer agent checks every change, and CI gates the merge.",
+			heroProof: [
+				{ value: "45 → 5 min", label: "report exports on 1M+ rows, rebuilt with streaming" },
+				{ value: "4M+", label: "e-invoices a month on the platform I maintained and scaled" },
+				{ value: "AWS SAA", label: "Certified Solutions Architect – Associate" },
+			],
+			stackTitle: "Explore the stack",
+			stackHint: "Drag to turn it. Pick a layer to see what I shipped there, or send a request through it.",
+			stackLayers: {
+				interface: {
+					label: "Interface",
+					tech: "React · Next.js · Angular · TypeScript",
+					proof: "Built the 3-Way Matching UI that AP teams at Bizzi use daily to catch invoice, PO and goods-receipt mismatches before payment.",
+				},
+				api: {
+					label: "API",
+					tech: "Node.js · NestJS · Fastify · GraphQL",
+					proof: "Architected a unified GraphQL schema layer and webhook endpoints for Bizzi's multi-client integrations.",
+				},
+				data: {
+					label: "Data",
+					tech: "PostgreSQL · streaming · async jobs",
+					proof: "Cut report exports on 1M+ record datasets from 45 minutes to 5 with database streaming and async chunked processing.",
+				},
+				cloud: {
+					label: "Cloud",
+					tech: "AWS · Docker · Cloudflare · CI/CD",
+					proof: "AWS Certified Solutions Architect. Ran YOLO crack detection on AWS Lambda and Docker on EC2; Neon Arcade's online rooms run on Cloudflare Durable Objects.",
+				},
 			},
-			orreryLabels: { brief: "brief", builders: "builders", reviewer: "reviewer · opus", gate: "ci gate → main" },
-			sendBrief: "Send a brief",
+			sendRequest: "Send a request",
 			pauseMotion: "Pause",
 			playMotion: "Play",
-			motionTargetOrrery: "the orrery animation",
+			motionTargetStack: "the stack animation",
 			motionTargetRoles: "the scrolling list of roles",
-			shipEyebrow: "Method",
-			shipTitle: "How I ship",
+			shipEyebrow: "How I work",
+			shipTitle: "AI-driven delivery",
 			shipSubtitle: "Every change goes around the same loop. Moon Rabbit Tea Garden and Neon Arcade were both built this way.",
 			shipSteps: [
 				{ title: "Brief", body: "I write the brief and its acceptance checks, one issue at a time." },
@@ -281,7 +309,7 @@ export const strings: Record<Language, Strings> = {
 			statStack: "Stack",
 			statBasedIn: "Based in",
 			statRole: "Role",
-			roleValue: "AI-native Fullstack",
+			roleValue: "Senior Fullstack, AI-driven",
 			skillCategories: {
 				languages: "Languages",
 				frontend: "Frontend",
@@ -370,12 +398,12 @@ export const strings: Record<Language, Strings> = {
 		},
 		seo: {
 			defaultDescription:
-				"Kha (Kane) Nguyen — AI-native Fullstack Engineer and AWS Certified Solutions Architect in Ho Chi Minh City. Ships with a team of coding agents; Node.js, GraphQL, React.",
+				"Kha (Kane) Nguyen — Senior Fullstack Engineer, AI-driven, and AWS Certified Solutions Architect in Ho Chi Minh City. Three years of production fintech and SaaS with React, Node.js, GraphQL and PostgreSQL.",
 			pages: {
 				home: {
 					title: "Home",
 					description:
-						"Kha (Kane) Nguyen — AI-native Fullstack Engineer and AWS Certified Solutions Architect in Ho Chi Minh City. Projects, tech stack, certifications, blog and experience.",
+						"Kha (Kane) Nguyen — Senior Fullstack Engineer, AI-driven, in Ho Chi Minh City and remote. Production fintech and SaaS, AWS Certified Solutions Architect. Projects, experience, stack and writing.",
 				},
 				about: {
 					title: "About",
@@ -454,7 +482,7 @@ export const strings: Record<Language, Strings> = {
 		},
 		home: {
 			selectedWork: "Công Việc Tiêu Biểu",
-			selectedWorkSubtitle: "Ba dự án làm cùng một đội coding agent, và nền tảng doanh nghiệp tôi từng làm ở Bizzi.",
+			selectedWorkSubtitle: "Nền tảng hóa đơn điện tử doanh nghiệp tôi từng làm ở Bizzi, và ba sản phẩm tôi làm cùng một đội coding agent.",
 			viewAllProjects: "Xem Tất Cả Dự Án",
 			fullExperienceTimeline: "Xem Toàn Bộ Kinh Nghiệm",
 			techStackTitle: "Công Nghệ Sử Dụng",
@@ -477,23 +505,47 @@ export const strings: Record<Language, Strings> = {
 			ctaBody: "Tôi đang mở cho các vị trí fullstack và backend, remote hoặc tại TP. Hồ Chí Minh. Nếu bạn đang tuyển dụng hoặc muốn trao đổi về kiến trúc, hãy liên hệ.",
 			ctaPrimary: "Liên hệ ngay",
 			ctaSecondary: "Gửi email",
-			heroLead: "Tôi viết brief. Các agent builder viết code. Một agent review độc lập kiểm tra từng thay đổi, và code chỉ được merge khi CI đã qua.",
-			heroSub: "Phía sau là ba năm làm fintech và SaaS trên production.",
-			legendTitle: "Cách đọc sơ đồ",
-			legend: {
-				brief: { label: "Brief", body: "Đầu việc và tiêu chí nghiệm thu, do tôi viết." },
-				builders: { label: "Agent builder", body: "Các agent viết code, mỗi agent chạy trên một model khác nhau." },
-				reviewer: { label: "Agent review", body: "Một agent Claude Opus độc lập chấm đạt hoặc không đạt cho từng thay đổi." },
-				gate: { label: "Cổng CI", body: "Chưa qua bước kiểm tra thì chưa vào được main." },
+			heroStatus: "Sẵn sàng cho vị trí senior fullstack",
+			heroWhere: "TP. Hồ Chí Minh · Remote, GMT+7",
+			heroLead:
+				"Tôi phụ trách tính năng từ đầu đến cuối: frontend React, service Node.js và GraphQL, pipeline dữ liệu PostgreSQL trên AWS. Ba năm làm fintech và SaaS trên production, gần nhất là nền tảng hóa đơn điện tử của Bizzi.",
+			heroSub: "Làm việc theo hướng AI: tôi giao brief cho các coding agent, một agent review độc lập kiểm tra từng thay đổi, và CI chặn merge cho đến khi mọi kiểm tra đều qua.",
+			heroProof: [
+				{ value: "45 → 5 phút", label: "xuất báo cáo trên 1M+ dòng, làm lại bằng streaming" },
+				{ value: "4M+", label: "hóa đơn điện tử mỗi tháng trên nền tảng tôi bảo trì và mở rộng" },
+				{ value: "AWS SAA", label: "Certified Solutions Architect – Associate" },
+			],
+			stackTitle: "Khám phá stack",
+			stackHint: "Kéo để xoay. Chọn một tầng để xem tôi đã làm gì ở đó, hoặc gửi một request đi qua stack.",
+			stackLayers: {
+				interface: {
+					label: "Giao diện",
+					tech: "React · Next.js · Angular · TypeScript",
+					proof: "Xây dựng giao diện 3-Way Matching mà đội AP ở Bizzi dùng hằng ngày để phát hiện sai lệch giữa hóa đơn, PO và phiếu nhập kho trước khi thanh toán.",
+				},
+				api: {
+					label: "API",
+					tech: "Node.js · NestJS · Fastify · GraphQL",
+					proof: "Thiết kế lớp schema GraphQL hợp nhất và các webhook endpoint cho tích hợp đa khách hàng ở Bizzi.",
+				},
+				data: {
+					label: "Dữ liệu",
+					tech: "PostgreSQL · streaming · async job",
+					proof: "Rút thời gian xuất báo cáo trên tập dữ liệu 1M+ bản ghi từ 45 phút xuống 5 phút bằng database streaming và xử lý chunk bất đồng bộ.",
+				},
+				cloud: {
+					label: "Cloud",
+					tech: "AWS · Docker · Cloudflare · CI/CD",
+					proof: "AWS Certified Solutions Architect. Chạy nhận diện vết nứt YOLO trên AWS Lambda và Docker trên EC2; phòng chơi online của Neon Arcade chạy trên Cloudflare Durable Objects.",
+				},
 			},
-			orreryLabels: { brief: "brief", builders: "agent builder", reviewer: "agent review · opus", gate: "cổng ci → main" },
-			sendBrief: "Giao brief mới",
+			sendRequest: "Gửi một request",
 			pauseMotion: "Tạm dừng",
 			playMotion: "Chạy tiếp",
-			motionTargetOrrery: "chuyển động của sơ đồ",
+			motionTargetStack: "chuyển động của stack",
 			motionTargetRoles: "dải vai trò đang chạy",
-			shipEyebrow: "Phương pháp",
-			shipTitle: "Cách tôi làm ra sản phẩm",
+			shipEyebrow: "Cách tôi làm việc",
+			shipTitle: "Làm sản phẩm theo hướng AI",
 			shipSubtitle: "Mọi thay đổi đều đi qua cùng một vòng lặp. Moon Rabbit Tea Garden và Neon Arcade đều được làm theo cách này.",
 			shipSteps: [
 				{ title: "Brief", body: "Tôi viết brief và tiêu chí nghiệm thu cho từng issue." },
@@ -519,7 +571,7 @@ export const strings: Record<Language, Strings> = {
 			statStack: "Công nghệ",
 			statBasedIn: "Nơi làm việc",
 			statRole: "Vai trò",
-			roleValue: "Fullstack AI-native",
+			roleValue: "Senior Fullstack, AI-driven",
 			skillCategories: {
 				languages: "Ngôn ngữ",
 				frontend: "Frontend",
@@ -608,12 +660,12 @@ export const strings: Record<Language, Strings> = {
 		},
 		seo: {
 			defaultDescription:
-				"Kha (Kane) Nguyen — Kỹ sư Fullstack AI-native, AWS Certified Solutions Architect tại TP. Hồ Chí Minh. Làm sản phẩm cùng một đội coding agent; Node.js, GraphQL, React.",
+				"Kha (Kane) Nguyen — Senior Fullstack Engineer (AI-driven), AWS Certified Solutions Architect tại TP. Hồ Chí Minh. Ba năm làm fintech và SaaS trên production với React, Node.js, GraphQL và PostgreSQL.",
 			pages: {
 				home: {
 					title: "Trang chủ",
 					description:
-						"Kha (Kane) Nguyen — Kỹ sư Fullstack AI-native, AWS Certified Solutions Architect tại TP. Hồ Chí Minh. Dự án, công nghệ, chứng chỉ, blog và kinh nghiệm.",
+						"Kha (Kane) Nguyen — Senior Fullstack Engineer (AI-driven) tại TP. Hồ Chí Minh và remote. Fintech và SaaS trên production, AWS Certified Solutions Architect. Dự án, kinh nghiệm, công nghệ và bài viết.",
 				},
 				about: {
 					title: "Giới thiệu",

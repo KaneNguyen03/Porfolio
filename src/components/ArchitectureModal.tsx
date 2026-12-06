@@ -246,7 +246,7 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                       href={project.liveDemo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper hover:bg-accent-fill hover:text-[#121417]"
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-accent-fill px-5 text-sm font-medium text-on-accent hover:bg-accent-hover"
                     >
                       {t.architectureModal.liveDemo}
                     </a>

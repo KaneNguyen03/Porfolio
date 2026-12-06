@@ -23,16 +23,16 @@ import { skills } from "./skills";
 export const portfolioDataVi: PortfolioData = {
 	personalInfo: {
 		name: "Kha (Kane) Nguyen",
-		title: "Kỹ sư Fullstack AI-native",
+		title: "Senior Fullstack Engineer, AI-driven",
 		phone: "+84 915 421 830",
 		email: "nguyenxuankha5371@gmail.com",
 		location: "Thành phố Hồ Chí Minh, Việt\u00a0Nam",
 		github: "https://github.com/KaneNguyen03",
 		linkedin: "https://www.linkedin.com/in/kha-nguyen-29732a209",
 		tagline:
-			"Kỹ sư fullstack AI-native, làm ra sản phẩm bằng cách điều phối cả một đội coding agent: agent builder viết code, một agent Claude Opus độc lập review, và chỉ merge khi CI đã qua. Ba năm làm fintech và SaaS trên production, AWS Certified Solutions Architect.",
+			"Senior Fullstack Engineer, AI-driven: tôi phụ trách tính năng từ đầu đến cuối và làm ra sản phẩm bằng cách điều phối cả một đội coding agent: agent builder viết code, một agent Claude Opus độc lập review, và chỉ merge khi CI đã qua. Ba năm làm fintech và SaaS trên production, AWS Certified Solutions Architect.",
 		objective:
-			"Kỹ sư Fullstack AI-native. Tôi làm sản phẩm bằng cách điều phối một đội coding agent chạy trên nhiều model khác nhau: tôi viết brief và tiêu chí nghiệm thu, các agent builder viết code, một agent Claude Opus độc lập review và QA từng thay đổi trước khi merge, và CI là chốt chặn cuối cùng. Moon Rabbit Tea Garden (Unity) và Neon Arcade (Rust + WebAssembly) đều được làm theo cách này. Phía sau là 3 năm kinh nghiệm thực chiến xây dựng microservices, GraphQL API và pipeline dữ liệu lớn cùng các đội ngũ ở Việt Nam, Singapore và Hàn Quốc — gần nhất là ở Bizzi (11/2025 – 11/2026), nơi tôi duy trì và mở rộng nền tảng IPA xử lý hơn 4 triệu hóa đơn điện tử mỗi tháng cho các doanh nghiệp FMCG hàng đầu Việt Nam: Masan Consumer, Wincommerce, GS25 và KingFoodMart. Tốt nghiệp loại Giỏi tại Đại học FPT.",
+			"Senior Fullstack Engineer, AI-driven. Tôi phụ trách tính năng từ đầu đến cuối và làm sản phẩm bằng cách điều phối một đội coding agent chạy trên nhiều model khác nhau: tôi viết brief và tiêu chí nghiệm thu, các agent builder viết code, một agent Claude Opus độc lập review và QA từng thay đổi trước khi merge, và CI là chốt chặn cuối cùng. Moon Rabbit Tea Garden (Unity) và Neon Arcade (Rust + WebAssembly) đều được làm theo cách này. Phía sau là 3 năm kinh nghiệm thực chiến xây dựng microservices, GraphQL API và pipeline dữ liệu lớn cùng các đội ngũ ở Việt Nam, Singapore và Hàn Quốc — gần nhất là ở Bizzi (11/2025 – 11/2026), nơi tôi duy trì và mở rộng nền tảng IPA xử lý hơn 4 triệu hóa đơn điện tử mỗi tháng cho các doanh nghiệp FMCG hàng đầu Việt Nam: Masan Consumer, Wincommerce, GS25 và KingFoodMart. Tốt nghiệp loại Giỏi tại Đại học FPT.",
 	},
 	education: [
 		{

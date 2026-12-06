@@ -58,7 +58,7 @@ class ErrorBoundary extends Component<Props, State> {
               <button
                 type="button"
                 onClick={this.handleRetry}
-                className="inline-flex items-center rounded-full bg-ink px-5 py-2.5 font-medium text-paper hover:bg-accent-fill hover:text-[#121417]"
+                className="inline-flex items-center rounded-full bg-accent-fill px-5 py-2.5 font-medium text-on-accent hover:bg-accent-hover"
               >
                 <RotateCcw size={16} className="mr-2" />
                 Try Again

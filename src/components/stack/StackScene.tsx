@@ -2,11 +2,9 @@ import { type MotionValue, useMotionValueEvent } from "framer-motion";
 import { memo, useEffect, useRef, useState } from "react";
 import { useTheme } from "../../contexts/ThemeContext";
 import { cn } from "../../lib/utils";
-import type { OrreryHandle } from "./orreryScene";
-import OrreryPoster from "./OrreryPoster";
-import type { OrreryKind } from "./types";
-
-const KINDS: OrreryKind[] = ["brief", "builders", "reviewer", "gate"];
+import type { StackHandle } from "./stackRenderer";
+import StackPoster from "./StackPoster";
+import { STACK_LAYERS, type StackLayer } from "./types";
 
 function canRunScene(): boolean {
 	const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
@@ -52,27 +50,28 @@ function whenIdleAfterLoad(cb: () => void): () => void {
 	};
 }
 
-interface OrreryProps {
-	labels: Record<OrreryKind, string>;
-	highlight: OrreryKind | null;
+interface StackSceneProps {
+	labels: Record<StackLayer, string>;
+	active: StackLayer | null;
 	paused: boolean;
 	progress: MotionValue<number>;
-	briefSignal: number;
+	pingSignal: number;
 	onLiveChange: (live: boolean) => void;
+	onPick: (layer: StackLayer) => void;
+	onHover: (layer: StackLayer | null) => void;
 	className?: string;
 }
 
-const Orrery = memo(({ labels, highlight, paused, progress, briefSignal, onLiveChange, className }: OrreryProps) => {
+const StackScene = memo(({ labels, active, paused, progress, pingSignal, onLiveChange, onPick, onHover, className }: StackSceneProps) => {
 	const { theme } = useTheme();
 	const reduceMotion = usePrefersReducedMotion();
 	const containerRef = useRef<HTMLDivElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
-	const labelRefs = useRef<Partial<Record<OrreryKind, HTMLSpanElement | null>>>({});
-	const leaderRefs = useRef<Partial<Record<OrreryKind, SVGLineElement | null>>>({});
-	const handleRef = useRef<OrreryHandle | null>(null);
-	const latest = useRef({ theme, highlight, paused, onLiveChange });
+	const labelRefs = useRef<Partial<Record<StackLayer, HTMLSpanElement | null>>>({});
+	const handleRef = useRef<StackHandle | null>(null);
+	const latest = useRef({ theme, active, paused, onLiveChange, onPick, onHover });
 	useEffect(() => {
-		latest.current = { theme, highlight, paused, onLiveChange };
+		latest.current = { theme, active, paused, onLiveChange, onPick, onHover };
 	});
 	const [live, setLive] = useState(false);
 	const [canvasKey, setCanvasKey] = useState(0);
@@ -82,16 +81,16 @@ const Orrery = memo(({ labels, highlight, paused, progress, briefSignal, onLiveC
 	}, [theme]);
 
 	useEffect(() => {
-		handleRef.current?.setHighlight(highlight);
-	}, [highlight]);
+		handleRef.current?.setActive(active);
+	}, [active]);
 
 	useEffect(() => {
 		handleRef.current?.setPaused(paused);
 	}, [paused]);
 
 	useEffect(() => {
-		if (briefSignal > 0) handleRef.current?.sendBrief();
-	}, [briefSignal]);
+		if (pingSignal > 0) handleRef.current?.ping();
+	}, [pingSignal]);
 
 	useEffect(() => {
 		latest.current.onLiveChange(live);
@@ -109,23 +108,24 @@ const Orrery = memo(({ labels, highlight, paused, progress, briefSignal, onLiveC
 			setCanvasKey((k) => k + 1);
 		};
 		const cancelSchedule = whenIdleAfterLoad(() => {
-			import("./orreryScene")
-				.then(({ createOrrery }) => {
+			import("./stackRenderer")
+				.then(({ createStack }) => {
 					const canvas = canvasRef.current;
 					const container = containerRef.current;
 					if (cancelled || !canvas || !container) return;
-					const handle = createOrrery({
+					const handle = createStack({
 						canvas,
 						container,
 						labels: labelRefs.current,
-						leaders: leaderRefs.current,
 						theme: latest.current.theme,
 						compact: window.matchMedia("(max-width: 767px), (pointer: coarse)").matches,
+						onPick: (layer) => latest.current.onPick(layer),
+						onHover: (layer) => latest.current.onHover(layer),
 						onContextLost: teardown,
 					});
 					if (!handle) return;
 					handle.setScroll(progress.get());
-					handle.setHighlight(latest.current.highlight);
+					handle.setActive(latest.current.active);
 					handle.setPaused(latest.current.paused);
 					handleRef.current = handle;
 					setLive(true);
@@ -140,59 +140,35 @@ const Orrery = memo(({ labels, highlight, paused, progress, briefSignal, onLiveC
 	}, [reduceMotion, progress]);
 
 	return (
-		<div
-			ref={containerRef}
-			aria-hidden="true"
-			className={cn("relative overflow-hidden", live && "cursor-crosshair", className)}
-			onClick={live ? () => handleRef.current?.sendBrief() : undefined}
-		>
-			<OrreryPoster
+		<div ref={containerRef} aria-hidden="true" className={cn("relative overflow-hidden", live && "touch-pan-y select-none", className)}>
+			<StackPoster
 				labels={labels}
-				className={cn(
-					"absolute inset-0 h-full w-full transition-opacity duration-700 ease-orbit",
-					live ? "opacity-0" : "opacity-100",
-				)}
+				active={active}
+				className={cn("absolute inset-0 h-full w-full transition-opacity duration-700 ease-orbit", live ? "opacity-0" : "opacity-100")}
 			/>
 			<canvas
 				key={canvasKey}
 				ref={canvasRef}
-				className={cn(
-					"absolute inset-0 h-full w-full transition-opacity duration-1000 ease-orbit",
-					live ? "opacity-100" : "opacity-0",
-				)}
+				className={cn("absolute inset-0 h-full w-full transition-opacity duration-1000 ease-orbit", live ? "opacity-100" : "opacity-0")}
 			/>
-			<svg className={cn("pointer-events-none absolute inset-0 h-full w-full", live ? "max-md:hidden" : "hidden")}>
-				{KINDS.map((kind) => (
-					<line
-						key={kind}
-						ref={(el) => {
-							leaderRefs.current[kind] = el;
-						}}
-						stroke="var(--muted)"
-						strokeOpacity="0.45"
-						strokeDasharray="2 3"
-					/>
-				))}
-			</svg>
-			{KINDS.map((kind) => (
+			{STACK_LAYERS.map((layer, i) => (
 				<span
-					key={kind}
-					data-orrery-label={kind}
+					key={layer}
 					ref={(el) => {
-						labelRefs.current[kind] = el;
+						labelRefs.current[layer] = el;
 					}}
 					className={cn(
-						"pointer-events-none absolute left-0 top-0 whitespace-nowrap font-mono text-[10px] uppercase leading-4 tracking-[0.18em] text-muted will-change-transform",
+						"pointer-events-none absolute left-0 top-0 whitespace-nowrap font-mono text-[11px] uppercase leading-4 tracking-[0.16em] text-muted will-change-transform",
 						live ? "hidden md:block" : "hidden",
 					)}
 				>
-					{labels[kind]}
+					<span style={{ color: `var(--layer-${layer})` }}>0{i + 1}</span> {labels[layer]}
 				</span>
 			))}
 		</div>
 	);
 });
 
-Orrery.displayName = "Orrery";
+StackScene.displayName = "StackScene";
 
-export default Orrery;
+export default StackScene;

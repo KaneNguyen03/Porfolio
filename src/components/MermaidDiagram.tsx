@@ -19,25 +19,25 @@ interface MermaidDiagramProps {
 
 const lightThemeVariables = {
 	darkMode: false,
-	background: "#fbfaf6",
-	primaryColor: "#f3f0e8",
-	primaryTextColor: "#121417",
-	primaryBorderColor: "#121417",
-	lineColor: "#e8932a",
-	secondaryColor: "#efe9dc",
-	tertiaryColor: "#f3f0e8",
+	background: "#ffffff",
+	primaryColor: "#f1f5f9",
+	primaryTextColor: "#0f172a",
+	primaryBorderColor: "#0f172a",
+	lineColor: "#16a34a",
+	secondaryColor: "#e2e8f0",
+	tertiaryColor: "#f8fafc",
 	fontFamily: "inherit",
 };
 
 const darkThemeVariables = {
 	darkMode: true,
-	background: "#12151a",
-	primaryColor: "#1a1e25",
-	primaryTextColor: "#ede9e0",
-	primaryBorderColor: "#a4a8af",
-	lineColor: "#f2b14c",
-	secondaryColor: "#1a1e25",
-	tertiaryColor: "#12151a",
+	background: "#0b1222",
+	primaryColor: "#111a2e",
+	primaryTextColor: "#f8fafc",
+	primaryBorderColor: "#94a3b8",
+	lineColor: "#4ade80",
+	secondaryColor: "#111a2e",
+	tertiaryColor: "#0b1222",
 	fontFamily: "inherit",
 };
 

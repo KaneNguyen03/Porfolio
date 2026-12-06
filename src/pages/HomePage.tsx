@@ -14,11 +14,11 @@ const HomePage = () => {
 	const { t } = useTranslation();
 	return (
 		<>
-			<SEO title={t.seo.pages.home.title} description={t.seo.pages.home.description} />
+			<SEO description={t.seo.pages.home.description} />
 			<HeroSection />
-			<HomeShipLoop />
-			<HomeProjectTeaser />
 			<HomeImpactStats />
+			<HomeProjectTeaser />
+			<HomeShipLoop />
 			<TechStack />
 			<HomeCredentials />
 			<BlogSection />
