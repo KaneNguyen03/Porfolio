@@ -1,42 +1,73 @@
-"use client";
-
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import { memo } from "react";
+import { Link } from "react-router-dom";
 import { usePortfolioData } from "../data/portfolio";
-import { fadeUpItem, staggerContainer } from "../lib/motion";
+import { useTranslation } from "../i18n/useTranslation";
+import { EASING } from "../lib/motion";
+import { cn } from "../lib/utils";
+import SectionHeading from "./SectionHeading";
+
+const SPANS = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-3", "lg:col-span-3"];
 
 const HomeImpactStats = memo(() => {
-  const { workExperience } = usePortfolioData();
-  const highlights = workExperience[0]?.highlights ?? [];
+	const { workExperience } = usePortfolioData();
+	const { t } = useTranslation();
 
-  if (highlights.length === 0) return null;
+	return (
+		<section className="section-padding pt-8 md:pt-12" aria-labelledby="record-title">
+			<div className="container-width">
+				<SectionHeading
+					id="record-title"
+					index="01"
+					eyebrow={t.home.recordEyebrow}
+					title={t.home.recordTitle}
+					action={
+						<Link to="/experience" className="group hidden items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink sm:inline-flex">
+							<span className="link-underline">{t.home.fullExperienceTimeline}</span>
+							<ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+						</Link>
+					}
+				/>
 
-  return (
-    <section className="py-12">
-      <div className="container-width max-w-5xl mx-auto px-4">
-        <motion.div
-          variants={staggerContainer(0.06, 0)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-5%" }}
-          className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 dark:divide-slate-800 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 backdrop-blur-xl overflow-hidden"
-        >
-          {highlights.map((h, i) => (
-            // Keyed by index, not content: the highlight text changes when
-            // the language toggles, and keying by content would remount
-            // these nodes after the parent's whileInView animation has
-            // already settled — leaving the new nodes stuck at their
-            // "hidden" (opacity: 0) initial state forever.
-            <motion.div key={i} variants={fadeUpItem(15)} className="p-8 text-center">
-              <p className="text-xl sm:text-2xl font-extrabold bg-gradient-to-br from-indigo-600 to-sky-500 bg-clip-text text-transparent">
-                {h}
-              </p>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
-  );
+				<ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+					{t.home.impact.map((item, i) => (
+						<motion.li
+							key={item.value}
+							initial={{ opacity: 0, y: 20 }}
+							whileInView={{ opacity: 1, y: 0 }}
+							viewport={{ once: true, margin: "-10% 0px" }}
+							transition={{ duration: 0.7, ease: EASING, delay: i * 0.06 }}
+							className={cn("surface flex flex-col justify-between gap-8 p-6 sm:p-8", SPANS[i], i === 0 && "sm:col-span-2")}
+						>
+							<p
+								className={cn(
+									"display leading-none",
+									i === 0 ? "text-[clamp(3rem,7vw,5.5rem)] text-accent" : "text-[clamp(2.25rem,4vw,3.25rem)] text-ink",
+								)}
+							>
+								{item.value}
+							</p>
+							<div>
+								<p className="max-w-xl text-base leading-relaxed text-ink/85">{item.label}</p>
+								<p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{item.source}</p>
+							</div>
+						</motion.li>
+					))}
+				</ul>
+
+				<ol className="mt-12 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+					{workExperience.map((exp) => (
+						<li key={exp.company} className="border-b border-line py-5 pr-6 lg:border-b-0">
+							<p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{exp.period}</p>
+							<p className="display mt-2 text-xl text-ink">{exp.company}</p>
+							<p className="mt-1 text-sm text-muted">{exp.position}</p>
+						</li>
+					))}
+				</ol>
+			</div>
+		</section>
+	);
 });
 
 HomeImpactStats.displayName = "HomeImpactStats";

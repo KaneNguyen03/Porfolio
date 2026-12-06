@@ -38,9 +38,9 @@ const getGithubHandle = (githubUrl: string | undefined): string | null => {
 	}
 };
 
-const makeTitle = (pageTitle: string | undefined, name: string, handle?: string | null): string => {
+const makeTitle = (pageTitle: string | undefined, name: string, role: string, handle?: string | null): string => {
 	const suffix = handle ? `${name} (${handle})` : name;
-	if (!pageTitle || pageTitle.trim().length === 0) return `${suffix} - Software Engineer Portfolio`;
+	if (!pageTitle || pageTitle.trim().length === 0) return `${name} — ${role}`;
 	return `${pageTitle} | ${suffix}`;
 };
 
@@ -100,7 +100,7 @@ const SEO = ({ title, description, imagePath = "/og-image.jpg", noIndex }: SEOPr
 	const canonicalUrl = siteUrl ? joinUrl(siteUrl, location.pathname) : undefined;
 	const absoluteImageUrl = siteUrl ? joinUrl(siteUrl, imagePath) : undefined;
 
-	const fullTitle = makeTitle(title, personalInfo.name, githubHandle);
+	const fullTitle = makeTitle(title, personalInfo.name, personalInfo.title, githubHandle);
 	const fullDescription = description && description.trim().length > 0 ? description : t.seo.defaultDescription;
 
 	useEffect(() => {

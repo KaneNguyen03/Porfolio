@@ -1,253 +1,342 @@
-"use client";
-
 import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
+	motion,
+	useReducedMotion,
+	useScroll,
+	useTransform,
 } from "framer-motion";
-import { ArrowRight, BadgeCheck, Download } from "lucide-react";
-import { memo, useEffect, useRef } from "react";
+import {
+	ArrowRight,
+	ArrowUpRight,
+	Download,
+	Mail,
+	Pause,
+	Play,
+	Send,
+} from "lucide-react";
+import { memo, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import cvFile from "../assets/Kane_Nguyen_CV.pdf";
-import avatarImage from "../assets/ava.jpg";
 import { usePortfolioData } from "../data/portfolio";
 import { useTranslation } from "../i18n/useTranslation";
-import { EASING, TRANSITION } from "../lib/motion";
-import HeroBackground from "./HeroBackground";
-import HeroHeadline from "./HeroHeadline";
+import { EASING } from "../lib/motion";
+import { cn } from "../lib/utils";
 import MagneticButton from "./MagneticButton";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
+import StackScene from "./stack/StackScene";
+import { STACK_LAYERS, type StackLayer } from "./stack/types";
 
-interface HeroAvatarProps {
-  src: string;
-  alt: string;
-}
+const HERO_STACK = "React · Angular · Next.js · Node.js · NestJS · GraphQL · PostgreSQL · AWS";
 
-function HeroAvatar({ src, alt }: HeroAvatarProps) {
-  const reduceMotion = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const springRx = useSpring(rx, { stiffness: 140, damping: 16, mass: 0.5 });
-  const springRy = useSpring(ry, { stiffness: 140, damping: 16, mass: 0.5 });
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    const el = ref.current;
-    if (!el) return;
-
-    let raf = 0;
-    let pendingRx = 0;
-    let pendingRy = 0;
-
-    function flush() {
-      rx.set(pendingRx);
-      ry.set(pendingRy);
-      raf = 0;
-    }
-
-    function onMove(e: PointerEvent) {
-      if (e.pointerType === "touch") return;
-      const node = ref.current;
-      if (!node) return;
-      const rect = node.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) / (rect.width / 2);
-      const dy = (e.clientY - cy) / (rect.height / 2);
-      pendingRy = Math.max(-5, Math.min(5, dx * 5));
-      pendingRx = Math.max(-5, Math.min(5, -dy * 5));
-      if (!raf) raf = requestAnimationFrame(flush);
-    }
-
-    function onLeave() {
-      pendingRx = 0;
-      pendingRy = 0;
-      if (!raf) raf = requestAnimationFrame(flush);
-    }
-
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    return () => {
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerleave", onLeave);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [reduceMotion, rx, ry]);
-
-  return (
-    <motion.div
-      ref={ref}
-      className="relative"
-      style={{ perspective: 700 }}
-      initial={{ opacity: 0, scale: 0.85 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ ...TRANSITION.spring, delay: 0.1 }}
-    >
-      {reduceMotion ? (
-        <div className="absolute -inset-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 rounded-full blur-xl opacity-40" />
-      ) : (
-        <div className="hero-avatar-shimmer" aria-hidden="true" />
-      )}
-      <motion.img
-        src={src}
-        alt={alt}
-        style={
-          reduceMotion
-            ? undefined
-            : {
-                rotateX: springRx,
-                rotateY: springRy,
-                transformStyle: "preserve-3d",
-                willChange: "transform",
-              }
-        }
-        className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-full object-cover border-4 border-white/80 dark:border-slate-800/80 shadow-2xl"
-      />
-    </motion.div>
-  );
-}
+const rise = (delay: number) => ({
+	initial: { y: 12 },
+	animate: { y: 0 },
+	transition: { duration: 0.7, ease: EASING, delay },
+});
 
 const HeroSection = memo(() => {
-  const { personalInfo, certifications } = usePortfolioData();
-  const featuredCert = certifications.find((c) => c.featured);
-  const { t } = useTranslation();
-  const sectionRef = useRef<HTMLElement>(null);
+	const { personalInfo, certifications } = usePortfolioData();
+	const featuredCert = certifications.find((c) => c.featured);
+	const { t } = useTranslation();
+	const reduceMotion = useReducedMotion();
+	const sectionRef = useRef<HTMLElement>(null);
+	const [selected, setSelected] = useState<StackLayer>("data");
+	const [hovered, setHovered] = useState<StackLayer | null>(null);
+	const [pingSignal, setPingSignal] = useState(0);
+	const [live, setLive] = useState(false);
+	const [paused, setPaused] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
+	const { scrollYProgress } = useScroll({
+		target: sectionRef,
+		offset: ["start start", "end start"],
+	});
+	const textY = useTransform(scrollYProgress, [0, 1], [0, -60]);
+	const textOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.95]);
+	const active = hovered ?? selected;
+	const layer = t.home.stackLayers[active];
+	const sceneLabels = useMemo(
+		() =>
+			Object.fromEntries(
+				STACK_LAYERS.map((k) => [k, t.home.stackLayers[k].label]),
+			) as Record<StackLayer, string>,
+		[t],
+	);
+	const [roleMain, roleTail] = personalInfo.title.split(/,\s*/);
 
-  const { scrollY } = useScroll();
-  const indicatorOpacity = useTransform(scrollY, (y) => {
-    if (typeof window === "undefined") return 1;
-    const vh = window.innerHeight;
-    if (y < vh * 0.25) return 1;
-    if (y > vh * 0.5) return 0;
-    return 1 - (y - vh * 0.25) / (vh * 0.25);
-  });
+	return (
+		<section
+			ref={sectionRef}
+			className="relative isolate overflow-hidden"
+			aria-labelledby="hero-title"
+		>
+			<div
+				aria-hidden="true"
+				className="dot-grid pointer-events-none absolute inset-0 -z-10"
+			/>
+			<div className="container-width grid min-h-[calc(100svh-4rem)] items-center gap-y-12 pb-16 pt-10 lg:grid-cols-12 lg:gap-x-10 lg:pb-12 lg:pt-6">
+				<motion.div
+					style={reduceMotion ? undefined : { y: textY, opacity: textOpacity }}
+					className="relative z-10 min-w-0 lg:col-span-7"
+				>
+					<motion.p
+						{...rise(0)}
+						className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.14em] text-muted"
+					>
+						<span className="inline-flex items-center gap-2.5 text-accent">
+							<span className="status-dot" aria-hidden="true" />
+							{t.home.heroStatus}
+						</span>
+						<span aria-hidden="true" className="text-faint max-sm:hidden">
+							/
+						</span>
+						<span>{t.home.heroWhere}</span>
+					</motion.p>
 
-  return (
-    <motion.section
-      ref={sectionRef}
-      style={{ opacity: heroOpacity, scale: heroScale }}
-      className="relative min-h-[90vh] flex items-center justify-center overflow-hidden"
-    >
-      <HeroBackground />
+					<h1 id="hero-title" className="mt-6">
+						<motion.span
+							{...rise(0.05)}
+							className="display block text-[clamp(2.75rem,7.2vw,5.5rem)] leading-[0.95]"
+						>
+							{personalInfo.name}
+						</motion.span>
+						<motion.span
+							{...rise(0.12)}
+							className="display mt-4 block text-[clamp(1.6rem,2.5vw,2.1rem)] font-medium leading-[1.1] tracking-[-0.025em] text-ink"
+						>
+							{roleMain}
+							{roleTail && (
+								<>
+									<span className="text-faint">, </span>
+									<span className="text-accent">{roleTail}</span>
+								</>
+							)}
+						</motion.span>
+					</h1>
 
-      <div className="relative z-10 container-width max-w-6xl mx-auto px-4 py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-4 flex justify-center lg:justify-end">
-            <HeroAvatar src={avatarImage} alt={personalInfo.name} />
-          </div>
+					<motion.p
+						{...rise(0.2)}
+						className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/90"
+					>
+						{t.home.heroLead}
+					</motion.p>
+					<motion.p
+						{...rise(0.23)}
+						className="mt-4 font-mono text-xs leading-relaxed tracking-[0.06em] text-ink"
+					>
+						{HERO_STACK}
+					</motion.p>
+					<motion.p
+						{...rise(0.26)}
+						className="mt-3 hidden max-w-2xl text-base leading-relaxed text-muted sm:block"
+					>
+						{t.home.heroSub}
+					</motion.p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ ...TRANSITION.base, delay: 0.2 }}
-            className="lg:col-span-8 text-center lg:text-left"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...TRANSITION.base, delay: 0.3 }}
-              className="flex flex-wrap justify-center lg:justify-start gap-2 mb-6"
-            >
-              <Badge className="rounded-full px-4 py-1.5 bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800 normal-case tracking-normal">
-                <span className="relative mr-2 flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                {personalInfo.title}
-              </Badge>
-              {featuredCert && (
-                <a
-                  href={featuredCert.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${t.heroSection.awsBadge} (${t.common.opensInNewTab})`}
-                  className="group inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-4 py-1.5 text-xs font-semibold text-amber-800 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md hover:shadow-amber-500/20 dark:border-amber-800 dark:bg-amber-900/30 dark:text-amber-200"
-                >
-                  <BadgeCheck size={14} className="text-amber-600 dark:text-amber-300" />
-                  {t.heroSection.awsBadge}
-                </a>
-              )}
-            </motion.div>
+					<motion.div
+						{...rise(0.32)}
+						className="mt-8 flex flex-wrap items-center gap-3"
+					>
+						<MagneticButton>
+							<Link
+								to="/projects"
+								className="group inline-flex h-12 items-center gap-2 rounded-full bg-accent-fill px-6 text-sm font-semibold text-on-accent hover:bg-accent-hover"
+							>
+								{t.heroSection.viewProjects}
+								<ArrowRight
+									size={16}
+									className="transition-transform duration-300 ease-orbit group-hover:translate-x-1"
+								/>
+							</Link>
+						</MagneticButton>
+						<MagneticButton>
+							<a
+								href={cvFile}
+								download="Kane_Nguyen_CV.pdf"
+								className="group inline-flex h-12 items-center gap-2 rounded-full border border-line-strong px-6 text-sm font-medium text-ink hover:border-ink"
+							>
+								{t.heroSection.downloadCv}
+								<Download
+									size={16}
+									className="transition-transform duration-300 ease-orbit group-hover:translate-y-0.5"
+								/>
+							</a>
+						</MagneticButton>
+						<a
+							href={`mailto:${personalInfo.email}`}
+							className="group inline-flex min-h-12 items-center gap-2 px-3 text-sm font-medium text-ink"
+						>
+							<Mail size={16} className="text-accent" aria-hidden="true" />
+							<span className="link-underline">{t.home.ctaSecondary}</span>
+						</a>
+					</motion.div>
+					<motion.ul
+						{...rise(0.4)}
+						className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3"
+					>
+						{t.home.heroProof.map((item, i) => {
+							const isCert = i === t.home.heroProof.length - 1 && featuredCert;
+							const body = (
+								<>
+									<span className="display w-32 shrink-0 whitespace-nowrap text-[1.4rem] leading-none text-ink sm:block sm:w-auto sm:text-[1.7rem]">
+										{item.value}
+									</span>
+									<span className="block text-sm leading-snug text-muted sm:mt-2">
+										{item.label}
+									</span>
+								</>
+							);
+							return (
+								<li key={item.value} className="bg-paper-2">
+									{isCert ? (
+										<a
+											href={featuredCert.url}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="group relative flex h-full items-center gap-4 p-4 pr-9 hover:bg-line sm:block sm:p-5"
+										>
+											{body}
+											<ArrowUpRight
+												size={15}
+												className="absolute right-3 top-3 text-faint transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+												aria-hidden="true"
+											/>
+											<span className="sr-only">
+												({t.common.opensInNewTab})
+											</span>
+										</a>
+									) : (
+										<div className="flex h-full items-center gap-4 p-4 sm:block sm:p-5">
+											{body}
+										</div>
+									)}
+								</li>
+							);
+						})}
+					</motion.ul>
+				</motion.div>
 
-            <HeroHeadline name={personalInfo.name} roles={t.heroSection.roles} />
+				<motion.div
+					{...rise(0.2)}
+					className="surface relative min-w-0 overflow-hidden lg:col-span-5"
+				>
+					<div className="flex min-h-12 items-center border-b border-line px-4 py-2">
+						<h2 className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-ink">
+							<span aria-hidden="true" className="flex gap-1">
+								{STACK_LAYERS.map((k) => (
+									<span
+										key={k}
+										className="h-2 w-2 rounded-full"
+										style={{ background: `var(--layer-${k})` }}
+									/>
+								))}
+							</span>
+							{t.home.stackTitle}
+						</h2>
+					</div>
 
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ ...TRANSITION.base, delay: 0.8 }}
-              className="text-base md:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0"
-            >
-              {personalInfo.tagline}
-            </motion.p>
+					<div className="relative">
+						<StackScene
+							labels={sceneLabels}
+							active={active}
+							paused={paused}
+							progress={scrollYProgress}
+							pingSignal={pingSignal}
+							onLiveChange={setLive}
+							onPick={setSelected}
+							onHover={setHovered}
+							className="h-[clamp(280px,72vw,340px)] w-full md:h-[clamp(320px,36vw,430px)]"
+						/>
+						{live && (
+							<div className="absolute bottom-3 left-3 z-10 flex items-center gap-2">
+								{!paused && (
+									<button
+										type="button"
+										onClick={() => setPingSignal((n) => n + 1)}
+										className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-paper/85 px-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink backdrop-blur-sm hover:border-accent hover:text-accent"
+									>
+										<Send size={13} aria-hidden="true" />
+										{t.home.sendRequest}
+									</button>
+								)}
+								<button
+									type="button"
+									aria-pressed={paused}
+									onClick={() => setPaused((p) => !p)}
+									className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-paper/85 px-3.5 font-mono text-[11px] uppercase tracking-[0.12em] text-ink backdrop-blur-sm hover:border-accent hover:text-accent"
+								>
+									{paused ? (
+										<Play size={13} aria-hidden="true" />
+									) : (
+										<Pause size={13} aria-hidden="true" />
+									)}
+									{paused ? t.home.playMotion : t.home.pauseMotion}
+									<span className="sr-only"> {t.home.motionTargetStack}</span>
+								</button>
+							</div>
+						)}
+					</div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ ...TRANSITION.base, delay: 1.0 }}
-              className="flex flex-wrap justify-center lg:justify-start gap-4"
-            >
-              <MagneticButton>
-                <Button
-                  asChild
-                  size="lg"
-                  className="rounded-full px-8 gap-2 group relative overflow-hidden"
-                >
-                  <Link to="/projects">
-                    <span className="cta-ripple-glow" aria-hidden="true" />
-                    <span className="relative z-10">{t.heroSection.viewProjects}</span>
-                    <ArrowRight className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-rotate-12" />
-                  </Link>
-                </Button>
-              </MagneticButton>
-              <MagneticButton>
-                <Button
-                  variant="outline"
-                  asChild
-                  size="lg"
-                  className="rounded-full px-8 gap-2 group relative overflow-hidden"
-                >
-                  <a href={cvFile} download="Kane_Nguyen_CV.pdf">
-                    <span className="cta-ripple-glow" aria-hidden="true" />
-                    <span className="relative z-10">{t.heroSection.downloadCv}</span>
-                    <Download className="relative z-10 h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-y-0.5" />
-                  </a>
-                </Button>
-              </MagneticButton>
-            </motion.div>
-          </motion.div>
-        </div>
-      </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        style={{ opacity: indicatorOpacity }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 pointer-events-none"
-      >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY, ease: EASING }}
-          className="w-6 h-10 rounded-full border-2 border-slate-400 dark:border-slate-600 flex justify-center pt-2"
-        >
-          <div className="w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-600" />
-        </motion.div>
-      </motion.div>
-    </motion.section>
-  );
+					<div className="border-t border-line">
+						<ul className="grid grid-cols-4">
+							{STACK_LAYERS.map((k, i) => (
+								<li key={k} className={cn(i > 0 && "border-l border-line")}>
+									<button
+										type="button"
+										aria-current={selected === k ? "true" : undefined}
+										onPointerEnter={(e) =>
+											e.pointerType === "mouse" && setHovered(k)
+										}
+										onPointerLeave={() => setHovered(null)}
+										onFocus={() => setHovered(k)}
+										onBlur={() => setHovered(null)}
+										onClick={() => setSelected(k)}
+										className={cn(
+											"relative flex min-h-12 w-full flex-col items-start justify-center gap-0.5 px-3 py-2 text-left transition-colors hover:bg-line",
+											active === k && "bg-line",
+										)}
+									>
+										<span
+											aria-hidden="true"
+											className={cn(
+												"absolute inset-x-0 top-0 h-0.5 transition-opacity",
+												active === k ? "opacity-100" : "opacity-0",
+											)}
+											style={{ background: `var(--layer-${k})` }}
+										/>
+										<span
+											className="font-mono text-[11px] tracking-[0.12em]"
+											style={{ color: `var(--layer-${k})` }}
+										>
+											0{i + 1}
+										</span>
+										<span className="text-sm font-medium text-ink">
+											{t.home.stackLayers[k].label}
+										</span>
+									</button>
+								</li>
+							))}
+						</ul>
+						<p className="sr-only" aria-live="polite">
+							{`${t.home.stackLayers[selected].label}: ${t.home.stackLayers[selected].proof}`}
+						</p>
+						<div className="min-h-[8.5rem] border-t border-line px-4 py-4">
+							<p
+								className="font-mono text-[11px] uppercase tracking-[0.12em]"
+								style={{ color: `var(--layer-${active})` }}
+							>
+								{layer.tech}
+							</p>
+							<p className="mt-2 text-[15px] leading-relaxed text-ink">
+								{layer.proof}
+							</p>
+						</div>
+						<p className="min-h-[3.75rem] border-t border-line px-4 py-3 text-[13px] leading-snug text-muted">
+							{live ? t.home.stackHint : t.home.stackHintStatic}
+						</p>
+					</div>
+				</motion.div>
+			</div>
+		</section>
+	);
 });
 
 HeroSection.displayName = "HeroSection";

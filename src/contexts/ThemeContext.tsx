@@ -59,16 +59,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [theme, setTheme] = useState<Theme>(() => {
-    // Only check localStorage and system preference on client side
     if (typeof window !== "undefined") {
       const storedTheme = readStoredTheme();
       if (storedTheme) return storedTheme;
-      // Check system preference
-      return window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
     }
-    return "light";
+    return "dark";
   });
 
   useLayoutEffect(() => {

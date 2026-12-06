@@ -23,16 +23,16 @@ import { skills } from "./skills";
 export const portfolioDataVi: PortfolioData = {
 	personalInfo: {
 		name: "Kha (Kane) Nguyen",
-		title: "Kỹ sư Fullstack AI-native",
+		title: "Senior Fullstack Engineer, AI-driven",
 		phone: "+84 915 421 830",
 		email: "nguyenxuankha5371@gmail.com",
-		location: "Thành phố Hồ Chí Minh, Việt Nam",
+		location: "Thành phố Hồ Chí Minh, Việt\u00a0Nam",
 		github: "https://github.com/KaneNguyen03",
 		linkedin: "https://www.linkedin.com/in/kha-nguyen-29732a209",
 		tagline:
-			"Kỹ sư fullstack AI-native, làm ra sản phẩm bằng cách điều phối cả một đội coding agent: agent builder viết code, một agent Claude Opus độc lập review, và chỉ merge khi CI đã qua. Ba năm làm fintech và SaaS trên production, AWS Certified Solutions Architect.",
+			"Senior Fullstack Engineer, AI-driven: tôi phụ trách tính năng từ đầu đến cuối và làm ra sản phẩm bằng cách điều phối cả một đội coding agent: agent builder viết code, một agent Claude Opus độc lập review, và chỉ merge khi CI đã qua. Ba năm làm fintech và SaaS trên production, AWS Certified Solutions Architect.",
 		objective:
-			"Kỹ sư Fullstack AI-native. Tôi làm sản phẩm bằng cách điều phối một đội coding agent chạy trên nhiều model khác nhau: tôi viết brief và tiêu chí nghiệm thu, các agent builder viết code, một agent Claude Opus độc lập review và QA từng thay đổi trước khi merge, và CI là chốt chặn cuối cùng. Moon Rabbit Tea Garden (Unity) và Neon Arcade (Rust + WebAssembly) đều được làm theo cách này. Phía sau là 3 năm kinh nghiệm thực chiến xây dựng microservices, GraphQL API và pipeline dữ liệu lớn cùng các đội ngũ ở Việt Nam, Singapore và Hàn Quốc — gần nhất là ở Bizzi (11/2025 – 11/2026), nơi tôi duy trì và mở rộng nền tảng IPA xử lý hơn 4 triệu hóa đơn điện tử mỗi tháng cho các doanh nghiệp FMCG hàng đầu Việt Nam: Masan Consumer, Wincommerce, GS25 và KingFoodMart. Tốt nghiệp loại Giỏi tại Đại học FPT.",
+			"Senior Fullstack Engineer, AI-driven. Tôi phụ trách tính năng từ đầu đến cuối và làm sản phẩm bằng cách điều phối một đội coding agent chạy trên nhiều model khác nhau: tôi viết brief và tiêu chí nghiệm thu, các agent builder viết code, một agent Claude Opus độc lập review và QA từng thay đổi trước khi merge, và CI là chốt chặn cuối cùng. Moon Rabbit Tea Garden (Unity) và Neon Arcade (Rust + WebAssembly) đều được làm theo cách này. Phía sau là 3 năm kinh nghiệm thực chiến xây dựng microservices, GraphQL API và pipeline dữ liệu lớn cùng các đội ngũ ở Việt Nam, Singapore và Hàn Quốc — gần nhất là ở Bizzi (11/2025 – 11/2026), nơi tôi duy trì và mở rộng nền tảng IPA xử lý hơn 4 triệu hóa đơn điện tử mỗi tháng cho các doanh nghiệp FMCG hàng đầu Việt Nam: Masan Consumer, Wincommerce, GS25 và KingFoodMart. Tốt nghiệp loại Giỏi tại Đại học FPT.",
 	},
 	education: [
 		{
@@ -167,6 +167,22 @@ export const portfolioDataVi: PortfolioData = {
 			liveDemo: "https://kanenguyen03.github.io/moon-rabbit-tea-garden/",
 			github: "https://github.com/KaneNguyen03/moon-rabbit-tea-garden",
 			image: moonRabbitTeaGardenImage,
+		},
+		{
+			name: "Poke Life v2 – Agent-built Rebuild",
+			period: "2026 (đang phát triển)",
+			role: "Product owner điều phối một đội coding agent — tôi chốt phạm vi, duyệt kế hoạch và ra quyết định; agent builder làm lần lượt từng PR theo kế hoạch, và một agent review độc lập QA từng PR trước khi merge.",
+			technologies: ["NestJS", "Prisma", "PostgreSQL", "React 19", "Vite", "Tailwind CSS 4", "Zod", "GitHub Actions"],
+			responsibilities: [
+				"Làm lại ứng dụng đặt poke bowl năm 2024, mỗi lần merge một pull request. Đã có trên main: công cụ tự chọn bát với tổng calo và giá cập nhật ngay khi chọn, giỏ hàng, đăng nhập, sandbox demo và giao diện tiếng Anh/tiếng Việt; phía sau là các API danh mục, đơn hàng, thanh toán giả lập và xác thực.",
+				"Sắp tới: trang thanh toán (đang chờ merge), theo dõi đơn hàng theo thời gian thực, bảng quản lý đơn cho admin và chat hỗ trợ.",
+				"Kế hoạch gồm 25 pull request; mỗi PR ghi sẵn các file sẽ sửa, nội dung thay đổi và cách kiểm chứng trước khi bắt tay vào làm.",
+				"Agent builder và agent review làm theo các skill có sẵn trong repo: làm một PR theo kế hoạch, review PR (chạy lại, cố tình phá, xếp hạng lỗi, lưu bằng chứng) và sửa lỗi review bằng cách viết test thất bại trước rồi mới sửa. QA log ghi mỗi PR một dòng, gồm kết luận và commit đã được review.",
+				"NestJS + Prisma trên Postgres và React 19 + Vite + Tailwind 4; API và web dùng chung schema Zod nên cùng kiểm tra một hợp đồng dữ liệu.",
+				"CI chạy lint, typecheck, test, build và npm audit.",
+			],
+			liveDemo: "",
+			github: "https://github.com/KaneNguyen03/poke-life",
 		},
 		{
 			name: "TropicalPhim - Movie Streaming Application",
