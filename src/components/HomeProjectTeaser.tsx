@@ -88,7 +88,7 @@ const WorkRow = ({ project, index, total, agents, playable }: WorkRowProps) => {
 							target="_blank"
 							rel="noopener noreferrer"
 							className={cn(
-								"group/link inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-medium",
+								"group/link inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 font-medium",
 								playable ? "bg-accent-fill text-on-accent hover:bg-accent-hover" : "border border-line-strong text-ink hover:border-ink",
 							)}
 						>
@@ -100,7 +100,7 @@ const WorkRow = ({ project, index, total, agents, playable }: WorkRowProps) => {
 						</a>
 					)}
 					{project.github && (
-						<a href={project.github} target="_blank" rel="noopener noreferrer" className="group/link inline-flex items-center gap-1.5 text-ink">
+						<a href={project.github} target="_blank" rel="noopener noreferrer" className="group/link inline-flex min-h-11 items-center gap-1.5 text-ink">
 							<span className="link-underline">{t.common.sourceCode}</span>
 							<ArrowUpRight size={14} className="text-faint" />
 							<span className="sr-only">
@@ -108,7 +108,7 @@ const WorkRow = ({ project, index, total, agents, playable }: WorkRowProps) => {
 							</span>
 						</a>
 					)}
-					<Link to="/projects" className="group/link inline-flex items-center gap-1.5 text-muted hover:text-ink">
+					<Link to="/projects" className="group/link inline-flex min-h-11 items-center gap-1.5 text-muted hover:text-ink">
 						<span className="link-underline">{t.common.readMore}</span>
 						<ArrowRight size={14} className="transition-transform duration-300 group-hover/link:translate-x-0.5" />
 						<span className="sr-only">: {title}</span>

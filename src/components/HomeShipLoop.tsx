@@ -76,7 +76,7 @@ const HomeShipLoop = memo(() => {
 						whileInView={{ opacity: 1 }}
 						viewport={{ once: true }}
 						transition={{ duration: 0.8, delay: 0.2 }}
-						className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-5"
+						className="mt-16 flex flex-wrap items-center gap-x-8 border-t border-line pt-2"
 					>
 						<span className="eyebrow">{t.home.builtWithAgents}</span>
 						{examples.map((p) => (
@@ -85,7 +85,7 @@ const HomeShipLoop = memo(() => {
 								href={p.href}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="group inline-flex items-center gap-1.5 text-sm text-ink"
+								className="group inline-flex min-h-11 items-center gap-1.5 text-sm text-ink"
 							>
 								<span className="link-underline">{p.name}</span>
 								<ArrowUpRight size={14} className="text-accent transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

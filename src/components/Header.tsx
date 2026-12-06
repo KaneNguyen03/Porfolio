@@ -10,7 +10,7 @@ import { cn } from "../lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 
 const iconButton =
-	"inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+	"inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 const ThemeToggle = memo(() => {
 	const { theme, toggleTheme } = useTheme();

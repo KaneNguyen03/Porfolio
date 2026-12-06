@@ -2,6 +2,7 @@ import {
     createContext,
     useCallback,
     useContext,
+    useEffect,
     useLayoutEffect,
     useMemo,
     useState,
@@ -55,30 +56,30 @@ const writeStoredTheme = (theme: Theme) => {
   }
 };
 
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+
+const systemTheme = (): Theme => (window.matchMedia(DARK_QUERY).matches ? "dark" : "light");
+
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
-  const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      const storedTheme = readStoredTheme();
-      if (storedTheme) return storedTheme;
-    }
-    return "dark";
-  });
+  const [theme, setTheme] = useState<Theme>(() =>
+    typeof window === "undefined" ? "dark" : (readStoredTheme() ?? systemTheme()),
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia(DARK_QUERY);
+    const followSystem = () => {
+      if (!readStoredTheme()) setTheme(systemTheme());
+    };
+    query.addEventListener("change", followSystem);
+    return () => query.removeEventListener("change", followSystem);
+  }, []);
 
   useLayoutEffect(() => {
     const root = document.documentElement;
-
-    // Remove existing theme classes
     root.classList.remove("light", "dark");
-
-    // Add current theme class
     root.classList.add(theme);
-
-    // Save to localStorage (may be blocked by tracking prevention)
-    writeStoredTheme(theme);
-
-    // Update color scheme for better browser integration
     if (theme === "dark") {
       root.style.colorScheme = "dark";
     } else {
@@ -87,8 +88,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
-  }, []);
+    const next = theme === "light" ? "dark" : "light";
+    writeStoredTheme(next);
+    setTheme(next);
+  }, [theme]);
 
   const value = useMemo(() => ({ theme, toggleTheme }), [theme, toggleTheme]);
 

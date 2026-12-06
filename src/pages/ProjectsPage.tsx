@@ -142,7 +142,7 @@ const ProjectsPage = () => {
 										<button
 											type="button"
 											onClick={() => setArchProject(project)}
-											className="inline-flex min-h-10 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-accent"
+											className="inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-accent"
 										>
 											<Network size={14} />
 											{t.common.viewArchitecture}
@@ -154,7 +154,7 @@ const ProjectsPage = () => {
 													target="_blank"
 													rel="noopener noreferrer"
 													aria-label={`${project.name} – GitHub (${t.common.opensInNewTab})`}
-													className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted hover:bg-ink/[0.06] hover:text-ink"
+													className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-ink/[0.06] hover:text-ink"
 												>
 													<Github size={18} />
 												</a>
@@ -165,7 +165,7 @@ const ProjectsPage = () => {
 													target="_blank"
 													rel="noopener noreferrer"
 													aria-label={`${project.name} – ${t.common.liveDemo} (${t.common.opensInNewTab})`}
-													className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted hover:bg-ink/[0.06] hover:text-ink"
+													className="inline-flex h-11 w-11 items-center justify-center rounded-full text-muted hover:bg-ink/[0.06] hover:text-ink"
 												>
 													<ArrowUpRight size={18} />
 												</a>

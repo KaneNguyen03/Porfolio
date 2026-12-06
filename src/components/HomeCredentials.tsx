@@ -67,7 +67,7 @@ const HomeCredentials = memo(() => {
 								</motion.li>
 							))}
 						</ul>
-						<Link to="/education" className="group mt-6 inline-flex items-center gap-2 text-sm text-ink">
+						<Link to="/education" className="group mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-ink">
 							<span className="link-underline">{t.home.viewAllCredentials}</span>
 							<ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
 						</Link>

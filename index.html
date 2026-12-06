@@ -39,15 +39,14 @@
 
     <script>
       (function () {
+        var t;
         try {
-          var t = localStorage.getItem("theme");
-          if (t !== "light" && t !== "dark") t = "dark";
-          var el = document.documentElement;
-          el.classList.add(t);
-          el.style.colorScheme = t;
-        } catch (e) {
-          document.documentElement.classList.add("dark");
-        }
+          t = localStorage.getItem("theme");
+        } catch (e) {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var el = document.documentElement;
+        el.classList.add(t);
+        el.style.colorScheme = t;
       })();
     </script>
 

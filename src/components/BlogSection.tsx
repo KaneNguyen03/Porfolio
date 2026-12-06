@@ -59,7 +59,7 @@ const BlogSection = memo(() => {
 						</motion.li>
 					))}
 				</ul>
-				<Link to="/blog" className="group mt-6 inline-flex items-center gap-2 text-sm text-ink sm:hidden">
+				<Link to="/blog" className="group mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-ink sm:hidden">
 					<span className="link-underline">{t.home.allPosts}</span>
 					<ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
 				</Link>
