@@ -12,9 +12,9 @@ import SectionHeading from "./SectionHeading";
 
 const FEATURED = [
 	{ name: "B-eInvoice – AP Automation for Enterprises", agents: false, playable: false },
+	{ name: "Poke Life v2 – Agent-built Rebuild", agents: true, playable: false },
 	{ name: "Neon Arcade – Rust + WebAssembly Game Hub", agents: true, playable: true },
 	{ name: "Moon Rabbit Tea Garden – Cozy Idle Game in Unity", agents: true, playable: true },
-	{ name: "Poke Life v2 – Agent-built Rebuild", agents: true, playable: false },
 ];
 
 interface WorkRowProps {

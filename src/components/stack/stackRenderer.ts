@@ -543,11 +543,13 @@ export function createStack(options: StackOptions): StackHandle | null {
 			const x = (anchor.x * 0.5 + 0.5) * width;
 			const y = (-anchor.y * 0.5 + 0.5) * height;
 			el.style.transform = `translate3d(${Math.min(x + 10, width - lw - 10).toFixed(1)}px, ${(y - 8).toFixed(1)}px, 0)`;
-			el.style.opacity = String(1 - s.dim * 0.55);
+			el.style.opacity = String(1 - s.dim * 0.3);
 		});
 	};
 
+	let ready = false;
 	const render = () => {
+		if (!ready) return;
 		renderer.render(scene, camera);
 		updateLabels();
 	};
@@ -591,6 +593,10 @@ export function createStack(options: StackOptions): StackHandle | null {
 	};
 
 	const onPointerDown = (e: PointerEvent) => {
+		if (!e.isPrimary || e.button !== 0) {
+			dragging = false;
+			return;
+		}
 		dragging = true;
 		moved = false;
 		downX = e.clientX;
@@ -603,19 +609,18 @@ export function createStack(options: StackOptions): StackHandle | null {
 			if (Math.abs(dx) > 6 || Math.abs(e.clientY - downY) > 6) moved = true;
 			yaw.target = Math.max(-1.1, Math.min(1.1, downYaw + (dx / Math.max(width, 1)) * 3.2));
 		}
-		if (e.pointerType === "mouse") {
+		if (e.pointerType === "mouse" && running) {
 			lastPointer = { x: e.clientX, y: e.clientY };
 			pointerDirty = true;
-			if (!running) updateHover();
 		}
 	};
 	const onPointerUp = (e: PointerEvent) => {
-		if (!dragging) return;
+		if (!dragging || !e.isPrimary) return;
 		dragging = false;
 		if (moved) return;
 		const layer = pick(e.clientX, e.clientY);
 		if (layer) options.onPick(layer);
-		else ping();
+		else if (running) ping();
 	};
 	const onPointerCancel = () => {
 		dragging = false;
@@ -668,7 +673,7 @@ export function createStack(options: StackOptions): StackHandle | null {
 
 	let paused = false;
 	const start = () => {
-		if (running || paused || !visible || document.hidden) return;
+		if (!ready || running || paused || !visible || document.hidden) return;
 		running = true;
 		last = performance.now();
 		raf = requestAnimationFrame(tick);
@@ -680,12 +685,18 @@ export function createStack(options: StackOptions): StackHandle | null {
 	};
 
 	function ping() {
-		spawnHero();
-		if (!running) {
-			for (let i = 0; i < 12; i++) step(1 / 30);
-			render();
-		}
+		if (running) spawnHero();
 	}
+
+	const settle = () => {
+		const active = hovered ?? activeTarget;
+		for (const s of slabs) {
+			s.lift = active === s.layer ? 1 : 0;
+			s.dim = active && active !== s.layer ? 1 : 0;
+		}
+		step(0);
+		render();
+	};
 
 	const onVisibility = () => (document.hidden ? stop() : start());
 	const onContextLost = (e: Event) => {
@@ -718,9 +729,15 @@ export function createStack(options: StackOptions): StackHandle | null {
 	canvas.addEventListener("webglcontextlost", onContextLost);
 
 	for (let i = 0; i < 90; i++) step(1 / 30);
-	resize();
-	render();
-	start();
+	let disposed = false;
+	const begin = () => {
+		if (disposed) return;
+		ready = true;
+		resize();
+		render();
+		start();
+	};
+	renderer.compileAsync(scene, camera).then(begin, begin);
 
 	return {
 		setTheme(theme) {
@@ -731,16 +748,12 @@ export function createStack(options: StackOptions): StackHandle | null {
 			scrollTarget = Math.max(0, Math.min(1, progress));
 			if (!running) {
 				scroll = scrollTarget;
-				step(0);
-				render();
+				settle();
 			}
 		},
 		setActive(layer) {
 			activeTarget = layer;
-			if (!running) {
-				for (let i = 0; i < 40; i++) step(1 / 30);
-				render();
-			}
+			if (!running) settle();
 		},
 		setPaused(next) {
 			paused = next;
@@ -749,6 +762,7 @@ export function createStack(options: StackOptions): StackHandle | null {
 		},
 		ping,
 		dispose() {
+			disposed = true;
 			stop();
 			io.disconnect();
 			ro.disconnect();

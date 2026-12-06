@@ -8,6 +8,7 @@ import {
 	ArrowRight,
 	ArrowUpRight,
 	Download,
+	Mail,
 	Pause,
 	Play,
 	Send,
@@ -22,6 +23,8 @@ import { cn } from "../lib/utils";
 import MagneticButton from "./MagneticButton";
 import StackScene from "./stack/StackScene";
 import { STACK_LAYERS, type StackLayer } from "./stack/types";
+
+const HERO_STACK = "React · Angular · Next.js · Node.js · NestJS · GraphQL · PostgreSQL · AWS";
 
 const rise = (delay: number) => ({
 	initial: { y: 12 },
@@ -116,6 +119,12 @@ const HeroSection = memo(() => {
 						{t.home.heroLead}
 					</motion.p>
 					<motion.p
+						{...rise(0.23)}
+						className="mt-4 font-mono text-xs leading-relaxed tracking-[0.06em] text-ink"
+					>
+						{HERO_STACK}
+					</motion.p>
+					<motion.p
 						{...rise(0.26)}
 						className="mt-3 max-w-2xl text-base leading-relaxed text-muted"
 					>
@@ -151,6 +160,13 @@ const HeroSection = memo(() => {
 								/>
 							</a>
 						</MagneticButton>
+						<a
+							href={`mailto:${personalInfo.email}`}
+							className="group inline-flex min-h-12 items-center gap-2 px-3 text-sm font-medium text-ink"
+						>
+							<Mail size={16} className="text-accent" aria-hidden="true" />
+							<span className="link-underline">{t.home.ctaSecondary}</span>
+						</a>
 					</motion.div>
 					<motion.ul
 						{...rise(0.4)}
@@ -265,7 +281,7 @@ const HeroSection = memo(() => {
 								<li key={k} className={cn(i > 0 && "border-l border-line")}>
 									<button
 										type="button"
-										aria-pressed={selected === k}
+										aria-current={selected === k ? "true" : undefined}
 										onPointerEnter={(e) =>
 											e.pointerType === "mouse" && setHovered(k)
 										}
@@ -299,10 +315,10 @@ const HeroSection = memo(() => {
 								</li>
 							))}
 						</ul>
-						<div
-							className="min-h-[8.5rem] border-t border-line px-4 py-4"
-							aria-live="polite"
-						>
+						<p className="sr-only" aria-live="polite">
+							{`${t.home.stackLayers[selected].label}: ${t.home.stackLayers[selected].proof}`}
+						</p>
+						<div className="min-h-[8.5rem] border-t border-line px-4 py-4">
 							<p
 								className="font-mono text-[11px] uppercase tracking-[0.12em]"
 								style={{ color: `var(--layer-${active})` }}
@@ -313,7 +329,7 @@ const HeroSection = memo(() => {
 								{layer.proof}
 							</p>
 						</div>
-						<p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-muted">
+						<p className="min-h-[3.75rem] border-t border-line px-4 py-3 text-[13px] leading-snug text-muted">
 							{live ? t.home.stackHint : t.home.stackHintStatic}
 						</p>
 					</div>

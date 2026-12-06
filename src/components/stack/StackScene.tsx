@@ -140,7 +140,7 @@ const StackScene = memo(({ labels, active, paused, progress, pingSignal, onLiveC
 	}, [reduceMotion, progress]);
 
 	return (
-		<div ref={containerRef} aria-hidden="true" className={cn("relative overflow-hidden", live && "touch-pan-y select-none", className)}>
+		<div ref={containerRef} aria-hidden="true" className={cn("relative overflow-hidden", live && "touch-pan-y touch-pinch-zoom select-none", className)}>
 			<StackPoster
 				labels={labels}
 				active={active}

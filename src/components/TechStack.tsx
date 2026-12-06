@@ -5,10 +5,10 @@ import { EASING } from "../lib/motion";
 import SectionHeading from "./SectionHeading";
 
 const CLUSTERS = [
-	{ key: "frontend", layer: "interface", technologies: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"] },
-	{ key: "backend", layer: "api", technologies: ["Node.js", "NestJS", "Fastify", "Express", "ASP.NET Core", "REST", "gRPC"] },
-	{ key: "infrastructure", layer: "cloud", technologies: ["AWS", "EC2", "RDS", "SQS", "S3", "Lambda", "Docker", "RabbitMQ", "Redis"] },
-	{ key: "architecture", layer: "data", technologies: ["CQRS", "Saga Pattern", "Clean Architecture", "SOLID", "DDD"] },
+	{ layer: "interface", technologies: ["React", "Next.js", "Angular", "TypeScript", "React Query", "Tailwind CSS"] },
+	{ layer: "api", technologies: ["Node.js", "NestJS", "Fastify", "GraphQL", "REST", "WebSockets", "gRPC"] },
+	{ layer: "data", technologies: ["PostgreSQL", "Prisma", "MongoDB", "Redis", "Zod"] },
+	{ layer: "cloud", technologies: ["AWS (EC2, Lambda, SQS)", "Docker", "Cloudflare Workers", "GitHub Actions", "Jenkins"] },
 ] as const;
 
 const TechStack = memo(() => {
@@ -21,7 +21,7 @@ const TechStack = memo(() => {
 				<div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
 					{CLUSTERS.map((cluster, i) => (
 						<motion.div
-							key={cluster.key}
+							key={cluster.layer}
 							initial={{ opacity: 0, y: 20 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true, margin: "-10% 0px" }}
@@ -31,7 +31,7 @@ const TechStack = memo(() => {
 							<h3 className="flex items-center justify-between border-b border-line pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
 								<span className="flex items-center gap-2.5">
 									<span aria-hidden="true" className="h-2 w-2 rounded-sm" style={{ background: `var(--layer-${cluster.layer})` }} />
-									{t.home.techStackClusters[cluster.key]}
+									{t.home.stackLayers[cluster.layer].label}
 								</span>
 								<span className="text-faint">{String(cluster.technologies.length).padStart(2, "0")}</span>
 							</h3>

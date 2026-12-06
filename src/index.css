@@ -46,10 +46,10 @@
 	--pass: #15803d;
 	--pass-fill: #16a34a;
 	--fail: #b91c1c;
-	--layer-interface: #0369a1;
-	--layer-api: #6d28d9;
-	--layer-data: #15803d;
-	--layer-cloud: #b45309;
+	--layer-interface: #075985;
+	--layer-api: #5b21b6;
+	--layer-data: #166534;
+	--layer-cloud: #92400e;
 	--grid-dot: rgb(15 23 42 / 0.09);
 	--grain-opacity: 0.03;
 }

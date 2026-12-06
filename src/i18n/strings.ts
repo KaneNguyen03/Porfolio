@@ -36,7 +36,6 @@ export interface Strings {
 		fullExperienceTimeline: string;
 		techStackTitle: string;
 		techStackSubtitle: string;
-		techStackClusters: { frontend: string; backend: string; infrastructure: string; architecture: string };
 		technicalLabTitle: string;
 		technicalLabSubtitle: string;
 		noPostsWithTag: (tag: string) => string;
@@ -226,12 +225,6 @@ export const strings: Record<Language, Strings> = {
 			fullExperienceTimeline: "Full Experience Timeline",
 			techStackTitle: "Tech Stack",
 			techStackSubtitle: "Technologies I work with daily",
-			techStackClusters: {
-				frontend: "Frontend",
-				backend: "Backend",
-				infrastructure: "Infrastructure",
-				architecture: "Architecture",
-			},
 			technicalLabTitle: "Technical Lab",
 			technicalLabSubtitle: "Notes, deep dives, and architectural decisions",
 			noPostsWithTag: (tag) => `No posts with tag #${tag}`,
@@ -247,7 +240,7 @@ export const strings: Record<Language, Strings> = {
 			heroStatus: "Open to senior fullstack roles",
 			heroWhere: "Ho Chi Minh City · Remote, GMT+7",
 			heroLead:
-				"I own product features end to end: React front ends, Node.js and GraphQL services, PostgreSQL pipelines on AWS. Three years of production fintech and SaaS, most recently on Bizzi's e-invoice platform.",
+				"Three years shipping production fintech and SaaS. At Bizzi I owned the invoice processing and validation services, architected the GraphQL layer behind multi-client integrations, and built the 3-Way Matching UI that AP teams use daily.",
 			heroSub: "AI-driven delivery: I brief coding agents, an independent reviewer agent checks every change, and CI gates the merge.",
 			heroProof: [
 				{ value: "45 → 5 min", label: "report exports on 1M+ rows, rebuilt with streaming" },
@@ -261,12 +254,12 @@ export const strings: Record<Language, Strings> = {
 				interface: {
 					label: "Interface",
 					tech: "React · Next.js · Angular · TypeScript",
-					proof: "Built the 3-Way Matching UI that AP teams at Bizzi use daily to catch invoice, PO and goods-receipt mismatches before payment.",
+					proof: "Built a React 18 + Canvas annotation workspace with sub-50 ms interaction on high-resolution blueprints (Axpara, Project Claritas).",
 				},
 				api: {
 					label: "API",
 					tech: "Node.js · NestJS · Fastify · GraphQL",
-					proof: "Architected a unified GraphQL schema layer and webhook endpoints for Bizzi's multi-client integrations.",
+					proof: "Built the real-time chat and video backend for EveryTalk with NestJS, WebSockets and the Sendbird SDK (Cigro).",
 				},
 				data: {
 					label: "Data",
@@ -291,7 +284,7 @@ export const strings: Record<Language, Strings> = {
 				},
 				{
 					value: "4M+ / mo",
-					label: "E-invoices through the AP platform I maintained and scaled for Masan Consumer, WinMart, GS25 and KingFoodMart.",
+					label: "E-invoices through the AP platform I maintained and scaled for Masan Consumer, Wincommerce (WinMart), GS25 and KingFoodMart.",
 					source: "Bizzi · B-eInvoice",
 				},
 				{
@@ -510,12 +503,6 @@ export const strings: Record<Language, Strings> = {
 			fullExperienceTimeline: "Xem Toàn Bộ Kinh Nghiệm",
 			techStackTitle: "Công Nghệ Sử Dụng",
 			techStackSubtitle: "Công nghệ tôi làm việc hằng ngày",
-			techStackClusters: {
-				frontend: "Frontend",
-				backend: "Backend",
-				infrastructure: "Hạ tầng",
-				architecture: "Kiến trúc",
-			},
 			technicalLabTitle: "Technical Lab",
 			technicalLabSubtitle: "Ghi chú, phân tích chuyên sâu và các quyết định kiến trúc",
 			noPostsWithTag: (tag) => `Không có bài viết nào với thẻ #${tag}`,
@@ -531,7 +518,7 @@ export const strings: Record<Language, Strings> = {
 			heroStatus: "Sẵn sàng cho vị trí senior fullstack",
 			heroWhere: "TP. Hồ Chí Minh · Remote, GMT+7",
 			heroLead:
-				"Tôi phụ trách tính năng từ đầu đến cuối: frontend React, service Node.js và GraphQL, pipeline dữ liệu PostgreSQL trên AWS. Ba năm làm fintech và SaaS trên production, gần nhất là nền tảng hóa đơn điện tử của Bizzi.",
+				"Ba năm làm fintech và SaaS trên production. Ở Bizzi, tôi phụ trách các service xử lý và kiểm tra hóa đơn, thiết kế lớp GraphQL cho tích hợp đa khách hàng, và xây giao diện 3-Way Matching mà đội AP dùng hằng ngày.",
 			heroSub: "Làm việc theo hướng AI: tôi giao brief cho các coding agent, một agent review độc lập kiểm tra từng thay đổi, và CI chặn merge cho đến khi mọi kiểm tra đều qua.",
 			heroProof: [
 				{ value: "45 → 5 phút", label: "xuất báo cáo trên 1M+ dòng, làm lại bằng streaming" },
@@ -545,12 +532,12 @@ export const strings: Record<Language, Strings> = {
 				interface: {
 					label: "Giao diện",
 					tech: "React · Next.js · Angular · TypeScript",
-					proof: "Xây dựng giao diện 3-Way Matching mà đội AP ở Bizzi dùng hằng ngày để phát hiện sai lệch giữa hóa đơn, PO và phiếu nhập kho trước khi thanh toán.",
+					proof: "Xây workspace chú thích bằng React 18 + Canvas với độ trễ tương tác dưới 50 ms trên bản vẽ độ phân giải cao (Axpara, Project Claritas).",
 				},
 				api: {
 					label: "API",
 					tech: "Node.js · NestJS · Fastify · GraphQL",
-					proof: "Thiết kế lớp schema GraphQL hợp nhất và các webhook endpoint cho tích hợp đa khách hàng ở Bizzi.",
+					proof: "Xây backend chat và video thời gian thực cho EveryTalk bằng NestJS, WebSockets và Sendbird SDK (Cigro).",
 				},
 				data: {
 					label: "Dữ liệu",
@@ -575,7 +562,7 @@ export const strings: Record<Language, Strings> = {
 				},
 				{
 					value: "4M+ / tháng",
-					label: "Hóa đơn điện tử đi qua nền tảng AP tôi bảo trì và mở rộng cho Masan Consumer, WinMart, GS25 và KingFoodMart.",
+					label: "Hóa đơn điện tử đi qua nền tảng AP tôi bảo trì và mở rộng cho Masan Consumer, Wincommerce (WinMart), GS25 và KingFoodMart.",
 					source: "Bizzi · B-eInvoice",
 				},
 				{
