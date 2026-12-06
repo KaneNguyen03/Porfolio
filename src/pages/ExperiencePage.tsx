@@ -1,122 +1,90 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Briefcase, Building, Calendar, CheckCircle, Sparkles } from "lucide-react";
-import { memo } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
+import { memo, useRef } from "react";
 import PageHeader from "../components/PageHeader";
 import SEO from "../components/SEO";
-import { Badge } from "../components/ui/badge";
-import { Card, CardContent } from "../components/ui/card";
 import { usePortfolioData } from "../data/portfolio";
 import { useTranslation } from "../i18n/useTranslation";
 import { calculateExperienceYears } from "../lib/experience";
-import { fadeUpItem, staggerContainer } from "../lib/motion";
+import { EASING } from "../lib/motion";
 
 const ExperiencePage = () => {
-  const { workExperience } = usePortfolioData();
-  const { t } = useTranslation();
+	const { workExperience } = usePortfolioData();
+	const { t } = useTranslation();
+	const listRef = useRef<HTMLOListElement>(null);
+	const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 70%", "end 60%"] });
+	const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 32, restDelta: 0.001 });
 
-  const years = calculateExperienceYears(workExperience);
-  const companyCount = workExperience.length;
-  const clientCount = new Set(workExperience.flatMap((e) => e.clients ?? [])).size;
+	const years = calculateExperienceYears(workExperience);
+	const companyCount = workExperience.length;
+	const clientCount = new Set(workExperience.flatMap((e) => e.clients ?? [])).size;
 
-  return (
-    <div className="py-16 sm:py-24 min-h-screen">
-      <SEO title={t.seo.pages.experience.title} description={t.seo.pages.experience.description} />
+	return (
+		<div className="pb-24 pt-14 sm:pt-20">
+			<SEO title={t.seo.pages.experience.title} description={t.seo.pages.experience.description} />
 
-      <div className="container-width max-w-4xl mx-auto px-4">
-        <PageHeader eyebrow={t.experience.eyebrow} title={t.experience.title} subtitle={t.experience.subtitle}>
-          <p className="mt-4 inline-flex items-center rounded-full border border-slate-200/80 bg-white/70 px-4 py-1.5 text-sm font-medium text-slate-600 backdrop-blur dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300">
-            {t.experience.yearsCompaniesClients(years, companyCount, clientCount)}
-          </p>
-        </PageHeader>
+			<div className="container-width">
+				<PageHeader eyebrow={t.experience.eyebrow} title={t.experience.title} subtitle={t.experience.subtitle}>
+					<p className="mt-6 text-[12px] tracking-[0.02em] text-ink">{t.experience.yearsCompaniesClients(years, companyCount, clientCount)}</p>
+				</PageHeader>
 
-        <motion.div
-          variants={staggerContainer(0.08, 0)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-5%" }}
-          className="relative space-y-8 pl-8 sm:pl-10"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute left-[7px] sm:left-[11px] top-2 bottom-2 w-0.5 bg-gradient-to-b from-indigo-500 via-sky-500 to-purple-500 opacity-40"
-          />
-
-          {workExperience.map((exp, i) => (
-            <motion.div key={i} variants={fadeUpItem(15)} className="relative">
-              <span
-                aria-hidden="true"
-                className="absolute -left-8 sm:-left-10 top-8 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-indigo-500 to-sky-500 ring-4 ring-slate-50 dark:ring-slate-950 shadow-[0_0_12px_rgba(99,102,241,0.6)]"
-              />
-
-              <Card className="bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 overflow-hidden">
-                <CardContent className="p-0">
-                  <div className="p-6 sm:p-8">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-                      <div className="flex items-center gap-4">
-                        <div className="p-3 bg-gradient-to-br from-indigo-500 to-sky-500 rounded-2xl">
-                          <Briefcase className="w-6 h-6 text-white" />
-                        </div>
-                        <div>
-                          <h2 className="text-xl font-bold dark:text-white">{exp.position}</h2>
-                          <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-                            <Building size={16} />
-                            <span>{exp.company}</span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2 text-sm font-medium px-4 py-1.5 bg-slate-100 dark:bg-slate-800 rounded-full text-slate-600 dark:text-slate-300 self-start sm:self-center">
-                        <Calendar size={14} />
-                        <span>{exp.period}</span>
-                      </div>
-                    </div>
-
-                    {exp.clients && exp.clients.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5 mb-4">
-                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1">{t.experience.clientsLabel}</span>
-                        {exp.clients.map((client) => (
-                          <Badge key={client} variant="sky" className="font-normal normal-case">{client}</Badge>
-                        ))}
-                      </div>
-                    )}
-
-                    {exp.highlights && exp.highlights.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mb-6">
-                        {exp.highlights.map((h, hi) => (
-                          // Keyed by index — see HomeImpactStats.tsx for why
-                          // keying by translated content breaks the fadeUp
-                          // animation state on language switch.
-                          <span
-                            key={hi}
-                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold text-indigo-700 dark:text-indigo-300 bg-gradient-to-r from-indigo-50 to-sky-50 dark:from-indigo-950/40 dark:to-sky-950/40 ring-1 ring-inset ring-indigo-200 dark:ring-indigo-800/60"
-                          >
-                            <Sparkles size={12} className="text-indigo-500" />
-                            {h}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="space-y-4">
-                      <ul className="grid grid-cols-1 gap-3 list-none">
-                        {exp.responsibilities.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
-                            <CheckCircle size={16} className="text-emerald-500 mt-0.5 shrink-0" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </div>
-  );
+				<div className="relative">
+					<span aria-hidden="true" className="absolute left-[7px] top-3 bottom-3 w-px bg-line md:left-[calc(25%+7px)]" />
+					<motion.span
+						aria-hidden="true"
+						style={{ scaleY: progress }}
+						className="absolute left-[7px] top-3 bottom-3 w-px origin-top bg-accent md:left-[calc(25%+7px)]"
+					/>
+					<ol ref={listRef} className="space-y-16">
+						{workExperience.map((exp, i) => (
+							<motion.li
+								key={`${exp.company}-${exp.period}`}
+								initial={{ opacity: 0, y: 24 }}
+								whileInView={{ opacity: 1, y: 0 }}
+								viewport={{ once: true, margin: "-10% 0px" }}
+								transition={{ duration: 0.8, ease: EASING }}
+								className="relative grid gap-4 pl-10 md:grid-cols-4 md:gap-10 md:pl-0"
+							>
+								<span
+									aria-hidden="true"
+									className={`absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2 border-paper md:left-[25%] ${i === 0 ? "bg-accent" : "bg-ink"}`}
+								/>
+								<div className="md:pr-8 md:text-right">
+									<p className="text-[12px] tracking-[0.04em] text-muted">{exp.period}</p>
+									<p className="display mt-2 text-3xl">{exp.company}</p>
+								</div>
+								<div className="md:col-span-3 md:pl-10">
+									<h2 className="text-lg font-medium text-ink">{exp.position}</h2>
+									{exp.clients && exp.clients.length > 0 && (
+										<p className="mt-2 text-sm text-muted">
+											<span className="mr-1 text-[12px] font-medium uppercase tracking-[0.1em] text-faint">{t.experience.clientsLabel}</span>
+											{exp.clients.join(", ")}
+										</p>
+									)}
+									{exp.highlights && exp.highlights.length > 0 && (
+										<ul className="mt-5 flex flex-wrap gap-2">
+											{exp.highlights.map((h, hi) => (
+												<li key={hi} className="rounded-full border border-line px-3 py-1 text-[13px] text-ink">
+													{h}
+												</li>
+											))}
+										</ul>
+									)}
+									<ul className="mt-6 space-y-3">
+										{exp.responsibilities.map((item, idx) => (
+											<li key={idx} className="grid grid-cols-[1rem_1fr] gap-2 text-[15px] leading-relaxed text-ink/85">
+												<span aria-hidden="true" className="mt-[0.7em] h-px w-2.5 bg-faint" />
+												<span>{item}</span>
+											</li>
+										))}
+									</ul>
+								</div>
+							</motion.li>
+						))}
+					</ol>
+				</div>
+			</div>
+		</div>
+	);
 };
 
 export default memo(ExperiencePage);

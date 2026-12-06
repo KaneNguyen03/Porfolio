@@ -1,113 +1,152 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { memo } from "react";
 import { Link } from "react-router-dom";
 import { usePortfolioData } from "../data/portfolio";
 import { useTranslation } from "../i18n/useTranslation";
-import { TRANSITION, cardHover, fadeUpItem, staggerContainer } from "../lib/motion";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-import { Card, CardContent } from "./ui/card";
+import { cn } from "../lib/utils";
+import type { Project } from "../types/portfolio";
+import ProjectPlaceholder from "./ProjectPlaceholder";
+import SectionHeading from "./SectionHeading";
 
-// Hand-picked: the enterprise work first, then the two agent-built projects.
-const TEASER_NAMES = [
-  "B-eInvoice – AP Automation for Enterprises",
-  "Neon Arcade – Rust + WebAssembly Game Hub",
-  "Moon Rabbit Tea Garden – Cozy Idle Game in Unity",
+const FEATURED = [
+	{ name: "B-eInvoice – AP Automation for Enterprises", agents: false, playable: false },
+	{ name: "Neon Arcade – Rust + WebAssembly Game Hub", agents: true, playable: true },
+	{ name: "Moon Rabbit Tea Garden – Cozy Idle Game in Unity", agents: true, playable: true },
+	{ name: "Poke Life v2 – Agent-built Rebuild", agents: true, playable: false },
 ];
 
+interface WorkRowProps {
+	project: Project;
+	flip: boolean;
+	agents: boolean;
+	playable: boolean;
+	highlights?: string[];
+}
+
+const WorkRow = ({ project, flip, agents, playable, highlights }: WorkRowProps) => {
+	const { t } = useTranslation();
+	const [title, subtitle] = project.name.split(/\s+[–-]\s+/);
+
+	return (
+		<article className="grid items-center gap-8 border-t border-line py-12 md:py-16 lg:grid-cols-12 lg:gap-14">
+			<div className={cn("group overflow-hidden rounded-xl border border-line bg-paper-2 lg:col-span-7", flip && "lg:order-2")}>
+				{project.image ? (
+					<img
+						src={project.image}
+						alt={title}
+						loading="lazy"
+						decoding="async"
+						className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-orbit group-hover:scale-[1.02]"
+					/>
+				) : (
+					<ProjectPlaceholder title={title} period={project.period} className="aspect-[16/10] w-full" />
+				)}
+			</div>
+
+			<div className={cn("min-w-0 lg:col-span-5", flip && "lg:order-1")}>
+				<p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted">
+					<span>{project.period}</span>
+					{agents && (
+						<>
+							<span aria-hidden="true" className="text-faint">
+								·
+							</span>
+							<span className="text-ink">{t.home.builtWithAgents}</span>
+						</>
+					)}
+				</p>
+				<h3 className="display mt-3 text-[clamp(1.875rem,3.4vw,2.625rem)] leading-[1.05]">{title}</h3>
+				{subtitle && <p className="mt-1.5 text-base text-muted">{subtitle}</p>}
+				{highlights && highlights.length > 0 && (
+					<ul className="mt-6 flex flex-wrap gap-2">
+						{highlights.map((h) => (
+							<li key={h} className="numeral rounded-full border border-line-strong px-3 py-1 text-[13px] font-medium text-ink">
+								{h}
+							</li>
+						))}
+					</ul>
+				)}
+				<p className="mt-5 text-[15px] leading-relaxed text-ink/85">{project.responsibilities[0]}</p>
+				<p className="mt-5 text-[13px] leading-6 text-muted">{project.technologies.slice(0, 6).join(" · ")}</p>
+				<div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-[15px]">
+					{project.liveDemo && (
+						<a
+							href={project.liveDemo}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="group/link inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-5 font-medium text-ink hover:border-ink"
+						>
+							{playable ? t.home.playInBrowser : t.common.liveDemo}
+							<ArrowUpRight size={15} className="transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+							<span className="sr-only">
+								{title} ({t.common.opensInNewTab})
+							</span>
+						</a>
+					)}
+					{project.github && (
+						<a href={project.github} target="_blank" rel="noopener noreferrer" className="group/link inline-flex min-h-11 items-center gap-1.5 text-ink">
+							<span className="link-underline">{t.common.sourceCode}</span>
+							<ArrowUpRight size={14} className="text-faint" />
+							<span className="sr-only">
+								{title} ({t.common.opensInNewTab})
+							</span>
+						</a>
+					)}
+					<Link to="/projects" className="group/link inline-flex min-h-11 items-center gap-1.5 text-muted hover:text-ink">
+						<span className="link-underline">{t.common.readMore}</span>
+						<ArrowRight size={14} className="transition-transform duration-300 group-hover/link:translate-x-0.5" />
+						<span className="sr-only">: {title}</span>
+					</Link>
+				</div>
+			</div>
+		</article>
+	);
+};
+
 const HomeProjectTeaser = memo(() => {
-  const { projects } = usePortfolioData();
-  const { t } = useTranslation();
-  const teaserProjects = TEASER_NAMES.map((name) =>
-    projects.find((p) => p.name === name),
-  ).filter((p): p is NonNullable<typeof p> => Boolean(p));
+	const { projects, workExperience } = usePortfolioData();
+	const { t } = useTranslation();
+	const rows = FEATURED.map((f) => ({ ...f, project: projects.find((p) => p.name === f.name) })).filter(
+		(r): r is typeof r & { project: Project } => Boolean(r.project),
+	);
 
-  if (teaserProjects.length === 0) return null;
+	if (rows.length === 0) return null;
 
-  return (
-    <section className="py-20">
-      <div className="container-width max-w-6xl mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={TRANSITION.base}
-          className="text-center mb-12"
-        >
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-indigo-600 dark:text-indigo-300 mb-3">
-            {t.nav.projects}
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-3">
-            <span className="gradient-text-animated">{t.home.selectedWork}</span>
-          </h2>
-          <p className="text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-            {t.home.selectedWorkSubtitle}
-          </p>
-        </motion.div>
-
-        <motion.div
-          variants={staggerContainer(0.06, 0)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-5%" }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        >
-          {teaserProjects.map((project) => (
-            <motion.div key={project.name} variants={fadeUpItem(15)} className="h-full">
-              <motion.div variants={cardHover} initial="rest" whileHover="hover" className="h-full">
-                <Link to="/projects" className="block h-full">
-                  <Card className="h-full overflow-hidden bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 flex flex-col">
-                    {project.image && (
-                      <img
-                        src={project.image}
-                        alt={project.name}
-                        className="w-full aspect-video object-cover"
-                        loading="lazy"
-                      />
-                    )}
-                    <CardContent className="p-5 flex-1 flex flex-col">
-                      <h3 className="font-bold dark:text-white text-sm mb-1">{project.name}</h3>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mb-3">
-                        {project.role}
-                      </p>
-                      <div className="flex flex-wrap gap-1 mt-auto">
-                        {project.technologies.slice(0, 3).map((t) => (
-                          <Badge
-                            key={t}
-                            className="text-[11px] font-bold px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-none"
-                          >
-                            {t}
-                          </Badge>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              </motion.div>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <div className="flex flex-wrap justify-center gap-4 mt-12">
-          <Button asChild size="lg" className="rounded-full px-8 gap-2">
-            <Link to="/projects">
-              {t.home.viewAllProjects}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="lg" className="rounded-full px-8 gap-2">
-            <Link to="/experience">
-              {t.home.fullExperienceTimeline}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </section>
-  );
+	return (
+		<section className="section-padding pt-8 md:pt-12" aria-labelledby="work-title">
+			<div className="container-width">
+				<SectionHeading
+					id="work-title"
+					eyebrow={t.home.workEyebrow}
+					title={t.home.selectedWork}
+					subtitle={t.home.selectedWorkSubtitle}
+					action={
+						<Link to="/projects" className="group hidden min-h-11 items-center gap-1.5 text-[13px] font-medium text-ink sm:inline-flex">
+							<span className="link-underline">{t.home.viewAllProjects}</span>
+							<ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5" />
+						</Link>
+					}
+					className="mb-4 md:mb-6"
+				/>
+				{rows.map((row, i) => (
+					<WorkRow
+						key={row.name}
+						project={row.project}
+						flip={i % 2 === 1}
+						agents={row.agents}
+						playable={row.playable}
+						highlights={i === 0 ? workExperience[0]?.highlights : undefined}
+					/>
+				))}
+				<div className="flex flex-wrap gap-3 border-t border-line pt-8">
+					<Link to="/projects" className="btn-primary group">
+						{t.home.viewAllProjects}
+						<ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+					</Link>
+				</div>
+			</div>
+		</section>
+	);
 });
 
 HomeProjectTeaser.displayName = "HomeProjectTeaser";

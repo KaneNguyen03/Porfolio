@@ -69,30 +69,51 @@ export const SheetContent = ({
   children,
   className,
   side = "right",
+  closeLabel = "Close",
+  label,
 }: {
   children: React.ReactNode;
   className?: string;
   side?: "top" | "bottom" | "left" | "right";
+  closeLabel?: string;
+  label?: string;
 }) => {
   const context = React.useContext(SheetContext);
   if (!context) throw new Error("SheetContent must be used within Sheet");
+  const { open, setOpen } = context;
+  const closeRef = React.useRef<HTMLButtonElement>(null);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const root = document.getElementById("root");
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    root?.setAttribute("inert", "");
+    closeRef.current?.focus();
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      root?.removeAttribute("inert");
+      trigger?.focus();
+    };
+  }, [open, setOpen]);
 
   const content = (
     <AnimatePresence>
-      {context.open && (
+      {open && (
         <>
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: "linear" }}
-            onClick={() => context.setOpen(false)}
-            className="fixed inset-0 z-[99] bg-slate-950/40"
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-[99] bg-ink/30 backdrop-blur-[2px]"
             style={{ willChange: "opacity" }}
           />
 
-          {/* Content */}
           <motion.div
             initial={{ x: side === "right" ? "100%" : "-100%" }}
             animate={{ x: 0 }}
@@ -104,24 +125,26 @@ export const SheetContent = ({
               mass: 1,
               restDelta: 0.5 
             }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={label}
             className={cn(
-              "fixed z-[100] bg-white dark:bg-slate-950 shadow-2xl outline-none",
-              "h-[100dvh] w-[280px] sm:w-[350px]",
-              side === "right" && "inset-y-0 right-0 border-l border-slate-200 dark:border-slate-800",
-              side === "left" && "inset-y-0 left-0 border-r border-slate-200 dark:border-slate-800",
+              "fixed z-[100] bg-paper text-ink shadow-2xl outline-none",
+              "h-[100dvh] w-[300px] sm:w-[360px]",
+              side === "right" && "inset-y-0 right-0 border-l border-line",
+              side === "left" && "inset-y-0 left-0 border-r border-line",
               className,
             )}
-            style={{ 
-              willChange: "transform",
-              transform: "translateZ(0)" // Force GPU layer
-            }}
+            style={{ willChange: "transform" }}
           >
             <button
-              className="absolute right-4 top-4 p-2 rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all active:scale-95"
-              onClick={() => context.setOpen(false)}
+              ref={closeRef}
+              type="button"
+              className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/[0.06]"
+              onClick={() => setOpen(false)}
             >
               <X size={20} />
-              <span className="sr-only">Close</span>
+              <span className="sr-only">{closeLabel}</span>
             </button>
             {children}
           </motion.div>

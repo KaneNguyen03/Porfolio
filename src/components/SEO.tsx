@@ -38,16 +38,10 @@ const getGithubHandle = (githubUrl: string | undefined): string | null => {
 	}
 };
 
-const makeTitle = (pageTitle: string | undefined, name: string, handle?: string | null): string => {
-	const suffix = handle ? `${name} (${handle})` : name;
-	if (!pageTitle || pageTitle.trim().length === 0) return `${suffix} - Software Engineer Portfolio`;
-	return `${pageTitle} | ${suffix}`;
+const makeTitle = (pageTitle: string | undefined, name: string, role: string, handle?: string | null): string => {
+	if (!pageTitle || pageTitle.trim().length === 0) return `${name} — ${role}`;
+	return `${pageTitle} | ${handle ? `${name} (${handle})` : name}`;
 };
-
-// ---- imperative <head> helpers -------------------------------------------
-// react-helmet-async does not support React 19, so tags are written directly.
-// Existing tags (from index.html) are updated in place, which also keeps a
-// single instance of each meta for crawlers.
 
 const upsertMeta = (attr: "name" | "property", key: string, content: string | undefined) => {
 	const selector = `meta[${attr}="${key}"]`;
@@ -100,7 +94,7 @@ const SEO = ({ title, description, imagePath = "/og-image.jpg", noIndex }: SEOPr
 	const canonicalUrl = siteUrl ? joinUrl(siteUrl, location.pathname) : undefined;
 	const absoluteImageUrl = siteUrl ? joinUrl(siteUrl, imagePath) : undefined;
 
-	const fullTitle = makeTitle(title, personalInfo.name, githubHandle);
+	const fullTitle = makeTitle(title, personalInfo.name, personalInfo.title, githubHandle);
 	const fullDescription = description && description.trim().length > 0 ? description : t.seo.defaultDescription;
 
 	useEffect(() => {

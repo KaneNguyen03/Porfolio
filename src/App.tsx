@@ -1,109 +1,126 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { memo } from "react";
-import {
-  Route,
-  BrowserRouter as Router,
-  Routes,
-  useLocation,
-  useNavigationType,
-} from "react-router-dom";
+import { lazy, memo, Suspense, useEffect } from "react";
+import { Route, BrowserRouter as Router, Routes, useLocation, useNavigationType } from "react-router-dom";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import AboutPage from "./pages/AboutPage";
-import BlogPage from "./pages/BlogPage";
-import BlogPostPage from "./pages/BlogPostPage";
-import ContactPage from "./pages/ContactPage";
-import EducationPage from "./pages/EducationPage";
-import ExperiencePage from "./pages/ExperiencePage";
+import { EASING } from "./lib/motion";
 import HomePage from "./pages/HomePage";
-import NotFoundPage from "./pages/NotFoundPage";
-import ProjectsPage from "./pages/ProjectsPage";
 
-function App() {
-  return (
-    <ErrorBoundary>
-      <ThemeProvider>
-        <LanguageProvider>
-          <Router>
-            <AppLayout />
-          </Router>
-        </LanguageProvider>
-      </ThemeProvider>
-    </ErrorBoundary>
-  );
+const routeModules = {
+	about: () => import("./pages/AboutPage"),
+	projects: () => import("./pages/ProjectsPage"),
+	experience: () => import("./pages/ExperiencePage"),
+	education: () => import("./pages/EducationPage"),
+	blog: () => import("./pages/BlogPage"),
+	blogPost: () => import("./pages/BlogPostPage"),
+	contact: () => import("./pages/ContactPage"),
+	notFound: () => import("./pages/NotFoundPage"),
+};
+
+const AboutPage = lazy(routeModules.about);
+const ProjectsPage = lazy(routeModules.projects);
+const ExperiencePage = lazy(routeModules.experience);
+const EducationPage = lazy(routeModules.education);
+const BlogPage = lazy(routeModules.blog);
+const BlogPostPage = lazy(routeModules.blogPost);
+const ContactPage = lazy(routeModules.contact);
+const NotFoundPage = lazy(routeModules.notFound);
+
+function usePrefetchRoutes() {
+	useEffect(() => {
+		const prefetch = () => {
+			for (const load of Object.values(routeModules)) load().catch(() => undefined);
+		};
+		if (typeof window.requestIdleCallback === "function") {
+			const id = window.requestIdleCallback(prefetch, { timeout: 6000 });
+			return () => window.cancelIdleCallback(id);
+		}
+		const id = window.setTimeout(prefetch, 3000);
+		return () => window.clearTimeout(id);
+	}, []);
 }
 
-const PAGE_EASE = [0.16, 1, 0.3, 1] as const;
+function App() {
+	return (
+		<ErrorBoundary>
+			<ThemeProvider>
+				<LanguageProvider>
+					<Router>
+						<AppLayout />
+					</Router>
+				</LanguageProvider>
+			</ThemeProvider>
+		</ErrorBoundary>
+	);
+}
 
-// Route-level transition: the outgoing page fades/blurs out, the incoming
-// page rises in. Keyed on pathname so every navigation gets the effect.
 const AnimatedRoutes = memo(() => {
-  const location = useLocation();
-  const navType = useNavigationType();
-  const reduceMotion = useReducedMotion();
+	const location = useLocation();
+	const navType = useNavigationType();
+	const reduceMotion = useReducedMotion();
 
-  // Opacity + translate only: animating CSS filter on the full-page wrapper
-  // re-rasterises the whole document every frame and leaves a containing
-  // block behind that breaks position:fixed / backdrop-filter descendants.
-  const variants = {
-    initial: { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0 },
-    exit: { opacity: 0, y: -12 },
-  };
+	const handleExitComplete = () => {
+		if (navType !== "POP") window.scrollTo({ top: 0, behavior: "instant" });
+		document.getElementById("main")?.focus({ preventScroll: true });
+	};
 
-  const handleExitComplete = () => {
-    // Browser back/forward keeps native scroll restoration; only new
-    // navigations jump to the top, instantly (not the smooth html scroll).
-    if (navType !== "POP") window.scrollTo({ top: 0, behavior: "instant" });
-    document.getElementById("main")?.focus({ preventScroll: true });
-  };
-
-  return (
-    <AnimatePresence mode="wait" initial={false} onExitComplete={handleExitComplete}>
-      <motion.div
-        key={location.pathname}
-        variants={variants}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        transition={reduceMotion ? { duration: 0 } : { duration: 0.3, ease: PAGE_EASE }}
-        className="flex-1"
-      >
-        <Routes location={location}>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/experience" element={<ExperiencePage />} />
-          <Route path="/education" element={<EducationPage />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/blog/:slug" element={<BlogPostPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-      </motion.div>
-    </AnimatePresence>
-  );
+	return (
+		<AnimatePresence mode="wait" initial={false} onExitComplete={handleExitComplete}>
+			<motion.div
+				key={location.pathname}
+				initial={{ opacity: 0, y: 24 }}
+				animate={{ opacity: 1, y: 0 }}
+				exit={{ opacity: 0, y: -12 }}
+				transition={reduceMotion ? { duration: 0 } : { duration: 0.45, ease: EASING }}
+				className="flex-1"
+			>
+				{!reduceMotion && (
+					<motion.span
+						aria-hidden="true"
+						initial={{ scaleX: 0, opacity: 1 }}
+						animate={{ scaleX: 1, opacity: 0 }}
+						transition={{ scaleX: { duration: 0.6, ease: EASING }, opacity: { duration: 0.4, delay: 0.45 } }}
+						className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-px origin-left bg-accent"
+					/>
+				)}
+				<Suspense fallback={<div className="min-h-[70vh]" />}>
+					<Routes location={location}>
+						<Route path="/" element={<HomePage />} />
+						<Route path="/about" element={<AboutPage />} />
+						<Route path="/projects" element={<ProjectsPage />} />
+						<Route path="/experience" element={<ExperiencePage />} />
+						<Route path="/education" element={<EducationPage />} />
+						<Route path="/blog" element={<BlogPage />} />
+						<Route path="/blog/:slug" element={<BlogPostPage />} />
+						<Route path="/contact" element={<ContactPage />} />
+						<Route path="*" element={<NotFoundPage />} />
+					</Routes>
+				</Suspense>
+			</motion.div>
+		</AnimatePresence>
+	);
 });
 
 const AppLayout = memo(() => {
-  return (
-    <div className="brand-backdrop min-h-screen flex flex-col bg-transparent transition-colors duration-300">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
-      >
-        Skip to content
-      </a>
-      <Header />
-      <main id="main" tabIndex={-1} className="flex-1 flex flex-col outline-none">
-        <AnimatedRoutes />
-      </main>
-      <Footer />
-    </div>
-  );
+	usePrefetchRoutes();
+	return (
+		<div className="flex min-h-screen flex-col">
+			<a
+				href="#main"
+				className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-paper"
+			>
+				Skip to content
+			</a>
+			<Header />
+			<main id="main" tabIndex={-1} className="flex flex-1 flex-col outline-none">
+				<AnimatedRoutes />
+			</main>
+			<Footer />
+		</div>
+	);
 });
 
 export default App;
