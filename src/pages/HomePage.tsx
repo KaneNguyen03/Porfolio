@@ -3,7 +3,7 @@ import BlogSection from "../components/BlogSection";
 import HeroSection from "../components/HeroSection";
 import HomeCredentials from "../components/HomeCredentials";
 import HomeCtaBand from "../components/HomeCtaBand";
-import HomeImpactStats from "../components/HomeImpactStats";
+import HomeExperience from "../components/HomeExperience";
 import HomeProjectTeaser from "../components/HomeProjectTeaser";
 import HomeShipLoop from "../components/HomeShipLoop";
 import SEO from "../components/SEO";
@@ -14,11 +14,11 @@ const HomePage = () => {
 	const { t } = useTranslation();
 	return (
 		<>
-			<SEO title={t.seo.pages.home.title} description={t.seo.pages.home.description} />
+			<SEO description={t.seo.pages.home.description} />
 			<HeroSection />
-			<HomeShipLoop />
 			<HomeProjectTeaser />
-			<HomeImpactStats />
+			<HomeExperience />
+			<HomeShipLoop />
 			<TechStack />
 			<HomeCredentials />
 			<BlogSection />

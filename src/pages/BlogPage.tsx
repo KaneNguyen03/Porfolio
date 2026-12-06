@@ -18,7 +18,7 @@ const BlogPage = () => {
 
 	const tagButton = (active: boolean) =>
 		cn(
-			"min-h-9 rounded-full border px-3.5 font-mono text-[11px] tracking-wide",
+			"min-h-9 rounded-full border px-3.5 text-[12px] tracking-[0.02em]",
 			active ? "border-ink bg-ink text-paper" : "border-line text-muted hover:border-line-strong hover:text-ink",
 		);
 
@@ -59,7 +59,7 @@ const BlogPage = () => {
 								className="border-b border-line"
 							>
 								<Link to={`/blog/${post.slug}`} className="group grid gap-3 py-8 md:grid-cols-12 md:items-baseline md:gap-6">
-									<span className="font-mono text-[11px] tracking-wide text-muted md:col-span-2">{post.date}</span>
+									<span className="text-[12px] tracking-[0.02em] text-muted md:col-span-2">{post.date}</span>
 									<div className="md:col-span-7">
 										<h2 className="display text-2xl leading-snug text-ink transition-colors duration-300 group-hover:text-accent md:text-3xl">{post.title}</h2>
 										<p className="mt-2 text-[15px] leading-relaxed text-muted">{post.excerpt}</p>

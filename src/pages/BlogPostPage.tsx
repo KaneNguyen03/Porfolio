@@ -13,7 +13,7 @@ const ComponentDotList = ({ components }: { components: ArchitectureComponent[] 
 	<ol className="border-t border-line">
 		{components.map((c, i) => (
 			<li key={i} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-line py-4">
-				<span className="font-mono text-[11px] text-faint">{String(i + 1).padStart(2, "0")}</span>
+				<span className="text-[12px] text-faint">{String(i + 1).padStart(2, "0")}</span>
 				<span>
 					<span className="block text-[15px] font-medium text-ink">{c.name}</span>
 					<span className="mt-1 block text-sm leading-relaxed text-muted">{c.description}</span>
@@ -32,7 +32,7 @@ const Section = ({ index, title, children }: { index: string; title: string; chi
 		className="grid gap-4 border-t border-line pt-6 md:grid-cols-12 md:gap-8"
 	>
 		<h2 className="md:col-span-4">
-			<span className="block font-mono text-[11px] tracking-[0.16em] text-accent">{index}</span>
+			<span className="block text-[12px] tracking-[0.04em] text-accent">{index}</span>
 			<span className="display mt-2 block text-2xl md:text-3xl">{title}</span>
 		</h2>
 		<div className="min-w-0 md:col-span-8">{children}</div>
@@ -68,7 +68,7 @@ const BlogPostPage = () => {
 			<SEO title={post.title} description={post.excerpt} />
 
 			<div className="container-width">
-				<Link to="/blog" className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-ink">
+				<Link to="/blog" className="group inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.1em] text-muted hover:text-ink">
 					<ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" />
 					{t.blog.backToLab}
 				</Link>
@@ -119,7 +119,7 @@ const BlogPostPage = () => {
 						<ol className="border-t border-line">
 							{post.implementation.map((step, i) => (
 								<li key={i} className="grid grid-cols-[2.5rem_1fr] gap-3 border-b border-line py-4 text-[15px] leading-relaxed text-ink/90">
-									<span className="font-mono text-[11px] leading-6 text-faint">{String(i + 1).padStart(2, "0")}</span>
+									<span className="text-[12px] leading-6 text-faint">{String(i + 1).padStart(2, "0")}</span>
 									<span>{step}</span>
 								</li>
 							))}
@@ -130,7 +130,7 @@ const BlogPostPage = () => {
 						<ul className="border-t border-line">
 							{post.results.map((r, i) => (
 								<li key={i} className="grid grid-cols-[1.5rem_1fr] gap-3 border-b border-line py-4 text-[15px] leading-relaxed text-ink/90">
-									<span aria-hidden="true" className="mt-2 h-2 w-2 rounded-full bg-pass-fill" />
+									<span aria-hidden="true" className="mt-2 h-2 w-2 rounded-full bg-accent" />
 									<span>{r}</span>
 								</li>
 							))}

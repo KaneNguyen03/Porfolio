@@ -3,41 +3,39 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-	--paper: #f3f0e8;
-	--paper-2: #fbfaf6;
-	--ink: #121417;
-	--muted: #545a63;
-	--faint: #656b74;
-	--line: rgb(18 20 23 / 0.12);
-	--line-strong: rgb(18 20 23 / 0.24);
-	--accent: #a35407;
-	--accent-fill: #e8932a;
-	--pass: #23704a;
-	--pass-fill: #3fa86b;
-	--fail: #b23a24;
-	--grain-opacity: 0.05;
+	--paper: #fafafa;
+	--paper-2: #ffffff;
+	--ink: #09090b;
+	--muted: #52525b;
+	--faint: #6b6b74;
+	--line: rgb(9 9 11 / 0.09);
+	--line-strong: rgb(9 9 11 / 0.2);
+	--accent: #2563eb;
+	--accent-soft: rgb(37 99 235 / 0.08);
+	--pass: #15803d;
+	--fail: #b91c1c;
+	--stage: radial-gradient(60% 55% at 60% 45%, rgb(9 9 11 / 0.045), transparent 70%);
 }
 
 .dark {
-	--paper: #0b0d10;
-	--paper-2: #12151a;
-	--ink: #ede9e0;
-	--muted: #a4a8af;
-	--faint: #868b93;
-	--line: rgb(237 233 224 / 0.1);
-	--line-strong: rgb(237 233 224 / 0.22);
-	--accent: #f2b14c;
-	--accent-fill: #f2b14c;
-	--pass: #7fd69b;
-	--pass-fill: #7fd69b;
-	--fail: #f08a72;
-	--grain-opacity: 0.07;
+	--paper: #09090b;
+	--paper-2: #111113;
+	--ink: #fafafa;
+	--muted: #a1a1aa;
+	--faint: #8e8e98;
+	--line: rgb(250 250 250 / 0.08);
+	--line-strong: rgb(250 250 250 / 0.18);
+	--accent: #60a5fa;
+	--accent-soft: rgb(96 165 250 / 0.1);
+	--pass: #4ade80;
+	--fail: #f87171;
+	--stage: radial-gradient(60% 55% at 60% 45%, rgb(96 165 250 / 0.07), transparent 70%);
 }
 
 @theme inline {
-	--font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
-	--font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--font-display: "Newsreader", ui-serif, Georgia, "Times New Roman", serif;
+	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
 	--color-paper: var(--paper);
 	--color-paper-2: var(--paper-2);
@@ -47,12 +45,11 @@
 	--color-line: var(--line);
 	--color-line-strong: var(--line-strong);
 	--color-accent: var(--accent);
-	--color-accent-fill: var(--accent-fill);
+	--color-accent-soft: var(--accent-soft);
 	--color-pass: var(--pass);
-	--color-pass-fill: var(--pass-fill);
 	--color-fail: var(--fail);
 
-	--ease-orbit: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-orbit: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -73,8 +70,7 @@
 
 	body {
 		@apply bg-paper text-ink font-sans antialiased;
-		transition: background-color 0.4s ease, color 0.4s ease;
-		font-feature-settings: "ss01", "cv11";
+		transition: background-color 0.3s ease, color 0.3s ease;
 		overflow-x: clip;
 	}
 
@@ -89,8 +85,8 @@
 	}
 
 	::selection {
-		background: var(--accent-fill);
-		color: #121417;
+		background: var(--accent);
+		color: #fff;
 	}
 
 	:focus-visible {
@@ -107,6 +103,11 @@
 		transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 	}
 
+	button:not(:disabled),
+	[role="button"] {
+		cursor: pointer;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		html {
 			scroll-behavior: auto;
@@ -116,28 +117,32 @@
 
 @layer components {
 	.container-width {
-		@apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+		@apply mx-auto w-full max-w-[76rem] px-5 sm:px-8 lg:px-10;
 	}
 
 	.section-padding {
-		@apply py-20 md:py-28;
+		@apply py-24 md:py-32;
 	}
 
 	.eyebrow {
-		@apply font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted;
+		@apply text-[12px] font-medium uppercase tracking-[0.12em] text-muted;
 	}
 
 	.display {
-		@apply font-display font-normal tracking-[-0.02em];
+		@apply font-display font-normal tracking-[-0.022em];
+		font-optical-sizing: auto;
 	}
 
+	.numeral {
+		font-variant-numeric: lining-nums tabular-nums;
+	}
 
 	.link-underline {
 		background-image: linear-gradient(currentColor, currentColor);
 		background-size: 0% 1px;
 		background-position: 0 100%;
 		background-repeat: no-repeat;
-		transition: background-size 0.45s var(--ease-orbit), color 0.2s ease;
+		transition: background-size 0.4s var(--ease-orbit), color 0.2s ease;
 	}
 
 	.link-underline:hover,
@@ -146,78 +151,23 @@
 	}
 
 	.chip {
-		@apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 font-mono text-[11px] leading-5 text-muted;
+		@apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-[12px] leading-5 text-muted;
 	}
 
-}
-
-.grain {
-	position: fixed;
-	inset: 0;
-	z-index: 60;
-	pointer-events: none;
-	opacity: var(--grain-opacity);
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-	mix-blend-mode: multiply;
-}
-
-.dark .grain {
-	mix-blend-mode: screen;
-}
-
-.orbit-spin {
-	animation: orbit-spin 24s linear infinite;
-	transform-origin: center;
-}
-
-@keyframes orbit-spin {
-	to {
-		transform: rotate(360deg);
+	.btn-primary {
+		@apply inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[15px] font-medium text-paper hover:bg-ink/80;
 	}
-}
 
-.marquee {
-	display: flex;
-	width: max-content;
-	animation: marquee 38s linear infinite;
-}
-
-@keyframes marquee {
-	to {
-		transform: translate3d(-50%, 0, 0);
+	.btn-secondary {
+		@apply inline-flex h-12 items-center justify-center gap-2 rounded-full border border-line-strong px-6 text-[15px] font-medium text-ink hover:border-ink;
 	}
-}
 
-.marquee-mask {
-	mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.status-dot {
-	position: relative;
-	display: inline-flex;
-	width: 8px;
-	height: 8px;
-	border-radius: 9999px;
-	background: var(--pass-fill);
-}
-
-.status-dot::after {
-	content: "";
-	position: absolute;
-	inset: -4px;
-	border-radius: inherit;
-	border: 1px solid var(--pass-fill);
-	animation: status-ping 2.4s var(--ease-orbit) infinite;
-}
-
-@keyframes status-ping {
-	from {
-		transform: scale(0.5);
-		opacity: 1;
+	.stage {
+		background-image: var(--stage);
 	}
-	to {
-		transform: scale(1.6);
-		opacity: 0;
+
+	.stage-mask {
+		mask-image: radial-gradient(ellipse 72% 70% at 55% 50%, #000 55%, transparent 100%);
 	}
 }
 
@@ -238,12 +188,4 @@
 	background: var(--line-strong);
 	border-radius: 9999px;
 	border: 3px solid var(--paper);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.orbit-spin,
-	.marquee,
-	.status-dot::after {
-		animation: none;
-	}
 }

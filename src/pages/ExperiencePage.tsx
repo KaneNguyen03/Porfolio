@@ -24,7 +24,7 @@ const ExperiencePage = () => {
 
 			<div className="container-width">
 				<PageHeader eyebrow={t.experience.eyebrow} title={t.experience.title} subtitle={t.experience.subtitle}>
-					<p className="mt-6 font-mono text-[12px] tracking-wide text-ink">{t.experience.yearsCompaniesClients(years, companyCount, clientCount)}</p>
+					<p className="mt-6 text-[12px] tracking-[0.02em] text-ink">{t.experience.yearsCompaniesClients(years, companyCount, clientCount)}</p>
 				</PageHeader>
 
 				<div className="relative">
@@ -32,7 +32,7 @@ const ExperiencePage = () => {
 					<motion.span
 						aria-hidden="true"
 						style={{ scaleY: progress }}
-						className="absolute left-[7px] top-3 bottom-3 w-px origin-top bg-pass-fill md:left-[calc(25%+7px)]"
+						className="absolute left-[7px] top-3 bottom-3 w-px origin-top bg-accent md:left-[calc(25%+7px)]"
 					/>
 					<ol ref={listRef} className="space-y-16">
 						{workExperience.map((exp, i) => (
@@ -46,24 +46,24 @@ const ExperiencePage = () => {
 							>
 								<span
 									aria-hidden="true"
-									className={`absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2 border-paper md:left-[25%] ${i === 0 ? "bg-accent-fill" : "bg-ink"}`}
+									className={`absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2 border-paper md:left-[25%] ${i === 0 ? "bg-accent" : "bg-ink"}`}
 								/>
 								<div className="md:pr-8 md:text-right">
-									<p className="font-mono text-[11px] tracking-[0.14em] text-muted">{exp.period}</p>
+									<p className="text-[12px] tracking-[0.04em] text-muted">{exp.period}</p>
 									<p className="display mt-2 text-3xl">{exp.company}</p>
 								</div>
 								<div className="md:col-span-3 md:pl-10">
 									<h2 className="text-lg font-medium text-ink">{exp.position}</h2>
 									{exp.clients && exp.clients.length > 0 && (
 										<p className="mt-2 text-sm text-muted">
-											<span className="mr-1 font-mono text-[11px] uppercase tracking-[0.14em] text-faint">{t.experience.clientsLabel}</span>
+											<span className="mr-1 text-[12px] font-medium uppercase tracking-[0.1em] text-faint">{t.experience.clientsLabel}</span>
 											{exp.clients.join(", ")}
 										</p>
 									)}
 									{exp.highlights && exp.highlights.length > 0 && (
 										<ul className="mt-5 flex flex-wrap gap-2">
 											{exp.highlights.map((h, hi) => (
-												<li key={hi} className="rounded-full border border-pass-fill/50 px-3 py-1 font-mono text-[11px] text-pass">
+												<li key={hi} className="rounded-full border border-line px-3 py-1 text-[13px] text-ink">
 													{h}
 												</li>
 											))}

@@ -84,7 +84,7 @@ const ProjectsPage = () => {
 							onClick={() => setFilter(c)}
 							aria-pressed={filter === c}
 							className={cn(
-								"relative min-h-9 rounded-full border px-3.5 font-mono text-[11px] tracking-wide",
+								"relative min-h-9 rounded-full border px-3.5 text-[12px] tracking-[0.02em]",
 								filter === c ? "border-ink text-paper" : "border-line text-muted hover:border-line-strong hover:text-ink",
 							)}
 						>
@@ -125,7 +125,7 @@ const ProjectsPage = () => {
 									)}
 								</div>
 								<div className="flex flex-1 flex-col p-6 sm:p-7">
-									<p className="font-mono text-[11px] tracking-[0.16em] text-faint">
+									<p className="text-[12px] tracking-[0.04em] text-faint">
 										{String(projects.indexOf(project) + 1).padStart(2, "0")} · {project.period}
 									</p>
 									<h2 className={cn("display mt-3 leading-[1.05] text-ink", wide ? "text-[clamp(2rem,3.5vw,2.75rem)]" : "text-3xl")}>{title}</h2>
@@ -142,7 +142,7 @@ const ProjectsPage = () => {
 										<button
 											type="button"
 											onClick={() => setArchProject(project)}
-											className="inline-flex min-h-10 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-accent"
+											className="inline-flex min-h-10 items-center gap-2 text-[12px] font-medium uppercase tracking-[0.1em] text-ink hover:text-accent"
 										>
 											<Network size={14} />
 											{t.common.viewArchitecture}

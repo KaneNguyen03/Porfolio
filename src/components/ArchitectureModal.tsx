@@ -179,7 +179,7 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                             y1={y1}
                             x2={x2}
                             y2={y2}
-                            stroke="var(--accent-fill)"
+                            stroke="var(--accent)"
                             strokeWidth="1.5"
                             strokeOpacity="0.6"
                             strokeDasharray="4 3"
@@ -233,7 +233,7 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                   <ul className="space-y-2">
                     {project.responsibilities.slice(0, 4).map((r, i) => (
                       <li key={i} className="flex items-start gap-3 text-sm leading-relaxed text-ink/85">
-                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill" />
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                         {r}
                       </li>
                     ))}
@@ -246,7 +246,7 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                       href={project.liveDemo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper hover:bg-accent-fill hover:text-[#121417]"
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-paper hover:bg-ink/80"
                     >
                       {t.architectureModal.liveDemo}
                     </a>

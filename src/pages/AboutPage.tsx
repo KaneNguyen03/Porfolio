@@ -112,7 +112,7 @@ const AboutPage = () => {
 									transition={{ duration: 0.6, ease: EASING, delay: i * 0.05 }}
 									className="grid grid-cols-[7rem_1fr] items-baseline gap-4 border-b border-line py-5 sm:grid-cols-[10rem_1fr]"
 								>
-									<span className="font-mono text-[11px] tracking-wide text-muted">{a.period}</span>
+									<span className="text-[12px] tracking-[0.02em] text-muted">{a.period}</span>
 									<h3 className="display text-xl">{a.name}</h3>
 								</motion.li>
 							))}

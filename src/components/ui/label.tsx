@@ -9,7 +9,7 @@ interface LabelProps {
 }
 
 const Label = ({ htmlFor, children, className }: LabelProps) => (
-	<label htmlFor={htmlFor} className={cn("font-mono text-[11px] uppercase leading-none tracking-[0.14em] text-muted", className)}>
+	<label htmlFor={htmlFor} className={cn("text-[12px] font-medium uppercase leading-none tracking-[0.1em] text-muted", className)}>
 		{children}
 	</label>
 );

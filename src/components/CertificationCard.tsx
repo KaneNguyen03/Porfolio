@@ -20,21 +20,21 @@ const CertificationCard = memo(({ cert, className }: CertificationCardProps) => 
 			rel="noopener noreferrer"
 			className={cn(
 				"group relative flex h-full flex-col rounded-2xl border p-6 transition-[border-color,transform] duration-500 ease-orbit hover:-translate-y-1 sm:p-7",
-				featured ? "border-accent-fill/50 bg-paper-2" : "border-line bg-paper-2 hover:border-line-strong",
+				featured ? "border-accent/40 bg-paper-2" : "border-line bg-paper-2 hover:border-line-strong",
 				className,
 			)}
 		>
 			{featured && (
-				<span className="mb-4 inline-flex items-center gap-1.5 self-start rounded-full border border-accent-fill/60 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-					<span className="h-1.5 w-1.5 rounded-full bg-accent-fill" aria-hidden="true" />
+				<span className="mb-4 inline-flex items-center gap-1.5 self-start rounded-full border border-accent/40 px-2.5 py-0.5 text-[12px] font-medium uppercase tracking-[0.1em] text-accent">
+					<span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
 					{t.education.featured}
 				</span>
 			)}
 			<div className="flex items-center gap-3">
 				<span
 					className={cn(
-						"flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-medium",
-						featured ? "bg-accent-fill text-[#121417]" : "border border-line-strong text-ink",
+						"flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[12px] font-medium",
+						featured ? "bg-accent-soft text-accent" : "border border-line-strong text-ink",
 					)}
 					aria-hidden="true"
 				>
@@ -42,7 +42,7 @@ const CertificationCard = memo(({ cert, className }: CertificationCardProps) => 
 				</span>
 				<span className="min-w-0 flex-1">
 					<span className="block text-sm text-ink">{cert.issuer}</span>
-					<span className="block font-mono text-[11px] tracking-wide text-muted">
+					<span className="block text-[12px] tracking-[0.02em] text-muted">
 						{t.education.certTypes[cert.type]} · {cert.platform}
 					</span>
 				</span>
@@ -60,8 +60,8 @@ const CertificationCard = memo(({ cert, className }: CertificationCardProps) => 
 			</ul>
 
 			<div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4 text-sm">
-				<span className="font-mono text-[11px] tracking-wide text-muted">{cert.date}</span>
-				<span className="inline-flex items-center gap-1.5 text-pass">
+				<span className="text-[12px] tracking-[0.02em] text-muted">{cert.date}</span>
+				<span className="inline-flex items-center gap-1.5 text-accent">
 					<span className="link-underline">{t.education.verify}</span>
 					<ArrowUpRight size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 				</span>

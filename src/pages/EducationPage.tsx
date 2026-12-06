@@ -21,7 +21,7 @@ const SectionTitle = ({ id, title, subtitle, count }: SectionTitleProps) => (
 			<h2 id={id} className="display text-3xl md:text-4xl">
 				{title}
 			</h2>
-			{typeof count === "number" && <span className="font-mono text-[11px] tracking-wide text-faint">{String(count).padStart(2, "0")}</span>}
+			{typeof count === "number" && <span className="text-[12px] tracking-[0.02em] text-faint">{String(count).padStart(2, "0")}</span>}
 		</div>
 		<p className="mt-2 text-sm text-muted">{subtitle}</p>
 	</div>
@@ -46,7 +46,7 @@ const EducationPage = () => {
 					<dl className="mt-10 inline-grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-line">
 						{stats.map((stat) => (
 							<div key={stat.label} className="flex flex-col-reverse bg-paper px-5 py-4 sm:px-8">
-								<dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{stat.label}</dt>
+								<dt className="mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-muted">{stat.label}</dt>
 								<dd className="display text-3xl">
 									<CountUp value={stat.value} />
 								</dd>
@@ -67,14 +67,14 @@ const EducationPage = () => {
 								transition={{ duration: 0.7, ease: EASING, delay: i * 0.06 }}
 								className="grid gap-3 border-b border-line py-7 md:grid-cols-12 md:gap-6"
 							>
-								<p className="font-mono text-[11px] tracking-wide text-muted md:col-span-3">{edu.period}</p>
+								<p className="text-[12px] tracking-[0.02em] text-muted md:col-span-3">{edu.period}</p>
 								<div className="md:col-span-9">
-									<p className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent">{edu.institution}</p>
+									<p className="text-[12px] font-medium uppercase tracking-[0.1em] text-accent">{edu.institution}</p>
 									<h3 className="display mt-2 text-2xl">{edu.degree}</h3>
 									<div className="mt-3 flex flex-wrap gap-2">
 										{edu.inProgress && (
-											<span className="inline-flex items-center gap-2 rounded-full border border-accent-fill/50 px-2.5 py-0.5 font-mono text-[11px] text-accent">
-												<span className="h-1.5 w-1.5 rounded-full bg-accent-fill" aria-hidden="true" />
+											<span className="inline-flex items-center gap-2 rounded-full border border-accent/40 px-2.5 py-0.5 text-[12px] text-accent">
+												<span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
 												{t.education.inProgress}
 											</span>
 										)}
@@ -123,7 +123,7 @@ const EducationPage = () => {
 									transition={{ duration: 0.6, ease: EASING, delay: i * 0.05 }}
 									className="grid grid-cols-[7rem_1fr] items-baseline gap-4 border-b border-line py-5 sm:grid-cols-[10rem_1fr]"
 								>
-									<span className="font-mono text-[11px] tracking-wide text-muted">{award.period}</span>
+									<span className="text-[12px] tracking-[0.02em] text-muted">{award.period}</span>
 									<span className="display text-xl">{award.name}</span>
 								</motion.li>
 							))}

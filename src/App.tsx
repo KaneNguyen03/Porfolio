@@ -83,7 +83,7 @@ const AnimatedRoutes = memo(() => {
 						initial={{ scaleX: 0, opacity: 1 }}
 						animate={{ scaleX: 1, opacity: 0 }}
 						transition={{ scaleX: { duration: 0.6, ease: EASING }, opacity: { duration: 0.4, delay: 0.45 } }}
-						className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-px origin-left bg-accent-fill"
+						className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-px origin-left bg-accent"
 					/>
 				)}
 				<Suspense fallback={<div className="min-h-[70vh]" />}>
@@ -119,7 +119,6 @@ const AppLayout = memo(() => {
 				<AnimatedRoutes />
 			</main>
 			<Footer />
-			<div className="grain" aria-hidden="true" />
 		</div>
 	);
 });

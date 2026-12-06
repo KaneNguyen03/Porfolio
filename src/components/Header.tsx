@@ -2,7 +2,6 @@ import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { Menu, Moon, Sun } from "lucide-react";
 import { memo, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import logoImage from "../assets/logo.webp";
 import { useLanguage } from "../contexts/LanguageContext";
 import { useTheme } from "../contexts/ThemeContext";
 import { useTranslation } from "../i18n/useTranslation";
@@ -39,7 +38,7 @@ const LanguageToggle = memo(() => {
 					onClick={() => setLanguage(lang)}
 					aria-pressed={language === lang}
 					className={cn(
-						"relative min-h-8 rounded-full px-2.5 font-mono text-[11px] font-medium tracking-wider",
+						"relative min-h-8 rounded-full px-2.5 text-[12px] font-medium tracking-[0.02em]",
 						language === lang ? "text-paper" : "text-muted hover:text-ink",
 					)}
 				>
@@ -79,7 +78,7 @@ const MobileNav = memo(() => {
 									)
 								}
 							>
-								<span aria-hidden="true" className="font-mono text-[11px] text-faint">0{i}</span>
+								<span aria-hidden="true" className="text-[12px] text-faint">0{i}</span>
 								<span className="display text-3xl">{t.nav[item.key]}</span>
 							</NavLink>
 						))}
@@ -108,7 +107,7 @@ const DesktopNav = memo(() => {
 							{isActive && (
 								<motion.span
 									layoutId="nav-dot"
-									className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent-fill"
+									className="absolute bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-accent"
 									transition={{ type: "spring", stiffness: 380, damping: 30 }}
 								/>
 							)}
@@ -133,8 +132,8 @@ const Header = () => {
 			)}
 		>
 			<div className="container-width flex h-16 items-center justify-between gap-3">
-				<Link to="/" className="flex shrink-0 items-center" aria-label="Kane Nguyen — Home">
-					<img src={logoImage} alt="" className="h-7 w-auto max-w-none dark:invert" width={590} height={181} />
+				<Link to="/" className="flex min-h-11 shrink-0 items-center" aria-label="Kane Nguyen — Home">
+					<span className="display text-[1.375rem] leading-none tracking-[-0.01em]">Kane Nguyen</span>
 				</Link>
 				<DesktopNav />
 				<div className="flex items-center gap-1.5">

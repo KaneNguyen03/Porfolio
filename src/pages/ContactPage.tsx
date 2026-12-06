@@ -50,7 +50,7 @@ const SubmitButton = ({ t }: { t: Strings["contact"] }) => {
     <button
       type="submit"
       disabled={pending}
-      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper hover:bg-accent-fill hover:text-[#121417] disabled:pointer-events-none disabled:opacity-50"
+      className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-medium text-paper hover:bg-ink/80 disabled:pointer-events-none disabled:opacity-50"
     >
       {pending ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-paper/40 border-t-paper" aria-hidden="true" /> : <Send size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />}
       <span>{pending ? t.sending : t.sendMessage}</span>
@@ -114,7 +114,7 @@ const ContactPage = () => {
               <dl className="mt-4">
                 {contactRows.map((row) => (
                   <div key={row.label} className="border-b border-line py-4">
-                    <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">{row.label}</dt>
+                    <dt className="text-[12px] font-medium uppercase tracking-[0.1em] text-faint">{row.label}</dt>
                     <dd className="display mt-1 break-words text-xl">
                       {row.href ? <a href={row.href} className="link-underline">{row.info}</a> : row.info}
                     </dd>
@@ -129,7 +129,7 @@ const ContactPage = () => {
                 {references.map((ref) => (
                   <li key={ref.email} className="border-b border-line py-4">
                     <p className="display text-xl">{ref.name}</p>
-                    <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{ref.position}</p>
+                    <p className="mt-0.5 text-[12px] font-medium uppercase tracking-[0.1em] text-muted">{ref.position}</p>
                     <a href={`mailto:${ref.email}`} className="link-underline mt-2 inline-block break-all text-sm text-accent">
                       {ref.email}
                     </a>

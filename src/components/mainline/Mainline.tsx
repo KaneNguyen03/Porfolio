@@ -2,11 +2,8 @@ import { type MotionValue, useMotionValueEvent } from "framer-motion";
 import { memo, useEffect, useRef, useState } from "react";
 import { useTheme } from "../../contexts/ThemeContext";
 import { cn } from "../../lib/utils";
-import type { OrreryHandle } from "./orreryScene";
-import OrreryPoster from "./OrreryPoster";
-import type { OrreryKind } from "./types";
-
-const KINDS: OrreryKind[] = ["brief", "builders", "reviewer", "gate"];
+import type { MainlineHandle } from "./mainlineScene";
+import MainlinePoster from "./MainlinePoster";
 
 function canRunScene(): boolean {
 	const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
@@ -52,27 +49,22 @@ function whenIdleAfterLoad(cb: () => void): () => void {
 	};
 }
 
-interface OrreryProps {
-	labels: Record<OrreryKind, string>;
-	highlight: OrreryKind | null;
+interface MainlineProps {
 	paused: boolean;
 	progress: MotionValue<number>;
-	briefSignal: number;
 	onLiveChange: (live: boolean) => void;
 	className?: string;
 }
 
-const Orrery = memo(({ labels, highlight, paused, progress, briefSignal, onLiveChange, className }: OrreryProps) => {
+const Mainline = memo(({ paused, progress, onLiveChange, className }: MainlineProps) => {
 	const { theme } = useTheme();
 	const reduceMotion = usePrefersReducedMotion();
 	const containerRef = useRef<HTMLDivElement>(null);
 	const canvasRef = useRef<HTMLCanvasElement>(null);
-	const labelRefs = useRef<Partial<Record<OrreryKind, HTMLSpanElement | null>>>({});
-	const leaderRefs = useRef<Partial<Record<OrreryKind, SVGLineElement | null>>>({});
-	const handleRef = useRef<OrreryHandle | null>(null);
-	const latest = useRef({ theme, highlight, paused, onLiveChange });
+	const handleRef = useRef<MainlineHandle | null>(null);
+	const latest = useRef({ theme, paused, onLiveChange });
 	useEffect(() => {
-		latest.current = { theme, highlight, paused, onLiveChange };
+		latest.current = { theme, paused, onLiveChange };
 	});
 	const [live, setLive] = useState(false);
 	const [canvasKey, setCanvasKey] = useState(0);
@@ -82,16 +74,8 @@ const Orrery = memo(({ labels, highlight, paused, progress, briefSignal, onLiveC
 	}, [theme]);
 
 	useEffect(() => {
-		handleRef.current?.setHighlight(highlight);
-	}, [highlight]);
-
-	useEffect(() => {
 		handleRef.current?.setPaused(paused);
 	}, [paused]);
-
-	useEffect(() => {
-		if (briefSignal > 0) handleRef.current?.sendBrief();
-	}, [briefSignal]);
 
 	useEffect(() => {
 		latest.current.onLiveChange(live);
@@ -109,23 +93,20 @@ const Orrery = memo(({ labels, highlight, paused, progress, briefSignal, onLiveC
 			setCanvasKey((k) => k + 1);
 		};
 		const cancelSchedule = whenIdleAfterLoad(() => {
-			import("./orreryScene")
-				.then(({ createOrrery }) => {
+			import("./mainlineScene")
+				.then(({ createMainline }) => {
 					const canvas = canvasRef.current;
 					const container = containerRef.current;
 					if (cancelled || !canvas || !container) return;
-					const handle = createOrrery({
+					const handle = createMainline({
 						canvas,
 						container,
-						labels: labelRefs.current,
-						leaders: leaderRefs.current,
 						theme: latest.current.theme,
 						compact: window.matchMedia("(max-width: 767px), (pointer: coarse)").matches,
 						onContextLost: teardown,
 					});
 					if (!handle) return;
 					handle.setScroll(progress.get());
-					handle.setHighlight(latest.current.highlight);
 					handle.setPaused(latest.current.paused);
 					handleRef.current = handle;
 					setLive(true);
@@ -140,59 +121,19 @@ const Orrery = memo(({ labels, highlight, paused, progress, briefSignal, onLiveC
 	}, [reduceMotion, progress]);
 
 	return (
-		<div
-			ref={containerRef}
-			aria-hidden="true"
-			className={cn("relative overflow-hidden", live && "cursor-crosshair", className)}
-			onClick={live ? () => handleRef.current?.sendBrief() : undefined}
-		>
-			<OrreryPoster
-				labels={labels}
-				className={cn(
-					"absolute inset-0 h-full w-full transition-opacity duration-700 ease-orbit",
-					live ? "opacity-0" : "opacity-100",
-				)}
+		<div ref={containerRef} aria-hidden="true" className={cn("relative overflow-hidden", className)}>
+			<MainlinePoster
+				className={cn("absolute inset-0 h-full w-full transition-opacity duration-700 ease-orbit", live ? "opacity-0" : "opacity-100")}
 			/>
 			<canvas
 				key={canvasKey}
 				ref={canvasRef}
-				className={cn(
-					"absolute inset-0 h-full w-full transition-opacity duration-1000 ease-orbit",
-					live ? "opacity-100" : "opacity-0",
-				)}
+				className={cn("absolute inset-0 h-full w-full transition-opacity duration-1000 ease-orbit", live ? "opacity-100" : "opacity-0")}
 			/>
-			<svg className={cn("pointer-events-none absolute inset-0 h-full w-full", live ? "max-md:hidden" : "hidden")}>
-				{KINDS.map((kind) => (
-					<line
-						key={kind}
-						ref={(el) => {
-							leaderRefs.current[kind] = el;
-						}}
-						stroke="var(--muted)"
-						strokeOpacity="0.45"
-						strokeDasharray="2 3"
-					/>
-				))}
-			</svg>
-			{KINDS.map((kind) => (
-				<span
-					key={kind}
-					data-orrery-label={kind}
-					ref={(el) => {
-						labelRefs.current[kind] = el;
-					}}
-					className={cn(
-						"pointer-events-none absolute left-0 top-0 whitespace-nowrap font-mono text-[10px] uppercase leading-4 tracking-[0.18em] text-muted will-change-transform",
-						live ? "hidden md:block" : "hidden",
-					)}
-				>
-					{labels[kind]}
-				</span>
-			))}
 		</div>
 	);
 });
 
-Orrery.displayName = "Orrery";
+Mainline.displayName = "Mainline";
 
-export default Orrery;
+export default Mainline;

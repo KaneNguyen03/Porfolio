@@ -30,7 +30,7 @@ const Footer = () => {
 						<dl className="mt-6 space-y-4">
 							{contactRows.map((row) => (
 								<div key={row.label}>
-									<dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-faint">{row.label}</dt>
+									<dt className="text-[12px] font-medium uppercase tracking-[0.1em] text-faint">{row.label}</dt>
 									<dd className="mt-1">
 										{row.href ? (
 											<a href={row.href} className="link-underline text-ink">
@@ -86,7 +86,7 @@ const Footer = () => {
 					</text>
 				</svg>
 
-				<div className="mt-8 flex flex-col gap-2 border-t border-line pt-6 font-mono text-[11px] tracking-wide text-faint sm:flex-row sm:items-center sm:justify-between">
+				<div className="mt-8 flex flex-col gap-2 border-t border-line pt-6 text-[12px] tracking-[0.02em] text-faint sm:flex-row sm:items-center sm:justify-between">
 					<p>
 						&copy; {new Date().getFullYear()} {personalInfo.name}. {t.footer.allRightsReserved}
 					</p>
