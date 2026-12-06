@@ -10,4 +10,4 @@
 
 ## Notes
 - Targets three.js r186. The portfolio redesign (PR #5) uses three ^0.187 with `WebGLRenderer`.
-- Installed 10 of the pack's 13 skills. `threejs-loaders`, `threejs-asset-pipeline` and `threejs-react-three-fiber` were left out because the portfolio uses vanilla three.js with no glTF and no React Three Fiber. "See Also" links to those three skills point nowhere.
+- Installed 10 of the pack's 13 skills. `threejs-loaders`, `threejs-asset-pipeline` and `threejs-react-three-fiber` were left out because the portfolio uses vanilla three.js with no glTF and no React Three Fiber. Mentions of those three skills point nowhere: the "See Also" lists and in-body notes such as "See threejs-loaders" in `threejs-fundamentals`. No included skill replaces them; use the three.js docs for loaders, the asset pipeline and React Three Fiber.
