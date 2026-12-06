@@ -132,6 +132,12 @@
 		text-wrap: pretty;
 	}
 
+	button:not(:disabled),
+	[role="button"],
+	select {
+		cursor: pointer;
+	}
+
 	::selection {
 		background: var(--accent-fill);
 		color: var(--on-accent);
