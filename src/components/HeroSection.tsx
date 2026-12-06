@@ -126,7 +126,7 @@ const HeroSection = memo(() => {
 					</motion.p>
 					<motion.p
 						{...rise(0.26)}
-						className="mt-3 max-w-2xl text-base leading-relaxed text-muted"
+						className="mt-3 hidden max-w-2xl text-base leading-relaxed text-muted sm:block"
 					>
 						{t.home.heroSub}
 					</motion.p>
