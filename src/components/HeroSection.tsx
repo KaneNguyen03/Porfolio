@@ -24,8 +24,8 @@ import StackScene from "./stack/StackScene";
 import { STACK_LAYERS, type StackLayer } from "./stack/types";
 
 const rise = (delay: number) => ({
-	initial: { opacity: 0, y: 16 },
-	animate: { opacity: 1, y: 0 },
+	initial: { y: 12 },
+	animate: { y: 0 },
 	transition: { duration: 0.7, ease: EASING, delay },
 });
 
@@ -314,7 +314,7 @@ const HeroSection = memo(() => {
 							</p>
 						</div>
 						<p className="border-t border-line px-4 py-3 text-[13px] leading-snug text-muted">
-							{t.home.stackHint}
+							{live ? t.home.stackHint : t.home.stackHintStatic}
 						</p>
 					</div>
 				</motion.div>

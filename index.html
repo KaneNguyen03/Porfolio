@@ -17,7 +17,8 @@
     <meta property="og:site_name" content="Kane Nguyen Portfolio">
     <meta property="og:title" content="Kha (Kane) Nguyen — Senior Fullstack Engineer, AI-driven">
     <meta property="og:description" content="Senior Fullstack Engineer, AI-driven: React, Node.js, GraphQL, PostgreSQL and AWS. Ho Chi Minh City and remote.">
-    <meta property="og:image" content="/og-image.jpg">
+    <meta property="og:image" content="https://kanenguyen.com/og-image.jpg">
+    <meta property="og:url" content="https://kanenguyen.com/">
     <meta property="og:image:alt" content="Kha (Kane) Nguyen — Senior Fullstack Engineer, AI-driven, AWS Certified Solutions Architect">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -28,7 +29,7 @@
     <meta name="twitter:site" content="@KaneNguyen03">
     <meta name="twitter:title" content="Kha (Kane) Nguyen — Senior Fullstack Engineer, AI-driven">
     <meta name="twitter:description" content="Senior Fullstack Engineer, AI-driven: React, Node.js, GraphQL, PostgreSQL and AWS.">
-    <meta name="twitter:image" content="/og-image.jpg">
+    <meta name="twitter:image" content="https://kanenguyen.com/og-image.jpg">
     
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020617'/%3E%3Cpath d='M32 40 12 30l20-10 20 10z' fill='none' stroke='%2338BDF8' stroke-width='3' stroke-linejoin='round' transform='translate(0 10)'/%3E%3Cpath d='M32 40 12 30l20-10 20 10z' fill='none' stroke='%23A78BFA' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 40 12 30l20-10 20 10z' fill='%230F172A' stroke='%234ADE80' stroke-width='3' stroke-linejoin='round' transform='translate(0 -10)'/%3E%3C/svg%3E">
     <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020617'/%3E%3Cpath d='M32 40 12 30l20-10 20 10z' fill='none' stroke='%2338BDF8' stroke-width='3' stroke-linejoin='round' transform='translate(0 10)'/%3E%3Cpath d='M32 40 12 30l20-10 20 10z' fill='none' stroke='%23A78BFA' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M32 40 12 30l20-10 20 10z' fill='%230F172A' stroke='%234ADE80' stroke-width='3' stroke-linejoin='round' transform='translate(0 -10)'/%3E%3C/svg%3E">
@@ -56,15 +57,33 @@
     <style>
       html { background: #F8FAFC; }
       html.dark { background: #020617; }
-      .boot { min-height: 100vh; display: grid; place-items: center; }
-      .boot-stack { width: 36px; height: 36px; border: 2px solid #22C55E; border-radius: 6px; transform: scaleY(.6) rotate(45deg); animation: boot-pulse 1.2s ease-in-out infinite; }
-      @keyframes boot-pulse { 50% { opacity: .35; } }
-      @media (prefers-reduced-motion: reduce) { .boot-stack { animation: none; } }
+      .boot { box-sizing: border-box; max-width: 72rem; margin: 0 auto; padding: 7.5rem 1rem 4rem; color: #0F172A; font: 400 1.125rem/1.65 "IBM Plex Sans", "IBM Plex Sans Fallback", system-ui, sans-serif; }
+      html.dark .boot { color: #F8FAFC; }
+      .boot h1 { margin: 1.5rem 0 0; font: 600 clamp(2.75rem, 7.2vw, 5.5rem)/0.95 "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif; letter-spacing: -0.035em; }
+      .boot h1 span { display: block; margin-top: 1rem; font-size: clamp(1.6rem, 2.5vw, 2.1rem); font-weight: 500; line-height: 1.1; color: #15803D; }
+      html.dark .boot h1 span { color: #4ADE80; }
+      .boot p, .boot ul { max-width: 42rem; }
+      .boot-k { font: 500 0.75rem/1.5 "JetBrains Mono", ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #15803D; }
+      html.dark .boot-k { color: #4ADE80; }
+      .boot a { color: inherit; }
+      @media (min-width: 640px) { .boot { padding-left: 1.5rem; padding-right: 1.5rem; } }
+      @media (min-width: 1024px) { .boot { padding-left: 2rem; padding-right: 2rem; } }
     </style>
   </head>
   <body>
     <div id="root">
-      <div class="boot" role="status" aria-label="Loading"><span class="boot-stack"></span></div>
+      <main class="boot">
+        <p class="boot-k">Open to senior fullstack roles · Ho Chi Minh City · Remote, GMT+7</p>
+        <h1>Kha (Kane) Nguyen <span>Senior Fullstack Engineer, AI-driven</span></h1>
+        <p>I own product features end to end: React front ends, Node.js and GraphQL services, PostgreSQL pipelines on AWS. Three years of production fintech and SaaS, most recently on Bizzi's e-invoice platform.</p>
+        <ul>
+          <li>Cut report exports on 1M+ record datasets from 45 minutes to 5 with database streaming (Bizzi).</li>
+          <li>Maintained and scaled an AP platform that processes 4M+ e-invoices a month.</li>
+          <li>AWS Certified Solutions Architect – Associate.</li>
+        </ul>
+        <p>Selected work: B-eInvoice (AP automation at Bizzi), Neon Arcade (Rust + WebAssembly), Moon Rabbit Tea Garden (Unity), Poke Life v2.</p>
+        <p><a href="mailto:nguyenxuankha5371@gmail.com">nguyenxuankha5371@gmail.com</a> · <a href="https://github.com/KaneNguyen03">GitHub</a> · <a href="https://www.linkedin.com/in/kha-nguyen-29732a209">LinkedIn</a></p>
+      </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

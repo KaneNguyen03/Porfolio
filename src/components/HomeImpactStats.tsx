@@ -1,25 +1,21 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Pause, Play } from "lucide-react";
-import { memo, useState } from "react";
+import { ArrowRight } from "lucide-react";
+import { memo } from "react";
 import { Link } from "react-router-dom";
 import { usePortfolioData } from "../data/portfolio";
 import { useTranslation } from "../i18n/useTranslation";
 import { EASING } from "../lib/motion";
+import { cn } from "../lib/utils";
 import SectionHeading from "./SectionHeading";
+
+const SPANS = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-3", "lg:col-span-3"];
 
 const HomeImpactStats = memo(() => {
 	const { workExperience } = usePortfolioData();
 	const { t } = useTranslation();
-	const latest = workExperience[0];
-	const highlights = latest?.highlights ?? [];
-	const [paused, setPaused] = useState(false);
-
-	if (!latest || highlights.length === 0) return null;
-
-	const roles = workExperience.map((exp) => `${exp.company} — ${exp.position}`);
 
 	return (
-		<section className="section-padding pt-0" aria-labelledby="record-title">
+		<section className="section-padding pt-8 md:pt-12" aria-labelledby="record-title">
 			<div className="container-width">
 				<SectionHeading
 					id="record-title"
@@ -34,60 +30,41 @@ const HomeImpactStats = memo(() => {
 					}
 				/>
 
-				<div className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
-					{highlights.map((h, i) => (
-						<motion.div
-							key={i}
+				<ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+					{t.home.impact.map((item, i) => (
+						<motion.li
+							key={item.value}
 							initial={{ opacity: 0, y: 20 }}
 							whileInView={{ opacity: 1, y: 0 }}
 							viewport={{ once: true, margin: "-10% 0px" }}
-							transition={{ duration: 0.8, ease: EASING, delay: i * 0.08 }}
-							className="bg-paper p-7 sm:p-8"
+							transition={{ duration: 0.7, ease: EASING, delay: i * 0.06 }}
+							className={cn("surface flex flex-col justify-between gap-8 p-6 sm:p-8", SPANS[i], i === 0 && "sm:col-span-2")}
 						>
-							<p className="font-mono text-[11px] tracking-[0.18em] text-pass">0{i + 1}</p>
-							<p className="display mt-6 text-[clamp(1.75rem,3.2vw,2.5rem)] leading-[1.08]">{h}</p>
-						</motion.div>
+							<p
+								className={cn(
+									"display leading-none",
+									i === 0 ? "text-[clamp(3rem,7vw,5.5rem)] text-accent" : "text-[clamp(2.25rem,4vw,3.25rem)] text-ink",
+								)}
+							>
+								{item.value}
+							</p>
+							<div>
+								<p className="max-w-xl text-base leading-relaxed text-ink/85">{item.label}</p>
+								<p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{item.source}</p>
+							</div>
+						</motion.li>
 					))}
-				</div>
+				</ul>
 
-				<div className="mt-6 flex flex-col gap-2 text-sm text-muted sm:flex-row sm:items-baseline sm:justify-between">
-					<p>
-						<span className="text-ink">{latest.company}</span> · {latest.period}
-					</p>
-					{latest.clients && latest.clients.length > 0 && (
-						<p>
-							<span className="mr-1">{t.experience.clientsLabel}</span>
-							{latest.clients.join(", ")}
-						</p>
-					)}
-				</div>
-			</div>
-
-			<div className="marquee-mask group/marquee mt-16 overflow-hidden border-y border-line py-6" aria-hidden="true">
-				<div className="marquee group-hover/marquee:[animation-play-state:paused]" style={paused ? { animationPlayState: "paused" } : undefined}>
-					{[0, 1].map((copy) => (
-						<div key={copy} className="flex shrink-0 items-center">
-							{roles.map((role) => (
-								<span key={role} className="display flex items-center whitespace-nowrap px-8 text-2xl text-muted md:text-3xl">
-									{role}
-									<span className="ml-16 inline-block h-2 w-2 rounded-full border border-line-strong" />
-								</span>
-							))}
-						</div>
+				<ol className="mt-12 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+					{workExperience.map((exp) => (
+						<li key={exp.company} className="border-b border-line py-5 pr-6 lg:border-b-0">
+							<p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{exp.period}</p>
+							<p className="display mt-2 text-xl text-ink">{exp.company}</p>
+							<p className="mt-1 text-sm text-muted">{exp.position}</p>
+						</li>
 					))}
-				</div>
-			</div>
-			<div className="container-width mt-3 flex justify-end">
-				<button
-					type="button"
-					aria-pressed={paused}
-					onClick={() => setPaused((p) => !p)}
-					className="inline-flex min-h-9 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted hover:text-ink motion-reduce:hidden"
-				>
-					{paused ? <Play size={12} aria-hidden="true" /> : <Pause size={12} aria-hidden="true" />}
-					{paused ? t.home.playMotion : t.home.pauseMotion}
-					<span className="sr-only"> {t.home.motionTargetRoles}</span>
-				</button>
+				</ol>
 			</div>
 		</section>
 	);

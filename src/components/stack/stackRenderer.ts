@@ -336,6 +336,20 @@ export function createStack(options: StackOptions): StackHandle | null {
 	packetPoints.frustumCulled = false;
 	rig.add(packetPoints);
 
+	const TRAIL = 5;
+	const heroGeo = track(new BufferGeometry());
+	const heroPos = new Float32Array(TRAIL * 3);
+	const heroCol = new Float32Array(TRAIL * 3);
+	heroGeo.setAttribute("position", new BufferAttribute(heroPos, 3));
+	heroGeo.setAttribute("color", new BufferAttribute(heroCol, 3));
+	const heroMat = track(
+		new PointsMaterial({ size: 1.15, map: packetTex, vertexColors: true, transparent: true, depthWrite: false, depthTest: false, sizeAttenuation: true }),
+	);
+	const heroPoints = new Points(heroGeo, heroMat);
+	heroPoints.frustumCulled = false;
+	heroPoints.renderOrder = 2;
+	rig.add(heroPoints);
+
 	const ringMat = track(new MeshBasicMaterial({ transparent: true, depthWrite: false, opacity: 0 }));
 	const ring = new Mesh(track(new RingGeometry(0.92, 1, 64)), ringMat);
 	ring.rotation.x = -Math.PI / 2;
@@ -373,6 +387,8 @@ export function createStack(options: StackOptions): StackHandle | null {
 		gridMat.uniforms.uOpacity.value = palette.gridOpacity;
 		packetMat.blending = palette.glowBlend;
 		packetMat.needsUpdate = true;
+		heroMat.blending = palette.glowBlend;
+		heroMat.needsUpdate = true;
 		requestColor.set(palette.request);
 		responseColor.set(palette.response);
 		heroColor.set(palette.hero);
@@ -443,6 +459,7 @@ export function createStack(options: StackOptions): StackHandle | null {
 		const top = layerY(0) + 0.75;
 		const bottom = layerY(3) - 0.35;
 		let n = 0;
+		let h = 0;
 		for (const p of packets) {
 			if (!p.active) continue;
 			p.t += p.speed * dt;
@@ -461,12 +478,26 @@ export function createStack(options: StackOptions): StackHandle | null {
 			const e = p.hero ? p.t * p.t * (3 - 2 * p.t) : p.t;
 			const y = p.down ? top + (bottom - top) * e : bottom + (top - bottom) * e;
 			const [lx, lz] = LANES[p.lane];
-			packetPos.set([lx, y, lz], n * 3);
-			const c = p.hero ? heroColor : p.down ? requestColor : responseColor;
-			packetCol.set([c.r, c.g, c.b], n * 3);
 			flashCrossings(p, y);
+			if (p.hero && h === 0) {
+				const dir = p.down ? -1 : 1;
+				for (let k = 0; k < TRAIL; k++) {
+					const fade = 1 - k / TRAIL;
+					const c = k === 0 ? heroColor : requestColor;
+					heroPos.set([lx, y - dir * k * 0.16, lz], k * 3);
+					heroCol.set([c.r * fade, c.g * fade, c.b * fade], k * 3);
+				}
+				h = TRAIL;
+				continue;
+			}
+			packetPos.set([lx, y, lz], n * 3);
+			const c = p.down ? requestColor : responseColor;
+			packetCol.set([c.r, c.g, c.b], n * 3);
 			n++;
 		}
+		heroGeo.setDrawRange(0, h);
+		heroGeo.attributes.position.needsUpdate = true;
+		heroGeo.attributes.color.needsUpdate = true;
 		packetGeo.setDrawRange(0, n);
 		packetGeo.attributes.position.needsUpdate = true;
 		packetGeo.attributes.color.needsUpdate = true;
@@ -500,16 +531,18 @@ export function createStack(options: StackOptions): StackHandle | null {
 	};
 
 	const anchor = new Vector3();
+	const labelWidth: Partial<Record<StackLayer, number>> = {};
 	const updateLabels = () => {
 		slabs.forEach((s) => {
 			const el = labels[s.layer];
 			if (!el) return;
+			const lw = labelWidth[s.layer] || (labelWidth[s.layer] = el.offsetWidth);
 			anchor.set(SLAB / 2 + 0.12, 0, -SLAB / 2);
 			s.group.localToWorld(anchor);
 			anchor.project(camera);
 			const x = (anchor.x * 0.5 + 0.5) * width;
 			const y = (-anchor.y * 0.5 + 0.5) * height;
-			el.style.transform = `translate3d(${(x + 10).toFixed(1)}px, ${(y - 8).toFixed(1)}px, 0)`;
+			el.style.transform = `translate3d(${Math.min(x + 10, width - lw - 10).toFixed(1)}px, ${(y - 8).toFixed(1)}px, 0)`;
 			el.style.opacity = String(1 - s.dim * 0.55);
 		});
 	};
@@ -525,6 +558,7 @@ export function createStack(options: StackOptions): StackHandle | null {
 		height = Math.max(1, rect.height);
 		renderer.setSize(width, height, false);
 		placeCamera();
+		for (const layer of STACK_LAYERS) labelWidth[layer] = labels[layer]?.offsetWidth ?? 0;
 	};
 
 	const raycaster = new Raycaster();

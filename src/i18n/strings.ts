@@ -56,12 +56,13 @@ export interface Strings {
 		heroProof: Array<{ value: string; label: string }>;
 		stackTitle: string;
 		stackHint: string;
+		stackHintStatic: string;
 		stackLayers: Record<StackLayer, { label: string; tech: string; proof: string }>;
 		sendRequest: string;
 		pauseMotion: string;
 		playMotion: string;
 		motionTargetStack: string;
-		motionTargetRoles: string;
+		impact: Array<{ value: string; label: string; source: string }>;
 		shipEyebrow: string;
 		shipTitle: string;
 		shipSubtitle: string;
@@ -238,9 +239,9 @@ export const strings: Record<Language, Strings> = {
 			credentialsTitle: "Certifications",
 			credentialsSubtitle: "AWS Certified Solutions Architect plus verified specializations from Coursera partner universities",
 			viewAllCredentials: "View All Credentials",
-			ctaEyebrow: "Open to senior & fullstack roles",
+			ctaEyebrow: "Open to senior fullstack roles",
 			ctaTitle: "Let's build something that ships",
-			ctaBody: "I'm available for fullstack and backend roles, remote or in Ho Chi Minh City. If you're hiring or want to talk architecture, my inbox is open.",
+			ctaBody: "I'm available for senior fullstack roles, remote or in Ho Chi Minh City. If you're hiring or want to talk architecture, my inbox is open.",
 			ctaPrimary: "Get in touch",
 			ctaSecondary: "Email me",
 			heroStatus: "Open to senior fullstack roles",
@@ -255,6 +256,7 @@ export const strings: Record<Language, Strings> = {
 			],
 			stackTitle: "Explore the stack",
 			stackHint: "Drag to turn it. Pick a layer to see what I shipped there, or send a request through it.",
+			stackHintStatic: "Pick a layer to see what I shipped there.",
 			stackLayers: {
 				interface: {
 					label: "Interface",
@@ -281,7 +283,28 @@ export const strings: Record<Language, Strings> = {
 			pauseMotion: "Pause",
 			playMotion: "Play",
 			motionTargetStack: "the stack animation",
-			motionTargetRoles: "the scrolling list of roles",
+			impact: [
+				{
+					value: "45 → 5 min",
+					label: "Report exports on 1M+ record datasets after I refactored the Report Service with database streaming and async chunked processing.",
+					source: "Bizzi · Report Service",
+				},
+				{
+					value: "4M+ / mo",
+					label: "E-invoices through the AP platform I maintained and scaled for Masan Consumer, WinMart, GS25 and KingFoodMart.",
+					source: "Bizzi · B-eInvoice",
+				},
+				{
+					value: "< 50 ms",
+					label: "Interaction latency in the React 18 + Canvas annotation workspace I built for high-resolution blueprints.",
+					source: "Axpara · Project Claritas",
+				},
+				{
+					value: "+30%",
+					label: "On-site engineer productivity once the manual defect-cataloguing bottleneck was gone.",
+					source: "Axpara · Project Claritas",
+				},
+			],
 			shipEyebrow: "How I work",
 			shipTitle: "AI-driven delivery",
 			shipSubtitle: "Every change goes around the same loop. Moon Rabbit Tea Garden and Neon Arcade were both built this way.",
@@ -500,9 +523,9 @@ export const strings: Record<Language, Strings> = {
 			credentialsTitle: "Chứng Chỉ",
 			credentialsSubtitle: "AWS Certified Solutions Architect cùng các specialization đã xác thực từ các đại học đối tác Coursera",
 			viewAllCredentials: "Xem Tất Cả Chứng Chỉ",
-			ctaEyebrow: "Sẵn sàng cho vị trí senior & fullstack",
+			ctaEyebrow: "Sẵn sàng cho vị trí senior fullstack",
 			ctaTitle: "Cùng xây dựng sản phẩm thực sự ra mắt",
-			ctaBody: "Tôi đang mở cho các vị trí fullstack và backend, remote hoặc tại TP. Hồ Chí Minh. Nếu bạn đang tuyển dụng hoặc muốn trao đổi về kiến trúc, hãy liên hệ.",
+			ctaBody: "Tôi đang mở cho các vị trí senior fullstack, remote hoặc tại TP. Hồ Chí Minh. Nếu bạn đang tuyển dụng hoặc muốn trao đổi về kiến trúc, hãy liên hệ.",
 			ctaPrimary: "Liên hệ ngay",
 			ctaSecondary: "Gửi email",
 			heroStatus: "Sẵn sàng cho vị trí senior fullstack",
@@ -517,6 +540,7 @@ export const strings: Record<Language, Strings> = {
 			],
 			stackTitle: "Khám phá stack",
 			stackHint: "Kéo để xoay. Chọn một tầng để xem tôi đã làm gì ở đó, hoặc gửi một request đi qua stack.",
+			stackHintStatic: "Chọn một tầng để xem tôi đã làm gì ở đó.",
 			stackLayers: {
 				interface: {
 					label: "Giao diện",
@@ -543,7 +567,28 @@ export const strings: Record<Language, Strings> = {
 			pauseMotion: "Tạm dừng",
 			playMotion: "Chạy tiếp",
 			motionTargetStack: "chuyển động của stack",
-			motionTargetRoles: "dải vai trò đang chạy",
+			impact: [
+				{
+					value: "45 → 5 phút",
+					label: "Thời gian xuất báo cáo trên tập dữ liệu 1M+ bản ghi sau khi tôi refactor Report Service bằng database streaming và xử lý chunk bất đồng bộ.",
+					source: "Bizzi · Report Service",
+				},
+				{
+					value: "4M+ / tháng",
+					label: "Hóa đơn điện tử đi qua nền tảng AP tôi bảo trì và mở rộng cho Masan Consumer, WinMart, GS25 và KingFoodMart.",
+					source: "Bizzi · B-eInvoice",
+				},
+				{
+					value: "< 50 ms",
+					label: "Độ trễ tương tác của workspace chú thích React 18 + Canvas tôi xây cho bản vẽ độ phân giải cao.",
+					source: "Axpara · Project Claritas",
+				},
+				{
+					value: "+30%",
+					label: "Năng suất kỹ sư hiện trường sau khi bỏ được khâu lập danh mục lỗi thủ công.",
+					source: "Axpara · Project Claritas",
+				},
+			],
 			shipEyebrow: "Cách tôi làm việc",
 			shipTitle: "Làm sản phẩm theo hướng AI",
 			shipSubtitle: "Mọi thay đổi đều đi qua cùng một vòng lặp. Moon Rabbit Tea Garden và Neon Arcade đều được làm theo cách này.",

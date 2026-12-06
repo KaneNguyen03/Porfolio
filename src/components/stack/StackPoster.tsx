@@ -41,7 +41,7 @@ const StackPoster = memo(({ labels, active, className }: StackPosterProps) => (
 						strokeOpacity="0.4"
 						strokeDasharray="3 4"
 					/>
-					<text x={lx + 8} y={ly + 4} fontFamily="var(--font-mono)" fontSize="13" letterSpacing="1.6" fill="var(--muted)" className="max-md:hidden">
+					<text x={lx + 8} y={ly + 5} fontFamily="var(--font-mono)" fontSize="17" letterSpacing="1.6" fill="var(--muted)" className="max-md:hidden">
 						{`0${i + 1}  ${labels[layer].toUpperCase()}`}
 					</text>
 				</g>
