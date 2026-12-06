@@ -19,13 +19,13 @@ export interface Strings {
 		keyContributions: string;
 		noDemo: string;
 		all: string;
-		featured: string;
 		opensInNewTab: string;
 		openMenu: string;
 		switchToDark: string;
 		switchToLight: string;
 		playVideo: (title: string) => string;
 		close: string;
+		menu: string;
 		subject: string;
 	};
 	home: {
@@ -35,7 +35,6 @@ export interface Strings {
 		fullExperienceTimeline: string;
 		techStackTitle: string;
 		techStackSubtitle: string;
-		techStackReset: string;
 		techStackClusters: { frontend: string; backend: string; infrastructure: string; architecture: string };
 		technicalLabTitle: string;
 		technicalLabSubtitle: string;
@@ -49,6 +48,28 @@ export interface Strings {
 		ctaBody: string;
 		ctaPrimary: string;
 		ctaSecondary: string;
+		heroLead: string;
+		heroSub: string;
+		legendTitle: string;
+		legend: Record<"brief" | "builders" | "reviewer" | "gate", { label: string; body: string }>;
+		orreryLabels: Record<"brief" | "builders" | "reviewer" | "gate", string>;
+		sendBrief: string;
+		pauseMotion: string;
+		playMotion: string;
+		motionTargetOrrery: string;
+		motionTargetRoles: string;
+		shipEyebrow: string;
+		shipTitle: string;
+		shipSubtitle: string;
+		shipSteps: Array<{ title: string; body: string }>;
+		workEyebrow: string;
+		builtWithAgents: string;
+		playInBrowser: string;
+		recordEyebrow: string;
+		recordTitle: string;
+		stackEyebrow: string;
+		writingEyebrow: string;
+		allPosts: string;
 	};
 	about: {
 		eyebrow: string;
@@ -161,7 +182,6 @@ export interface Strings {
 		awsBadge: string;
 		viewProjects: string;
 		downloadCv: string;
-		roles: string[];
 	};
 }
 
@@ -185,23 +205,22 @@ export const strings: Record<Language, Strings> = {
 			keyContributions: "Key Contributions",
 			noDemo: "No Demo",
 			all: "All",
-			featured: "Featured",
 			opensInNewTab: "opens in a new tab",
 			openMenu: "Open navigation menu",
 			switchToDark: "Switch to dark theme",
 			switchToLight: "Switch to light theme",
 			playVideo: (title) => `Play video: ${title}`,
 			close: "Close",
+			menu: "Menu",
 			subject: "Subject",
 		},
 		home: {
 			selectedWork: "Selected Work",
-			selectedWorkSubtitle: "A snapshot across full-stack, frontend, and backend engineering",
+			selectedWorkSubtitle: "Three projects built with a team of coding agents, and the enterprise platform I worked on at Bizzi.",
 			viewAllProjects: "View All Projects",
 			fullExperienceTimeline: "Full Experience Timeline",
 			techStackTitle: "Tech Stack",
-			techStackSubtitle: "Click a cluster to focus — technologies I work with daily",
-			techStackReset: "Click active cluster again to reset",
+			techStackSubtitle: "Technologies I work with daily",
 			techStackClusters: {
 				frontend: "Frontend",
 				backend: "Backend",
@@ -220,6 +239,38 @@ export const strings: Record<Language, Strings> = {
 			ctaBody: "I'm available for fullstack and backend roles, remote or in Ho Chi Minh City. If you're hiring or want to talk architecture, my inbox is open.",
 			ctaPrimary: "Get in touch",
 			ctaSecondary: "Email me",
+			heroLead: "I write the brief. Builder agents write the code. An independent reviewer checks every change, and CI gates the merge.",
+			heroSub: "Three years of production fintech and SaaS behind it.",
+			legendTitle: "How to read the orrery",
+			legend: {
+				brief: { label: "Brief", body: "The task and its acceptance checks. I write these." },
+				builders: { label: "Builder agents", body: "Agents on different models write the code." },
+				reviewer: { label: "Reviewer", body: "An independent Claude Opus agent passes or fails each change." },
+				gate: { label: "CI gate", body: "Nothing reaches main until the checks pass." },
+			},
+			orreryLabels: { brief: "brief", builders: "builders", reviewer: "reviewer · opus", gate: "ci gate → main" },
+			sendBrief: "Send a brief",
+			pauseMotion: "Pause",
+			playMotion: "Play",
+			motionTargetOrrery: "the orrery animation",
+			motionTargetRoles: "the scrolling list of roles",
+			shipEyebrow: "Method",
+			shipTitle: "How I ship",
+			shipSubtitle: "Every change goes around the same loop. Moon Rabbit Tea Garden and Neon Arcade were both built this way.",
+			shipSteps: [
+				{ title: "Brief", body: "I write the brief and its acceptance checks, one issue at a time." },
+				{ title: "Build", body: "Each issue goes to a builder agent with the written brief. The builders run on different models." },
+				{ title: "Review", body: "A separate Claude Opus agent reviews the pull request on its own checkout and posts a pass or fail with evidence." },
+				{ title: "Gate", body: "Checks gate the merge. On Neon Arcade that is one check command: lint, a security scan, tests, a release build and a headless-browser check at four screen sizes." },
+			],
+			workEyebrow: "Selected work",
+			builtWithAgents: "Built with coding agents",
+			playInBrowser: "Play in browser",
+			recordEyebrow: "Production record",
+			recordTitle: "Three years of production systems",
+			stackEyebrow: "Stack",
+			writingEyebrow: "Writing",
+			allPosts: "All posts",
 		},
 		about: {
 			eyebrow: "Profile",
@@ -371,12 +422,6 @@ export const strings: Record<Language, Strings> = {
 			awsBadge: "AWS Certified Solutions Architect",
 			viewProjects: "View Projects",
 			downloadCv: "Download CV",
-			roles: [
-				"AI-native Fullstack Engineer",
-				"AWS Solutions Architect – Associate",
-				"Coding agents · Opus review · CI gate",
-				"NestJS · GraphQL · React",
-			],
 		},
 	},
 	vi: {
@@ -398,23 +443,22 @@ export const strings: Record<Language, Strings> = {
 			keyContributions: "Đóng góp chính",
 			noDemo: "Không có demo",
 			all: "Tất cả",
-			featured: "Nổi bật",
 			opensInNewTab: "mở trong tab mới",
 			openMenu: "Mở menu điều hướng",
 			switchToDark: "Chuyển sang giao diện tối",
 			switchToLight: "Chuyển sang giao diện sáng",
 			playVideo: (title) => `Phát video: ${title}`,
 			close: "Đóng",
+			menu: "Menu",
 			subject: "Tiêu đề",
 		},
 		home: {
 			selectedWork: "Công Việc Tiêu Biểu",
-			selectedWorkSubtitle: "Góc nhìn tổng quan qua các dự án full-stack, frontend và backend",
+			selectedWorkSubtitle: "Ba dự án làm cùng một đội coding agent, và nền tảng doanh nghiệp tôi từng làm ở Bizzi.",
 			viewAllProjects: "Xem Tất Cả Dự Án",
 			fullExperienceTimeline: "Xem Toàn Bộ Kinh Nghiệm",
 			techStackTitle: "Công Nghệ Sử Dụng",
-			techStackSubtitle: "Nhấn vào một nhóm để xem chi tiết — công nghệ tôi làm việc hằng ngày",
-			techStackReset: "Nhấn lại nhóm đang chọn để đặt lại",
+			techStackSubtitle: "Công nghệ tôi làm việc hằng ngày",
 			techStackClusters: {
 				frontend: "Frontend",
 				backend: "Backend",
@@ -433,6 +477,38 @@ export const strings: Record<Language, Strings> = {
 			ctaBody: "Tôi đang mở cho các vị trí fullstack và backend, remote hoặc tại TP. Hồ Chí Minh. Nếu bạn đang tuyển dụng hoặc muốn trao đổi về kiến trúc, hãy liên hệ.",
 			ctaPrimary: "Liên hệ ngay",
 			ctaSecondary: "Gửi email",
+			heroLead: "Tôi viết brief. Các agent builder viết code. Một agent review độc lập kiểm tra từng thay đổi, và code chỉ được merge khi CI đã qua.",
+			heroSub: "Phía sau là ba năm làm fintech và SaaS trên production.",
+			legendTitle: "Cách đọc sơ đồ",
+			legend: {
+				brief: { label: "Brief", body: "Đầu việc và tiêu chí nghiệm thu, do tôi viết." },
+				builders: { label: "Agent builder", body: "Các agent viết code, mỗi agent chạy trên một model khác nhau." },
+				reviewer: { label: "Agent review", body: "Một agent Claude Opus độc lập chấm đạt hoặc không đạt cho từng thay đổi." },
+				gate: { label: "Cổng CI", body: "Chưa qua bước kiểm tra thì chưa vào được main." },
+			},
+			orreryLabels: { brief: "brief", builders: "agent builder", reviewer: "agent review · opus", gate: "cổng ci → main" },
+			sendBrief: "Giao brief mới",
+			pauseMotion: "Tạm dừng",
+			playMotion: "Chạy tiếp",
+			motionTargetOrrery: "chuyển động của sơ đồ",
+			motionTargetRoles: "dải vai trò đang chạy",
+			shipEyebrow: "Phương pháp",
+			shipTitle: "Cách tôi làm ra sản phẩm",
+			shipSubtitle: "Mọi thay đổi đều đi qua cùng một vòng lặp. Moon Rabbit Tea Garden và Neon Arcade đều được làm theo cách này.",
+			shipSteps: [
+				{ title: "Brief", body: "Tôi viết brief và tiêu chí nghiệm thu cho từng issue." },
+				{ title: "Build", body: "Mỗi issue được giao cho một agent builder kèm brief viết sẵn. Các agent builder chạy trên nhiều model khác nhau." },
+				{ title: "Review", body: "Một agent Claude Opus khác review pull request trên một bản checkout riêng, rồi ghi kết quả đạt hay không đạt kèm bằng chứng." },
+				{ title: "Cổng CI", body: "Cổng CI chặn merge cho đến khi mọi bước kiểm tra đều qua. Với Neon Arcade, đó là một lệnh kiểm tra duy nhất gồm lint, quét bảo mật, test, build release và kiểm tra bằng trình duyệt headless ở bốn kích thước màn hình." },
+			],
+			workEyebrow: "Dự án tiêu biểu",
+			builtWithAgents: "Làm cùng đội coding agent",
+			playInBrowser: "Chơi trên trình duyệt",
+			recordEyebrow: "Kết quả trên production",
+			recordTitle: "Ba năm làm hệ thống production",
+			stackEyebrow: "Công nghệ",
+			writingEyebrow: "Bài viết",
+			allPosts: "Tất cả bài viết",
 		},
 		about: {
 			eyebrow: "Hồ Sơ",
@@ -584,12 +660,6 @@ export const strings: Record<Language, Strings> = {
 			awsBadge: "AWS Certified Solutions Architect",
 			viewProjects: "Xem Dự Án",
 			downloadCv: "Tải CV",
-			roles: [
-				"Kỹ Sư Fullstack AI-native",
-				"AWS Solutions Architect – Associate",
-				"Coding agent · Opus review · CI gate",
-				"NestJS · GraphQL · React",
-			],
 		},
 	},
 };
