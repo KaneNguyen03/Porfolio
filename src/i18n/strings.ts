@@ -277,7 +277,7 @@ export const strings: Record<Language, Strings> = {
 		},
 		about: {
 			eyebrow: "Profile",
-			title: "About Me",
+			title: "About me",
 			sectionSkills: "Professional Skills",
 			sectionAwards: "Awards & Recognition",
 			statExperience: "Experience",
@@ -334,7 +334,7 @@ export const strings: Record<Language, Strings> = {
 		},
 		contact: {
 			eyebrow: "Contact",
-			title: "Get in Touch",
+			title: "Get in touch",
 			subtitle: "Let's connect and build something great.",
 			formName: "Name",
 			formNamePlaceholder: "Your Name",
@@ -517,7 +517,7 @@ export const strings: Record<Language, Strings> = {
 		},
 		about: {
 			eyebrow: "Hồ Sơ",
-			title: "Về Tôi",
+			title: "Về tôi",
 			sectionSkills: "Kỹ Năng Chuyên Môn",
 			sectionAwards: "Giải Thưởng & Ghi Nhận",
 			statExperience: "Kinh nghiệm",
@@ -574,7 +574,7 @@ export const strings: Record<Language, Strings> = {
 		},
 		contact: {
 			eyebrow: "Liên Hệ",
-			title: "Liên Hệ",
+			title: "Liên hệ",
 			subtitle: "Hãy kết nối và cùng xây dựng điều gì đó tuyệt vời.",
 			formName: "Họ tên",
 			formNamePlaceholder: "Họ và tên của bạn",

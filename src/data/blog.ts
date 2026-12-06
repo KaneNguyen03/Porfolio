@@ -5,7 +5,7 @@ import { blogPostsVi } from "./blog.vi";
 
 export const useBlogPosts = (): BlogPost[] => {
 	const { language } = useLanguage();
-	return language === "vi" ? blogPostsVi : blogPostsEn;
+	return [...(language === "vi" ? blogPostsVi : blogPostsEn)].sort((a, b) => b.date.localeCompare(a.date));
 };
 
 export const useBlogPost = (slug: string): BlogPost | undefined => {

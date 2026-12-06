@@ -132,7 +132,7 @@ float band(float x, float c, float w) { float d = (x - c) / w; return exp(-d * d
 void main() {
 	if (vUv.x > uReveal) discard;
 	float facing = abs(dot(normalize(vNormal), normalize(-vView)));
-	vec3 col = mix(uRim, uColor, smoothstep(0.05, 0.85, facing));
+	vec3 col = mix(uRim, uColor, smoothstep(0.0, 0.4, facing));
 	float glow = uTipGlow * band(vUv.x, uTip, 0.04);
 	glow += uGain.x * band(vUv.x, uPulse.x, 0.012) + uGain.y * band(vUv.x, uPulse.y, 0.012);
 	glow += uGain.z * band(vUv.x, uPulse.z, 0.012) + uGain.w * band(vUv.x, uPulse.w, 0.012);

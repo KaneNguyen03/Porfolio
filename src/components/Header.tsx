@@ -10,7 +10,7 @@ import { cn } from "../lib/utils";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 
 const iconButton =
-	"inline-flex h-10 w-10 items-center justify-center rounded-full text-ink hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+	"inline-flex h-11 w-10 items-center justify-center rounded-full sm:w-11 text-ink hover:bg-ink/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent";
 
 const ThemeToggle = memo(() => {
 	const { theme, toggleTheme } = useTheme();
@@ -38,7 +38,7 @@ const LanguageToggle = memo(() => {
 					onClick={() => setLanguage(lang)}
 					aria-pressed={language === lang}
 					className={cn(
-						"relative min-h-8 rounded-full px-2.5 text-[12px] font-medium tracking-[0.02em]",
+						"relative min-h-10 rounded-full px-2 sm:px-3 text-[12px] font-medium tracking-[0.02em]",
 						language === lang ? "text-paper" : "text-muted hover:text-ink",
 					)}
 				>
@@ -133,10 +133,10 @@ const Header = () => {
 		>
 			<div className="container-width flex h-16 items-center justify-between gap-3">
 				<Link to="/" className="flex min-h-11 shrink-0 items-center" aria-label="Kane Nguyen — Home">
-					<span className="display text-[1.375rem] leading-none tracking-[-0.01em]">Kane Nguyen</span>
+					<span className="display text-[1.25rem] leading-none tracking-[-0.01em] sm:text-[1.375rem]">Kane Nguyen</span>
 				</Link>
 				<DesktopNav />
-				<div className="flex items-center gap-1.5">
+				<div className="flex items-center gap-1 sm:gap-1.5">
 					<LanguageToggle />
 					<ThemeToggle />
 					<MobileNav />

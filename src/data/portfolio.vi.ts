@@ -99,7 +99,7 @@ export const portfolioDataVi: PortfolioData = {
 		{
 			name: "B-eInvoice – AP Automation for Enterprises",
 			period: "Nov 2025 - Nov 2026",
-			role: "Kỹ sư Full-stack tại Bizzi — đã tham gia phát triển nền tảng IPA doanh nghiệp xử lý hơn 4 triệu hóa đơn điện tử/tháng cho Masan Consumer, Wincommerce, GS25 và KingFoodMart.",
+			role: "Software Engineer (Fullstack) tại Bizzi — đã tham gia phát triển nền tảng IPA doanh nghiệp xử lý hơn 4 triệu hóa đơn điện tử/tháng cho Masan Consumer, Wincommerce, GS25 và KingFoodMart.",
 			technologies: [
 				"Angular",
 				"Fastify",
@@ -216,7 +216,7 @@ export const portfolioDataVi: PortfolioData = {
 		{
 			name: "IPA Expense Ops – Cost Control & Reconciliation",
 			period: "Nov 2025 - Nov 2026",
-			role: "Kỹ sư Frontend tại Bizzi",
+			role: "Software Engineer (Fullstack) tại Bizzi, phụ trách phần frontend",
 			technologies: [
 				"Next.js",
 				"TypeScript",

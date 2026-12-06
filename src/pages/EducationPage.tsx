@@ -43,10 +43,10 @@ const EducationPage = () => {
 
 			<div className="container-width">
 				<PageHeader eyebrow={t.education.eyebrow} title={t.education.title} subtitle={t.education.subtitle}>
-					<dl className="mt-10 inline-grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+					<dl className="mt-10 grid w-full grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line sm:inline-grid sm:w-auto">
 						{stats.map((stat) => (
-							<div key={stat.label} className="flex flex-col-reverse bg-paper px-5 py-4 sm:px-8">
-								<dt className="mt-1 text-[12px] font-medium uppercase tracking-[0.1em] text-muted">{stat.label}</dt>
+							<div key={stat.label} className="flex min-w-0 flex-col-reverse bg-paper px-4 py-4 sm:px-8">
+								<dt className="mt-1 text-[13px] text-muted [overflow-wrap:anywhere]">{stat.label}</dt>
 								<dd className="display text-3xl">
 									<CountUp value={stat.value} />
 								</dd>

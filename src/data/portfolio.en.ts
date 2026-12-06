@@ -97,7 +97,7 @@ export const portfolioDataEn: PortfolioData = {
 		{
 			name: "B-eInvoice – AP Automation for Enterprises",
 			period: "Nov 2025 - Nov 2026",
-			role: "Full-stack Engineer at Bizzi — worked on an enterprise IPA platform that processes 4M+ e-invoices/month for Masan Consumer, Wincommerce, GS25, and KingFoodMart.",
+			role: "Software Engineer (Fullstack) at Bizzi — worked on an enterprise IPA platform that processes 4M+ e-invoices/month for Masan Consumer, Wincommerce, GS25, and KingFoodMart.",
 			technologies: [
 				"Angular",
 				"Fastify",
@@ -214,7 +214,7 @@ export const portfolioDataEn: PortfolioData = {
 		{
 			name: "IPA Expense Ops – Cost Control & Reconciliation",
 			period: "Nov 2025 - Nov 2026",
-			role: "Frontend Engineer at Bizzi",
+			role: "Software Engineer (Fullstack) at Bizzi, on the frontend",
 			technologies: [
 				"Next.js",
 				"TypeScript",
