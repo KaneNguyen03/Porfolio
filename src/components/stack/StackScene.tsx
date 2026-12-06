@@ -158,7 +158,7 @@ const StackScene = memo(({ labels, active, paused, progress, pingSignal, onLiveC
 						labelRefs.current[layer] = el;
 					}}
 					className={cn(
-						"pointer-events-none absolute left-0 top-0 whitespace-nowrap font-mono text-[11px] uppercase leading-4 tracking-[0.16em] text-muted will-change-transform",
+						"pointer-events-none absolute left-0 top-0 whitespace-nowrap font-mono text-[11px] uppercase leading-4 tracking-[0.16em] text-ink/75 will-change-transform",
 						live ? "hidden md:block" : "hidden",
 					)}
 				>
