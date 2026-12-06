@@ -33,6 +33,8 @@ dist-ssr
 .eslintrc.*
 
 # Local AI-agent tooling configs (not part of the app)
-.claude/
+.claude/*
+!.claude/skills/
+__pycache__/
 .opencode/
 .agent_context/
