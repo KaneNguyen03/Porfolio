@@ -18,8 +18,6 @@ import type { PortfolioData } from "../types/portfolio";
 import { certificationsVi } from "./certifications";
 import { skills } from "./skills";
 
-// First-draft Vietnamese translation — should be reviewed by a native
-// speaker before being treated as final/production copy.
 export const portfolioDataVi: PortfolioData = {
 	personalInfo: {
 		name: "Kha (Kane) Nguyen",

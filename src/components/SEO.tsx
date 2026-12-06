@@ -43,11 +43,6 @@ const makeTitle = (pageTitle: string | undefined, name: string, role: string, ha
 	return `${pageTitle} | ${handle ? `${name} (${handle})` : name}`;
 };
 
-// ---- imperative <head> helpers -------------------------------------------
-// react-helmet-async does not support React 19, so tags are written directly.
-// Existing tags (from index.html) are updated in place, which also keeps a
-// single instance of each meta for crawlers.
-
 const upsertMeta = (attr: "name" | "property", key: string, content: string | undefined) => {
 	const selector = `meta[${attr}="${key}"]`;
 	let el = document.head.querySelector<HTMLMetaElement>(selector);
