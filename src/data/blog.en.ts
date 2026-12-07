@@ -191,7 +191,7 @@ export const blogPostsEn: BlogPost[] = [
 		excerpt:
 			"Techniques I use to keep React apps at 60-120fps: memo, virtualization, will-change, GPU compositing, and lazy loading strategies.",
 		overview:
-			"A general frontend-craft note rather than a single-project write-up. These are the techniques I reach for whenever a React UI needs to stay smooth under animation-heavy or high-frequency-update conditions — including several used directly in this portfolio site's own hero background (a canvas/SVG node graph with cursor-tracked motion) and its framer-motion-driven page transitions.",
+			"A general frontend-craft note rather than a single-project write-up. These are the techniques I reach for whenever a React UI needs to stay smooth under animation-heavy or high-frequency-update conditions — including several used directly on this portfolio site, such as its framer-motion-driven page transitions.",
 		architecture: {
 			summary:
 				"Rather than infrastructure, the relevant \"architecture\" here is the rendering pipeline itself — from React's component tree down to what the GPU actually composites each frame.",
@@ -205,7 +205,7 @@ export const blogPostsEn: BlogPost[] = [
 		implementation: [
 			"`React.memo` on presentational components plus `useMemo`/`useCallback` for expensive derived values and stable callback references — this site's `TimelineItem` and `ProjectCard` components in the Experience/Projects pages are memoized this way to avoid re-rendering the full list on every parent state change.",
 			"Virtualization (`react-window`-style windowing) for any list long enough that rendering every row at once causes jank — not currently needed on this portfolio's content volume, but the first tool reached for once a list grows past a few dozen items.",
-			"`will-change: transform` and animating only `transform`/`opacity` (never `top`/`left`/`width`) so the browser can hand the animation to the compositor thread instead of re-running layout every frame — used throughout this site's `HeroBackground` orb and node-graph animations.",
+			"`will-change: transform` and animating only `transform`/`opacity` (never `top`/`left`/`width`) so the browser can hand the animation to the compositor thread instead of re-running layout every frame — used throughout this site's animations.",
 			"Code splitting via `React.lazy` + `Suspense` for below-the-fold routes, so the initial bundle only includes what's needed for the first paint.",
 		],
 		results: [

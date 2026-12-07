@@ -17,32 +17,27 @@ interface MermaidDiagramProps {
 	fallback: ReactNode;
 }
 
-// Brand-matched theme variables (indigo-500 -> sky-500), mirroring the
-// gradient already used throughout the site (see HeroBackground.tsx's
-// #hero-edge-grad stops). Mermaid only exposes themeVariables customization
-// under theme: "base" — its built-in "default"/"dark" themes are not
-// customizable this way.
 const lightThemeVariables = {
 	darkMode: false,
-	background: "#f8fafc",
-	primaryColor: "#eef2ff",
-	primaryTextColor: "#1e293b",
-	primaryBorderColor: "#6366f1",
-	lineColor: "#38bdf8",
-	secondaryColor: "#e0f2fe",
-	tertiaryColor: "#f1f5f9",
+	background: "#ffffff",
+	primaryColor: "#f1f5f9",
+	primaryTextColor: "#0f172a",
+	primaryBorderColor: "#0f172a",
+	lineColor: "#16a34a",
+	secondaryColor: "#e2e8f0",
+	tertiaryColor: "#f8fafc",
 	fontFamily: "inherit",
 };
 
 const darkThemeVariables = {
 	darkMode: true,
-	background: "#0f172a",
-	primaryColor: "#1e1b4b",
-	primaryTextColor: "#e2e8f0",
-	primaryBorderColor: "#818cf8",
-	lineColor: "#38bdf8",
-	secondaryColor: "#0c4a6e",
-	tertiaryColor: "#1e293b",
+	background: "#0b1222",
+	primaryColor: "#111a2e",
+	primaryTextColor: "#f8fafc",
+	primaryBorderColor: "#94a3b8",
+	lineColor: "#4ade80",
+	secondaryColor: "#111a2e",
+	tertiaryColor: "#0b1222",
 	fontFamily: "inherit",
 };
 
@@ -100,7 +95,7 @@ const MermaidDiagram = ({ definition, id, fallback }: MermaidDiagramProps) => {
 
 	return (
 		<div
-			className="mermaid-diagram-container overflow-x-auto rounded-2xl bg-slate-50 dark:bg-slate-950 p-4 [&_svg]:mx-auto"
+			className="mermaid-diagram-container overflow-x-auto rounded-xl border border-line bg-paper-2 p-4 [&_svg]:mx-auto"
 			// biome-ignore lint/security/noDangerouslySetInnerHtml: diagram source is first-party content authored in blog.en.ts/blog.vi.ts, never user input
 			dangerouslySetInnerHTML={{ __html: svg }}
 		/>

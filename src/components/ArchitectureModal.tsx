@@ -126,7 +126,7 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[200] bg-slate-950/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[200] bg-[#0b0d10]/50 backdrop-blur-sm"
             onClick={onClose}
           />
           <div className="fixed inset-0 z-[201] flex items-center justify-center p-4">
@@ -140,19 +140,19 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
               aria-labelledby="arch-modal-title"
               tabIndex={-1}
               ref={panelRef}
-              className="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-slate-200 dark:border-slate-800 outline-none"
+              className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-line bg-paper text-ink shadow-2xl outline-none"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-6 border-b border-slate-200 dark:border-slate-800">
+              <div className="flex items-start justify-between gap-4 border-b border-line p-6">
                 <div>
-                  <h2 id="arch-modal-title" className="text-xl font-bold dark:text-white">{project.name}</h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">{project.role}</p>
+                  <h2 id="arch-modal-title" className="display text-2xl leading-tight">{project.name}</h2>
+                  <p className="mt-2 text-sm text-muted">{project.role}</p>
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label={t.common.close}
-                  className="p-2 rounded-full text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink hover:bg-ink/[0.06]"
                 >
                   <X size={20} />
                 </button>
@@ -160,8 +160,8 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
 
               <div className="p-6 space-y-6">
                 {diagram && (
-                  <div className="bg-slate-50 dark:bg-slate-950 rounded-2xl p-4">
-                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
+                  <div className="rounded-xl border border-line bg-paper-2 p-4">
+                    <p className="eyebrow mb-3">
                       {diagram.label}
                     </p>
                     <svg viewBox="0 0 440 240" className="w-full h-auto">
@@ -179,9 +179,9 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                             y1={y1}
                             x2={x2}
                             y2={y2}
-                            stroke="#6366f1"
+                            stroke="var(--accent-fill)"
                             strokeWidth="1.5"
-                            strokeOpacity="0.3"
+                            strokeOpacity="0.6"
                             strokeDasharray="4 3"
                           />
                         );
@@ -192,14 +192,14 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                         const y = centerY + radius * Math.sin(angle);
                         return (
                           <g key={i}>
-                            <circle cx={x} cy={y} r="6" fill="#6366f1" className="drop-shadow-md" />
+                            <circle cx={x} cy={y} r="6" fill="var(--ink)" />
                             <text
                               x={x}
                               y={y + 20}
                               textAnchor="middle"
-                              className="fill-slate-600 dark:fill-slate-400"
+                              fill="var(--muted)"
                               fontSize="8"
-                              fontFamily="system-ui"
+                              fontFamily="var(--font-mono)"
                             >
                               {node}
                             </text>
@@ -211,14 +211,14 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                 )}
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  <p className="eyebrow mb-3">
                     {t.architectureModal.technologies}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {project.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                        className="chip"
                       >
                         {tech}
                       </span>
@@ -227,13 +227,13 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                 </div>
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  <p className="eyebrow mb-3">
                     {t.architectureModal.keyContributions}
                   </p>
                   <ul className="space-y-2">
                     {project.responsibilities.slice(0, 4).map((r, i) => (
-                      <li key={i} className="text-sm text-slate-600 dark:text-slate-300 flex items-start gap-2">
-                        <span className="text-blue-500 mt-0.5 shrink-0">•</span>
+                      <li key={i} className="flex items-start gap-3 text-sm leading-relaxed text-ink/85">
+                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent-fill" />
                         {r}
                       </li>
                     ))}
@@ -246,7 +246,7 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                       href={project.liveDemo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-colors"
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-accent-fill px-5 text-sm font-medium text-on-accent hover:bg-accent-hover"
                     >
                       {t.architectureModal.liveDemo}
                     </a>
@@ -256,7 +256,7 @@ export default function ArchitectureModal({ project, onClose }: ArchitectureModa
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white rounded-xl text-sm font-semibold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors"
+                      className="inline-flex h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm font-medium text-ink hover:border-ink"
                     >
                       {t.architectureModal.sourceCode}
                     </a>
